@@ -113,3 +113,21 @@
 - **Asked:** make the area around the phone's notch white like the header instead of the grey page background, and add it to every page.
 - **Kept:** `<meta name="theme-color" content="#ffffff" />` in the `<head>` of all four page entries (home and the three stations).
 - **Changed or rejected:** `theme-color` alone didn't work on my iPhone, since newer Safari takes the colour from a fixed or sticky element at the top instead. So the header is now `sticky top-0` (replacing `relative`), which also keeps the race status and the connection bar visible while scrolling. `theme-color` stays for Chrome on Android.
+
+## 20. Saving the access key
+
+- **Asked:** write `saveKey`, a function that takes in a role & the key. It's purpose is to save it in sessionStorage with an expiry timestamp as unix.
+- **Kept:** `saveKey(role, key)` storing `{ key, expiresAt }` as JSON in `sessionStorage` under `race-track:key:<role>`, with a 30-minute `KEY_TTL_MS`, a `SavedKey` type and a `storageKey()` helper so every function builds the same name. `setItem` is wrapped in `try/catch`, so a storage failure never breaks the login.
+- **Changed or rejected:** nothing.
+
+## 21. Doc comment for `loadKey`
+
+- **Asked:** a JSDoc comment for `loadKey` in `session.ts`.
+- **Kept:** one line saying what it returns, when it returns `null` (nothing saved, expired, unreadable), and that bad entries are removed, since a function called "load" deleting things isn't obvious.
+- **Changed or rejected:** nothing.
+
+## 22. Loading and clearing the saved key
+
+- **Asked:** reviews while I wrote `loadKey` and `clearKey` in `session.ts`, plus explanations of `unknown` vs `any`, and type predicates.
+- **Kept:** the review findings: check `getItem`'s `null` before `JSON.parse`, treat the parsed data as `unknown` and check its shape, compare `expiresAt` with the current time, wrap the whole body in `try/catch`, remove bad entries through a `clearKey` with its own `try/catch` (so a removal can't throw again in the `catch`), and move the shape check into an `isSavedKey(data): data is SavedKey` type guard so the bad cases share one early return.
+- **Changed or rejected:** I dropped the `console.error` I'd added in the `catch`, since a broken entry is just thrown away. Didn't use a validation library like Zod for one two-field object.

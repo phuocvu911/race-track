@@ -1,5 +1,6 @@
 import { io, type Socket } from 'socket.io-client'
-import type { RaceState, ServerToClientEvents } from './types'
+import { clearKey, loadKey, saveKey } from './session.js'
+import type { RaceState, ServerToClientEvents } from './types.js'
 
 /** Who this page connects as, sent in the handshake's `auth`. `public` needs no key; the others need their own access key. */
 export type Role = 'public' | 'race-control' | 'front-desk' | 'lap-line-tracker'
@@ -82,10 +83,20 @@ function adopt(next: Socket<ServerToClientEvents>, role: Role) {
       race.connection = 'offline'
       return
     }
+
     if (!isNetworkError(err)) {
+      const role = race.role
+      if (role !== 'public') {
+        clearKey(role)
+        race.connection = 'connecting'
+        adopt(create('public'), 'public')
+        return
+      }
+
       race.connection = 'denied'
       return
     }
+
     if (hasConnected) race.connection = 'reconnecting'
     else if (race.connection !== 'connecting') race.connection = 'unreachable'
   })
@@ -105,6 +116,10 @@ export function connect(role: Role) {
   }, CONNECT_GRACE_MS)
 
   adopt(create('public'), 'public')
+  if (role !== 'public') {
+    const saved = loadKey(role)
+    if (saved !== null) unlock(role, saved)
+  }
 }
 
 /** Tries an access key. Resolves `true` once the server accepts it and `false` if it rejects it; while the server can't be reached, it keeps retrying. */
@@ -113,11 +128,16 @@ export function unlock(role: StaffRole, key: string): Promise<boolean> {
   return new Promise((resolve) => {
     attempt.once('connect', () => {
       adopt(attempt, role)
+      saveKey(role, key)
       race.connection = 'connected'
+      hasConnected = true
       resolve(true)
     })
     attempt.once('connect_error', (err) => {
-      if (!isNetworkError(err)) resolve(false)
+      if (!isNetworkError(err)) {
+        clearKey(role)
+        resolve(false)
+      }
     })
   })
 }
