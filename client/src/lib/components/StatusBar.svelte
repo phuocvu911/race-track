@@ -63,11 +63,11 @@
   const bar = $derived(BARS[race.connection] ?? (showBack ? BACK : null))
 </script>
 
-<div role="status">
+<div class="absolute top-full inset-x-0" role="status">
   {#if bar}
     {@const tone = TONE[bar.tone]}
     <div
-      class="absolute top-full left-0 right-0 h-9 flex items-center gap-2 pr-2 pl-6 {tone.bar} text-zinc-50 text-sm shadow-[0_4px_12px_rgba(0,0,0,0.15)] whitespace-nowrap"
+      class="h-9 flex items-center gap-2 pr-2 pl-6 {tone.bar} text-zinc-50 text-sm shadow-[0_4px_12px_rgba(0,0,0,0.15)] whitespace-nowrap"
     >
       <bar.icon class="size-3.5" />
       <b class="font-semibold">

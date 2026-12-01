@@ -87,9 +87,7 @@ function adopt(next: Socket<ServerToClientEvents>, role: Role) {
     if (!isNetworkError(err)) {
       const role = race.role
       if (role !== 'public') {
-        clearKey(role)
-        race.connection = 'connecting'
-        adopt(create('public'), 'public')
+        lock(role)
         return
       }
 
@@ -140,4 +138,10 @@ export function unlock(role: StaffRole, key: string): Promise<boolean> {
       }
     })
   })
+}
+
+/** Forgets this station's key and switches the page back to a public connection. */
+export function lock(role: StaffRole): void {
+  clearKey(role)
+  adopt(create('public'), 'public')
 }
