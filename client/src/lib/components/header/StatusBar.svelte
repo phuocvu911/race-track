@@ -1,8 +1,8 @@
 <script lang="ts">
   import { Check, RotateCw, WifiOff } from '@lucide/svelte'
   import type { Component } from 'svelte'
-  import { clock } from '../clock.svelte.js'
-  import { type Connection, race } from '../socket.svelte.js'
+  import { clock } from '../../clock.svelte.js'
+  import { type Connection, race } from '../../socket.svelte.js'
 
   type Bar = {
     icon: Component<{ class?: string }>

@@ -1,4 +1,5 @@
 import type { StaffRole } from './socket.svelte.js'
+import { STAFF_ROLES } from './stations.js'
 
 /** How long a saved key stays valid without use. */
 const KEY_TTL_MS = 30 * 60_000
@@ -32,8 +33,8 @@ export function saveKey(role: StaffRole, key: string): void {
   }
 }
 
-/** The saved key for this station, or `null` if there's none, it's expired or it's unreadable; bad entries are removed. */
-export function loadKey(role: StaffRole): string | null {
+/** The saved entry for this station, or `null` if there's none, it's expired or it's unreadable; bad entries are removed. */
+function loadSaved(role: StaffRole): SavedKey | null {
   const item = storageKey(role)
   try {
     const raw = sessionStorage.getItem(item)
@@ -45,11 +46,29 @@ export function loadKey(role: StaffRole): string | null {
       return null
     }
 
-    return data.key
+    return data
   } catch {
     clearKey(role)
     return null
   }
+}
+
+/** The saved key for this station, or `null` if there's none, it's expired or it's unreadable. */
+export function loadKey(role: StaffRole): string | null {
+  return loadSaved(role)?.key ?? null
+}
+
+/** A station unlocked in this tab, and when its saved key expires. */
+export type UnlockedStation = { role: StaffRole; expiresAt: number }
+
+/** The stations with a valid saved key in this tab, in the order of `STAFF_ROLES`. */
+export function unlockedStations(): UnlockedStation[] {
+  const unlocked: UnlockedStation[] = []
+  STAFF_ROLES.forEach((role) => {
+    const saved = loadSaved(role)
+    if (saved !== null) unlocked.push({ role, expiresAt: saved.expiresAt })
+  })
+  return unlocked
 }
 
 /** Forgets the saved key for this station. */

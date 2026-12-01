@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Header from '../lib/components/Header.svelte'
+  import Header from '../lib/components/header/Header.svelte'
   import StaffGate from '../lib/components/StaffGate.svelte'
   import type { StaffRole } from '../lib/socket.svelte.js'
 

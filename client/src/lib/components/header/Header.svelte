@@ -1,11 +1,12 @@
 <script lang="ts">
   import { ArrowLeft, LoaderCircle } from '@lucide/svelte'
-  import { clock } from '../clock.svelte.js'
-  import CheckeredFlag from '../icons/CheckeredFlag.svelte'
-  import { race, type StaffRole } from '../socket.svelte.js'
-  import { STATION_NAMES } from '../stations.js'
-  import type { Mode, RaceState } from '../types.js'
+  import { clock } from '../../clock.svelte.js'
+  import CheckeredFlag from '../../icons/CheckeredFlag.svelte'
+  import { race, type StaffRole } from '../../socket.svelte.js'
+  import { STATION_NAMES } from '../../stations.js'
+  import type { Mode, RaceState } from '../../types.js'
   import LockButton from './LockButton.svelte'
+  import LockMenu from './LockMenu.svelte'
   import StatusBar from './StatusBar.svelte'
 
   type Indicator =
@@ -103,7 +104,7 @@
 </script>
 
 <header
-  class="sticky top-0 z-10 flex items-center gap-3 min-h-14 md:min-h-16 py-3 px-6 bg-white border-b border-zinc-200"
+  class="sticky top-0 z-10 flex items-center gap-3 h-header py-3 px-6 bg-white border-b border-zinc-200"
 >
   <span class="flex flex-col gap-0.5 min-w-0 flex-1">
     <span class="text-base font-bold leading-tight whitespace-nowrap">
@@ -156,8 +157,12 @@
       </span>
     </span>
   </span>
-  {#if role && race.role === role}
-    <LockButton {role} />
+  {#if role}
+    {#if race.role === role}
+      <LockButton {role} />
+    {/if}
+  {:else}
+    <LockMenu />
   {/if}
   <StatusBar />
 </header>

@@ -45,7 +45,7 @@ Switching the server to the Svelte build, once enough pages exist:
 - `src/lib/socket.svelte.ts`: the only socket. Exports the reactive `race` state (`state`, `updatedAt`, `connection`, `reconnectedAt`) and `connect(role)`. `Connection` is `idle | connecting | connected | reconnecting | unreachable | offline | denied`; a first connection stays `connecting` for a 4 s grace period before `unreachable`. Pages call `connect` in `main.ts`; components only read `race`.
 - `src/lib/types.ts`: the server's data and events (`RaceState`, `Session`, `Driver`, `Mode`, `ServerToClientEvents`), mirroring `publicState()`. Update it in the same commit as any server change to that data.
 - `src/lib/clock.svelte.ts`: a shared `clock.now` ticking every second (countdowns, "40s ago").
-- `src/lib/components/`: `Header` (race status line) and `StatusBar` (connection bar, rendered inside the header). `src/lib/icons/`: own SVG icons with a `class` prop and `currentColor`. Components used by one page only live in that page's folder (e.g. `src/home/`).
+- `src/lib/components/`: shared components. `header/` holds `Header` (race status line), the only one of that folder used from outside, and its parts: `StatusBar` (connection bar), `LockButton` (station pages) and `LockMenu` (Home). `StaffGate` shows `UnlockCard` until the station's key is accepted. `src/lib/icons/`: own SVG icons with a `class` prop and `currentColor`. Components used by one page only live in that page's folder (e.g. `src/home/`).
 - Countdowns use `updatedAt + remainingMs` (both on the device's clock), never the server's `startedAt`.
 
 ### Conventions

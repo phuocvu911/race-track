@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme {
+  /* Height of the sticky page header; anything placed under it (like the lock menu) uses `top-header`. */
+  --spacing-header: 4.1875rem;
+}
+
 @utility grid-cols-auto {
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 }

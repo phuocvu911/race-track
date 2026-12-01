@@ -143,3 +143,69 @@
 - **Asked:** whether Biome can make sure local imports always end in `.js`, and to add it.
 - **Kept:** `useImportExtensions` in the `correctness` rules with `extensionMappings: { "ts": "js" }`: imports of `.ts` files without `.js` are errors, and `npm run check` (and the Lefthook pre-commit) adds the `.js` automatically. AI tested it on a throwaway file first; component and CSS imports are left alone, and the current code already passes.
 - **Changed or rejected:** rejected the `forceJsExtensions` option, which also flagged correct `.svelte` and `.css` imports and would have broken them.
+
+## 25. Phone view of the lock menu
+
+- **Asked:** to make the `LockMenu` popover follow the `PortalPhone` board on phones, keeping the desktop panel from `md` up.
+- **Kept:** mobile-first classes on one set of elements: on phones a full-width sheet right under the header (`top-16.75`, `inset-x-0`) with only a bottom border, 16 px rounded bottom corners and the board's shadow; from `md` the 340 px panel as before. The phone sheet has no padding of its own (the heading and the "Lock all" block each have their own); the desktop panel keeps its 6 px (`md:p-1.5`), so everything inside it uses the `Main` board's own values from `md` up. The divider `<span>` became a `border-t` on a wrapper around the button, so both sizes share one structure; on desktop the wrapper reaches the panel edges with `md:-mx-1.5` and puts the button back in with `md:px-1.5`. On phones the page behind the sheet is dimmed (`backdrop:bg-zinc-950/25`, turned off from `md` like the desktop board); the backdrop starts below the header (`backdrop:top-16.75`) so the header stays white, as in the board. The button is 44 px tall on phones and says "Lock all screens" there (two `<span>`s with `md:hidden` / `hidden md:inline`).
+- **Changed or rejected:** dropped `max-w-[calc(100%-3rem)]`, which only mattered while the panel was also used on phones, and the `size="4"` prop on the lock icon (4 px, hidden by the class). Left out the phone size of the trigger button: it stays the same at every size for now. At first AI also removed the panel's padding on desktop and moved its 6 px into the heading and the wrapper; that left new content (the station rows) 6 px short, so the panel got `md:p-1.5` back.
+
+## 26. Header height as a theme variable
+
+- **Asked:** a cleaner way to place the lock menu and its backdrop under the header than copying the measured header height (`top-16.75`) into several classes, and then to set it up.
+- **Kept:** a `--spacing-header` variable in `@theme` in `app.css` (4.1875rem, the same 67 px as before, so nothing moves on screen). The header now uses it as its height (`h-header` instead of `min-h-14 md:min-h-16`), and the menu reads the same value: `top-header`, `backdrop:top-header`, and `md:top-[calc(var(--spacing-header)-0.25rem)]` for the panel's 4 px overlap. The header and the menu can't drift apart anymore, and a thinner phone header later is one media query on the variable.
+- **Changed or rejected:** rejected dimming `<main>` through `group-has-[#lock-menu:popover-open]`: it still needed the number for the sheet and would make Home depend on an id inside the header. Rejected measuring the header with a `ResizeObserver` and CSS anchor positioning.
+
+## 27. Overlay that catches the tap outside the lock menu
+
+- **Asked:** to make a tap on the dimmed area only close the menu (it also reached the card underneath), after I suggested a grey overlay on `<main>` instead of the backdrop.
+- **Kept:** the idea of a real element that covers the page, but as a sibling of the popover inside `LockMenu`: a fixed `<div>` from `top-header` to the bottom, `bg-zinc-950/25`, shown only while the menu is open through `peer` / `peer-open:` (Tailwind's `open` also matches `:popover-open`), phone only, `aria-hidden`. The tap lands on it, which is outside the popover, so the browser closes the menu and nothing underneath is pressed. Removed the `backdrop:` classes it replaces.
+- **Changed or rejected:** AI had said the `::backdrop` tap would only close the menu; testing showed it went through to the page. Put the overlay in `LockMenu` rather than on Home's `<main>`, so Home doesn't depend on the menu's id.
+
+## 28. Listing the unlocked stations
+
+- **Asked:** a function in `session.ts` that returns every station with a saved key, for the rows of the lock menu.
+- **Kept:** `loadKey`'s body moved into a private `loadSaved(role)` that returns the whole checked entry (`{ key, expiresAt }`) or `null`, with the same checks and cleanup; `loadKey` is now `loadSaved(role)?.key ?? null`. The new `unlockedStations()` goes through `STAFF_ROLES` with `forEach` (changed from a `for…of` loop on request, to match the style I prefer) and returns `{ role, expiresAt }` for each station that `loadSaved` accepts (type `UnlockedStation`), so expired or broken entries are removed along the way. `STAFF_ROLES` lives in `stations.ts`, built from `STATION_NAMES`'s keys.
+- **Changed or rejected:** rejected walking through all of `sessionStorage` and filtering by the `race-track:key:` prefix: the roles would come back as plain strings and stale entries could show up as rows. `Object.keys` needs an `as StaffRole[]` cast, since TypeScript types it as `string[]`; it's safe here because the record's type requires exactly the staff roles as keys.
+
+## 29. Header components in their own folder
+
+- **Asked:** to move the header's parts to their own folder, since `StatusBar`, `LockButton` and `LockMenu` are only used by `Header`, and then fix the imports.
+- **Kept:** `src/lib/components/header/` with `Header`, `StatusBar`, `LockButton` and `LockMenu` (moved with `git mv` so git sees renames). Their imports from `src/lib` now start with `../../`, and the four pages import `../lib/components/header/Header.svelte`. Updated the component layout in `CLAUDE.md`.
+- **Changed or rejected:** left `StaffGate` and `UnlockCard` where they are: two files don't need a folder yet. No `index.ts` that re-exports the folder, since only `Header` is imported from outside.
+
+## 30. Station icon lookup
+
+- **Asked:** a lookup for the station icons, so the lock menu's rows can show the same icons as Home's station cards.
+- **Kept:** `STATION_ICONS: Record<StaffRole, Component>` in `stations.ts` next to `STATION_NAMES`, with the icons Home already uses (`UserPlus`, `SlidersHorizontal`, `Timer`). The `Record` makes a station without an icon a type error.
+- **Changed or rejected:** kept two lookups instead of one `STATIONS` object with `name` and `icon`, which would have changed every `STATION_NAMES[role]` in the code; worth doing once more per-station data comes along. Home's `staffScreens` still imports its own icons for now.
+
+## 31. Minutes until a station auto-locks
+
+- **Asked:** a function for the "Auto-locks in 12m" text in the lock menu's rows.
+- **Kept:** `minutesLeft(expiresAt)` in `LockMenu`'s script: the time until `expiresAt` from `clock.now` (reactive, so the text updates every second), rounded up to whole minutes so 30 seconds left shows "1m", never below 0, written like the boards ("12m").
+- **Changed or rejected:** kept it in the component rather than a shared helper in `lib/`, since only the menu uses it; the Header's `countdown` and `ago` give other formats. Leaves out what happens when the time runs out (the row stays until the list is read again).
+
+## 32. Lock all stations from the menu
+
+- **Asked:** a `lockAll` function for the menu's "Lock all" button, after asking whether it could just clear `sessionStorage`.
+- **Kept:** `lockAll()` in `LockMenu`: `clearKey` for each station in the list, then reads the list again once (it becomes empty, so the rows go away) and closes the popover through `bind:this={menu}` and `hidePopover()`, since an empty panel would stay open otherwise. Like `lockStation`, it uses `clearKey` rather than `lock()`, which would reconnect Home's already public socket.
+- **Changed or rejected:** rejected `sessionStorage.clear()`, which would remove everything the site stores in that tab, not just the keys, and bypass `session.ts`. Didn't reuse `lockStation` in the loop, which would read the list again for every station.
+
+## 33. Comments in the lock menu
+
+- **Asked:** to update the outdated comments in `LockMenu` and add the missing ones, after I wrote the delayed delete (`pending`, `visible`, `commit`, `startPending`) myself.
+- **Kept:** doc comments on `unlocked` (why it's read again), `open` (synced by the `toggle` event), `pending` and `visible`, `commit` (why `clearKey` and not `lock()`, and why the list is read before `pending` is emptied), `startPending` and `lockAll`. Moved `timer` next to `pending`, which it belongs to.
+- **Changed or rejected:** no comments on `menu`, `timer` and `unlockedCount`, whose names already say what they are. The note about `lock()` moved from the old `lockStation` to `commit`, where `clearKey` is now called.
+
+## 34. Undo a lock in the lock menu
+
+- **Asked:** the `undo` function with a comment.
+- **Kept:** `undo()` in `LockMenu`: clears the timer and empties `pending`. Nothing has to be restored, since the keys stay stored until `commit` runs, and `visible` brings the rows (and the trigger) back by itself.
+- **Changed or rejected:** nothing. It isn't wired to anything yet; the toast with the Undo button comes next.
+
+## 35. Phone layout of the lock menu rows and the undo toast
+
+- **Asked:** which phone values the menu's station rows and the undo toast need, and then to add them.
+- **Kept:** phone values first and the existing desktop values behind `md:`, from the `PortalPhone` and `Main` boards. Rows: `min-h-15`, `py-1.5 pr-3 pl-4` (level with the heading's 16 px), a 36 px icon tile, 15 px name, 12.5 px "Auto-locks in", and a 44 px Lock button. Toast: full width with 12 px margins (`inset-x-3`), 56 px tall, the text `flex-1` so Undo sits on the right, and a 44 px Undo button; from `md` it's centred with `md:inset-x-auto md:left-1/2 md:-translate-x-1/2`, 52 px tall, as before.
+- **Changed or rejected:** kept my own `font-semibold` on the rows' Lock buttons (the board uses 500).

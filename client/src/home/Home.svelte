@@ -13,7 +13,7 @@
   } from '@lucide/svelte'
   import type { ComponentProps } from 'svelte'
 
-  import Header from '../lib/components/Header.svelte'
+  import Header from '../lib/components/header/Header.svelte'
   import PublicDisplayCard from './PublicDisplayCard.svelte'
   import PublicDisplayRow from './PublicDisplayRow.svelte'
   import StaffScreenCard from './StaffScreenCard.svelte'
