@@ -196,6 +196,15 @@ function narrationForState(nextState, previousState) {
     return `Race complete. ${flagName('finished')} is out.${winnerAnnouncement(nextState.activeSession)}`
   }
 
+  const sessionEnded =
+    previousState.mode === 'finished' &&
+    previousState.activeSessionId &&
+    !nextState.activeSessionId &&
+    nextState.sessionEnded
+  if (sessionEnded) {
+    return 'Race session ended. The track is clear and the session is closed. Drivers please return to the pits. The leaderboard will reset for the next session soon.'
+  }
+
   if (
     previousState.activeSessionId &&
     nextState.activeSessionId &&
