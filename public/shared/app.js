@@ -19,6 +19,7 @@ let noticeIsError = false
 let timerInterval
 let countdownDeadlineAt
 let screenRenderer = null
+const raceStateSubscribers = new Set()
 
 function connectRaceSocket(role, accessKey) {
   return window.io({
@@ -33,6 +34,13 @@ export function getState() {
 
 export function getApp() {
   return app
+}
+
+// Subscribe to each server-pushed race state without taking ownership of the
+// screen renderer. This keeps display-only features in sync with the socket.
+export function subscribeToRaceState(subscriber) {
+  raceStateSubscribers.add(subscriber)
+  return () => raceStateSubscribers.delete(subscriber)
 }
 
 //prevent HTML injection since I render the components by js
@@ -107,8 +115,12 @@ export function startConnection(accessKey = '') {
     accessKey,
   )
   socket.on('race:state', (nextState) => {
+    const previousState = raceState
     raceState = nextState
     countdownDeadlineAt = Date.now() + (nextState.remainingMs ?? 0)
+    raceStateSubscribers.forEach((subscriber) => {
+      subscriber(nextState, previousState)
+    })
     render()
   })
   socket.on('connect', () => {
