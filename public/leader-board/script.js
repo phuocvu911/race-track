@@ -100,6 +100,28 @@ function leaderboardAnnouncement(nextState, previousState) {
   return `Car ${change.driver.carNumber}, ${change.driver.name}, moves ${direction} to ${ordinal(change.rank)} place.`
 }
 
+function firstTimedLapAnnouncement(nextState, previousState) {
+  const nextSession = activeRaceSession(nextState)
+  const previousSession = activeRaceSession(previousState)
+  if (!nextSession || !previousSession || nextSession.id !== previousSession.id)
+    return ''
+  if (previousSession.drivers.some((driver) => driver.fastestLapMs !== null))
+    return ''
+
+  // A driver's first crossing only starts their timer, so it has no best lap.
+  const previousDrivers = new Map(
+    previousSession.drivers.map((driver) => [driver.id, driver]),
+  )
+  const firstTimedDriver = nextSession.drivers.find(
+    (driver) =>
+      driver.fastestLapMs !== null &&
+      previousDrivers.get(driver.id)?.fastestLapMs === null,
+  )
+  if (!firstTimedDriver) return ''
+
+  return `Car ${firstTimedDriver.carNumber}, ${firstTimedDriver.name}, records the first timed lap and takes first place.`
+}
+
 function winnerAnnouncement(session) {
   const winner = sortedDrivers(session?.drivers)[0]
   if (!winner) return ''
@@ -182,7 +204,10 @@ function narrationForState(nextState, previousState) {
     return `Flag change. ${flagName(nextState.mode)}.`
   }
 
-  return leaderboardAnnouncement(nextState, previousState)
+  return (
+    leaderboardAnnouncement(nextState, previousState) ||
+    firstTimedLapAnnouncement(nextState, previousState)
+  )
 }
 
 subscribeToRaceState((nextState, previousState) => {
