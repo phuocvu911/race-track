@@ -58,7 +58,7 @@ Switching the server to the Svelte build, once enough pages exist:
 
 ### Design
 
-The design is the "Racetrack Portal" Claude Design canvas: https://claude.ai/artifact/FRAmrUBLHSZ2oFjkRtchTP. The source of truth is the boards of the actual screens: the portal (`Main.dc.html`, `PortalTablet.dc.html`, `PortalPhone.dc.html`), staff unlock (`Login*.dc.html`) and the station and display boards (`FrontDesk.dc.html`, `RaceControl.dc.html`, …). Sketch boards (titles with option letters like "A–F", "K2a–K2g") explore alternatives and may disagree; ignore them unless the user picks one. Read it with the Artifact tool; never change it.
+The design is the "Racetrack Portal" Claude Design canvas; its link is in `CLAUDE.local.md` (gitignored; ask the user if it's missing). The source of truth is the boards of the actual screens: the portal (`Main.dc.html`, `PortalTablet.dc.html`, `PortalPhone.dc.html`), staff unlock (`Login*.dc.html`) and the station and display boards (`FrontDesk.dc.html`, `RaceControl.dc.html`, …). Sketch boards (titles with option letters like "A–F", "K2a–K2g") explore alternatives and may disagree; ignore them unless the user picks one. Read it with the Artifact tool; never change it.
 
 ### Working with the user
 
