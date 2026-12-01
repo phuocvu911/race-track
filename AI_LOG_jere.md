@@ -132,9 +132,14 @@
 - **Kept:** the review findings: check `getItem`'s `null` before `JSON.parse`, treat the parsed data as `unknown` and check its shape, compare `expiresAt` with the current time, wrap the whole body in `try/catch`, remove bad entries through a `clearKey` with its own `try/catch` (so a removal can't throw again in the `catch`), and move the shape check into an `isSavedKey(data): data is SavedKey` type guard so the bad cases share one early return.
 - **Changed or rejected:** I dropped the `console.error` I'd added in the `catch`, since a broken entry is just thrown away. Didn't use a validation library like Zod for one two-field object.
 
-## 23. Code review of the Lock button and it's implementation to the header
+## 23. Code review of the Lock button and its use in the header
 
 - **Asked:** a code review of `Header.svelte` and `LockButton.svelte` after my fixes for the header breaking onto two lines on narrow phones.
 - **Kept:** the review confirmed the layout fixes (no `flex-wrap`, `flex-1 min-w-0` on the title column, `truncate` on the status text and the station name, `shrink-0` on the Home link, the Lock button only when unlocked). From its findings I fixed the Biome formatting, the imports without `.js`, and removed the now redundant `ml-auto` on the button.
 - **Changed or rejected:** rejected making the button 44 px tall: AI took that from a sketch board, the real portal board uses 40 px. Kept the Lock button as a link to Home, since locking means we're done with that station.
 
+## 24. Biome rule for `.js` import extensions
+
+- **Asked:** whether Biome can make sure local imports always end in `.js`, and to add it.
+- **Kept:** `useImportExtensions` in the `correctness` rules with `extensionMappings: { "ts": "js" }`: imports of `.ts` files without `.js` are errors, and `npm run check` (and the Lefthook pre-commit) adds the `.js` automatically. AI tested it on a throwaway file first; component and CSS imports are left alone, and the current code already passes.
+- **Changed or rejected:** rejected the `forceJsExtensions` option, which also flagged correct `.svelte` and `.css` imports and would have broken them.
