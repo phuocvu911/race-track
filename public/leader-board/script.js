@@ -100,6 +100,12 @@ function leaderboardAnnouncement(nextState, previousState) {
   return `Car ${change.driver.carNumber}, ${change.driver.name}, moves ${direction} to ${ordinal(change.rank)} place.`
 }
 
+function winnerAnnouncement(session) {
+  const winner = sortedDrivers(session?.drivers)[0]
+  if (!winner) return ''
+  return ` The winner is ${winner.name}, in car ${winner.carNumber}.`
+}
+
 //sort the drivers by fastest lap time, then by car number if no lap time is available
 function leaderboardRows(session) {
   if (!session?.drivers?.length) {
@@ -135,7 +141,7 @@ function renderLeaderBoard() {
       <div class="stat-row" style="margin-top: 24px"><div class="stat"><span class="label">Race mode</span><strong class="mode-${esc(raceState?.mode ?? 'danger')}">${esc(raceState?.mode ?? 'danger')}</strong></div>
         <div class="stat"><span class="label">Drivers</span><strong>${session?.drivers.length ?? 0}</strong></div></div>
       <div class="narrator-control">
-        <div><p class="eyebrow">Live commentary</p><h2>AI narrator</h2><p class="narrator-status" aria-live="polite">${narratorSupported ? (narratorEnabled ? 'On — announcing race and leaderboard changes.' : 'Off — turn on to hear race updates.') : 'Voice narration is unavailable in this browser.'}</p></div>
+        <div><p class="eyebrow">Live commentary</p><h2>Companion Narrator</h2><p class="narrator-status" aria-live="polite">${narratorSupported ? (narratorEnabled ? 'On — announcing race and leaderboard changes.' : 'Off — turn on to hear race updates.') : 'Voice narration is unavailable in this browser.'}</p></div>
         <button class="button narrator-button" type="button" data-action="toggle-narrator" aria-pressed="${narratorEnabled}" ${narratorSupported ? '' : 'disabled'}>${narratorEnabled ? 'Turn off' : 'Turn on'}</button>
       </div>
     </section>
@@ -165,7 +171,7 @@ function narrationForState(nextState, previousState) {
   const finished =
     previousState.mode !== 'finished' && nextState.mode === 'finished'
   if (finished) {
-    return `Race complete. ${flagName('finished')} is out.`
+    return `Race complete. ${flagName('finished')} is out.${winnerAnnouncement(nextState.activeSession)}`
   }
 
   if (
@@ -191,7 +197,7 @@ app.addEventListener('click', (event) => {
   saveNarratorPreference()
   if (narratorEnabled) {
     window.speechSynthesis.resume()
-    narrate('AI narrator enabled. Live race updates will be announced.')
+    narrate('Companion Narrator enabled. Live race updates will be announced.')
   } else {
     window.speechSynthesis.cancel()
   }
