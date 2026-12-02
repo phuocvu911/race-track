@@ -209,3 +209,9 @@
 - **Asked:** which phone values the menu's station rows and the undo toast need, and then to add them.
 - **Kept:** phone values first and the existing desktop values behind `md:`, from the `PortalPhone` and `Main` boards. Rows: `min-h-15`, `py-1.5 pr-3 pl-4` (level with the heading's 16 px), a 36 px icon tile, 15 px name, 12.5 px "Auto-locks in", and a 44 px Lock button. Toast: full width with 12 px margins (`inset-x-3`), 56 px tall, the text `flex-1` so Undo sits on the right, and a 44 px Undo button; from `md` it's centred with `md:inset-x-auto md:left-1/2 md:-translate-x-1/2`, 52 px tall, as before.
 - **Changed or rejected:** kept my own `font-semibold` on the rows' Lock buttons (the board uses 500).
+
+## 38. Server crash on a malformed command reply
+
+- **Asked:** whether the backend could be crashed by sending a socket request without an ack func.
+- **Kept:** AI tested three cases against a copy of the server: no reply callback, only a callback, and a non-function in the callback's place. The last one crashed the whole server (`TypeError: callback is not a function`): `callback?.()` only skips `undefined`, and the error was thrown a second time inside the `catch`. `acknowledge` in `src/sockets.js` now uses the callback only if it's a function and a no-op otherwise; the same test keeps the server running.
+- **Changed or rejected:** only needs a valid staff key to trigger, and the Svelte client always passes a real function, but one line in the console was enough to stop the race server. AI's first test runs used the real `data/race-state.json` while my dev server was running, and one test server crashed on its startup save; the file was checked afterwards (valid) and the retest ran in an isolated copy with its own data folder.

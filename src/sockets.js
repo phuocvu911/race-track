@@ -5,11 +5,18 @@ const roleKeys = {
 }
 
 function acknowledge(callback, operation) {
+  // A client can send anything in the callback's place; calling a non-function would throw outside the try and crash the server.
+  const reply =
+    typeof callback === 'function'
+      ? callback
+      : () => {
+          // The client didn't ask for a reply.
+        }
   try {
     const result = operation()
-    callback?.({ ok: true, result })
+    reply({ ok: true, result })
   } catch (error) {
-    callback?.({ ok: false, error: error.message })
+    reply({ ok: false, error: error.message })
   }
 }
 
