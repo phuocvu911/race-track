@@ -67,8 +67,9 @@ export function createSocketHandlers(io, store, accessKeys) {
       if (socket.data.role !== role) return
       socket.on(event, (payload, callback) => {
         acknowledge(callback, () => {
-          action(payload ?? {})
+          const result = action(payload ?? {})
           afterAction()
+          return result
         })
       })
     })
