@@ -403,3 +403,9 @@
 - **Asked:** the latest board's drag and drop for the driver list.
 - **Kept:** on a computer with a mouse, a driver row can be dragged (grip on hover): dropping it on an open car moves the driver, on another driver swaps them, with a "Move here" or "Swap with …" pill on the row under the pointer; the menu's move and swap moved to `driverMoves.ts` so both use the same code and toasts.
 - **Changed or rejected:** AI's first version dragged the row itself, which the browser showed as a messy screenshot of the page around it; I had it drag a clean card of the driver instead, kept compact so it doesn't cover the "Move here" label.
+
+## 68. Grab cursor stuck while the move menu is open
+
+- **Asked:** why the cursor stayed a grab hand while a driver's move menu was open.
+- **Kept:** the menu and its full-screen click-catcher sit inside the draggable row and inherited its grab cursor, so both now set `cursor-auto` themselves.
+- **Changed or rejected:** nothing.

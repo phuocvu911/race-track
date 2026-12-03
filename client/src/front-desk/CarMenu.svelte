@@ -59,10 +59,11 @@
 
 <!-- Catches the click outside, so it closes the menu without also pressing what's underneath. Keyboard users close with Esc. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="fixed inset-0 z-5" onclick={onclose}></div>
+<!-- `cursor-auto` here and on the menu: the cursor is inherited, and in a draggable driver row it would otherwise be the grab hand. -->
+<div class="fixed inset-0 z-5 cursor-auto" onclick={onclose}></div>
 <div
   class={[
-    'absolute left-0 top-full mt-1.5 z-6 rounded-xl border border-zinc-200 bg-white shadow-xl overflow-hidden',
+    'absolute left-0 top-full mt-1.5 z-6 cursor-auto rounded-xl border border-zinc-200 bg-white shadow-xl overflow-hidden',
     heading ? 'w-60' : 'w-50',
   ]}
   role="listbox"
