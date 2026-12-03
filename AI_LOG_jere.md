@@ -409,3 +409,9 @@
 - **Asked:** why the cursor stayed a grab hand while a driver's move menu was open.
 - **Kept:** the menu and its full-screen click-catcher sit inside the draggable row and inherited its grab cursor, so both now set `cursor-auto` themselves.
 - **Changed or rejected:** nothing.
+
+## 69. No focus ring on the pencil after editing
+
+- **Asked:** why the pencil looked selected after saving a name with Enter.
+- **Kept:** focus still goes back to the pencil so Tab continues from the row, but with `focusVisible: false`, so there's no ring until the keyboard moves on.
+- **Changed or rejected:** nothing.

@@ -70,12 +70,14 @@
     input?.select()
   }
 
-  /** Leaves the edit mode and puts focus back on the pencil, where the keyboard user was. */
+  /** Leaves the edit mode and puts focus back on the pencil (quietly), where the keyboard user was. */
   async function stopEditing() {
     editing = false
     editError = null
     await tick()
-    editButton?.focus()
+    // Focus goes back so Tab continues from this row, but without the focus ring: after Enter or Esc it looked
+    // like the pencil was still selected. The ring comes back as soon as the keyboard moves on.
+    editButton?.focus({ focusVisible: false })
   }
 
   async function saveName() {
