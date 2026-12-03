@@ -12,6 +12,7 @@
   import { canSend, emit } from '../lib/socket.svelte.js'
   import type { Driver } from '../lib/types.js'
   import CarPicker from './CarPicker.svelte'
+  import { type MoveContext, moveDriver, swapDrivers } from './driverMoves.js'
   import type { Toast } from './toast.js'
 
   interface Props {
@@ -116,70 +117,12 @@
     else stopEditing()
   }
 
-  /** Swaps cars with another driver right away; Undo swaps them back (swapping again). */
-  async function swapWith(other: Driver) {
-    // Copied now: after the swap this row shows the other driver's car, but Undo still needs both.
-    const { id: driverId, name } = driver
-    const { id: otherDriverId, name: otherName } = other
-    const payload = { sessionId, driverId, otherDriverId }
-    const res = await emit('frontdesk:swap-drivers', payload)
-    if (!res.ok) {
-      ontoast({
-        kind: 'error',
-        text: `Couldn’t swap ${name} and ${otherName}.`,
-      })
-      return
-    }
-    ontoast({
-      kind: 'added',
-      text: `${name} and ${otherName} swapped cars.`,
-      short: `${name} ↔ ${otherName}`,
-      sessionId,
-      undo: async () => {
-        const back = await emit('frontdesk:swap-drivers', payload)
-        if (!back.ok) {
-          ontoast({ kind: 'error', text: `Couldn’t swap them back.` })
-        }
-      },
-    })
-  }
-
-  /** Moves the driver to another car right away; Undo moves them back. */
-  async function move(to: number) {
-    // Copied now: after the move this row shows another car, but Undo still needs them.
-    const { id: driverId, name, carNumber: from } = driver
-    const res = await emit('frontdesk:save-driver', {
-      sessionId,
-      driverId,
-      name,
-      carNumber: to,
-    })
-    if (!res.ok) {
-      const after = validateDriver(drivers, { name, carNumber: to, driverId })
-      ontoast({
-        kind: 'error',
-        text: after?.field === 'car' ? after.message : `Couldn’t move ${name}.`,
-      })
-      return
-    }
-    ontoast({
-      kind: 'added',
-      text: `${name} moved to car ${to}.`,
-      short: `${name} moved to car ${to}`,
-      sessionId,
-      undo: async () => {
-        const back = await emit('frontdesk:save-driver', {
-          sessionId,
-          driverId,
-          name,
-          carNumber: from,
-        })
-        if (!back.ok) {
-          ontoast({ kind: 'error', text: `Couldn’t move ${name} back.` })
-        }
-      },
-    })
-  }
+  /** For moving or swapping from this row's car menu. */
+  const moves: MoveContext = $derived({
+    sessionId,
+    drivers: () => drivers,
+    ontoast,
+  })
 
   /** Removes the driver right away; Undo adds them back with the same name and car. */
   async function remove() {
@@ -228,11 +171,11 @@
   tooltipSide="top"
   dark
   disabled={offline}
-  onpick={move}
+  onpick={(to) => moveDriver(moves, driver, to)}
   swaps={others.map((d) => ({ car: d.carNumber, name: d.name }))}
   onswap={(car) => {
     const other = others.find((d) => d.carNumber === car)
-    if (other) swapWith(other)
+    if (other) swapDrivers(moves, driver, other)
   }}
 />
 {#if editing}
