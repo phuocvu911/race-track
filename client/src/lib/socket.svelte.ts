@@ -1,6 +1,11 @@
 import { io, type Socket } from 'socket.io-client'
 import { clearKey, loadKey, saveKey } from './session.js'
-import type { RaceState, ServerToClientEvents } from './types.js'
+import type {
+  Ack,
+  ClientToServerEvents,
+  RaceState,
+  ServerToClientEvents,
+} from './types.js'
 
 /** Who this page connects as, sent in the handshake's `auth`. `public` needs no key; the others need their own access key. */
 export type Role = 'public' | 'race-control' | 'front-desk' | 'lap-line-tracker'
@@ -36,7 +41,13 @@ export const race = $state<{
 /** How long a first connection may keep failing before it counts as unreachable. */
 const CONNECT_GRACE_MS = 4000
 
-let socket: Socket<ServerToClientEvents> | null = null
+/** How long a command may wait for the server's reply. */
+const COMMAND_TIMEOUT_MS = 5000
+
+/** A socket typed for both directions: what the server sends and the commands the client sends. */
+type RaceSocket = Socket<ServerToClientEvents, ClientToServerEvents>
+
+let socket: RaceSocket | null = null
 let graceTimer: ReturnType<typeof setTimeout> | undefined
 let hasConnected = false
 
@@ -46,7 +57,7 @@ function isNetworkError(err: Error): boolean {
 }
 
 /** Opens a new socket as `role`. It starts connecting right away, but nothing on the page reacts to it until it's adopted. */
-function create(role: Role, accessKey?: string): Socket<ServerToClientEvents> {
+function create(role: Role, accessKey?: string): RaceSocket {
   return io({
     auth: { role, accessKey },
     transports: ['websocket'],
@@ -54,7 +65,7 @@ function create(role: Role, accessKey?: string): Socket<ServerToClientEvents> {
 }
 
 /** Makes `next` the page's socket, shutting down the current one first. */
-function adopt(next: Socket<ServerToClientEvents>, role: Role) {
+function adopt(next: RaceSocket, role: Role) {
   // Listeners go first, so closing the old socket doesn't report a disconnect.
   socket?.removeAllListeners()
   socket?.close()
@@ -144,4 +155,29 @@ export function unlock(role: StaffRole, key: string): Promise<boolean> {
 export function lock(role: StaffRole): void {
   clearKey(role)
   adopt(create('public'), 'public')
+}
+
+/** Whether commands can be sent right now; staff pages pause their buttons otherwise. Reactive when read in markup or `$derived`. */
+export function canSend(): boolean {
+  return race.connection === 'connected'
+}
+
+/** Sends a command and resolves with the server's reply. Never throws: no connection or no reply in time also come back as `{ ok: false, error }`. */
+export async function emit<E extends keyof ClientToServerEvents>(
+  event: E,
+  payload: Parameters<ClientToServerEvents[E]>[0],
+): Promise<Ack> {
+  if (!socket?.connected) {
+    return { ok: false, error: 'Not connected to the server.' }
+  }
+
+  try {
+    // Socket.IO's types can't be resolved for a generic event name; emit's own signature already checks event and payload.
+    const timed = socket.timeout(COMMAND_TIMEOUT_MS) as unknown as {
+      emitWithAck(event: string, payload: unknown): Promise<Ack>
+    }
+    return await timed.emitWithAck(event, payload)
+  } catch {
+    return { ok: false, error: "The server didn't answer. Try again." }
+  }
 }

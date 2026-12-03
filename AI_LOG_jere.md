@@ -218,8 +218,20 @@
 - **Kept:** the `MODE` lookup (word and dot color for Safe, Hazard and Danger) moved from `Header.svelte` into `lib/modes.ts`; the Header imports it and works as before. On the Front Desk card, an `{#if}` shows the `CheckeredFlag` when the mode is `finished` and otherwise a dot in `MODE[mode].color`.
 - **Changed or rejected:** no shared `ModeDot` component yet: the Header's indicator also has the ring, the spinner and the faded state, so a component would only have one real user. Worth it once a third screen needs the same dot or flag.
 
+## 37. Types for the commands the client sends
+
+- **Asked:** an `Ack` type and a `ClientToServerEvents` type, as groundwork for the Front Desk's "New session" button.
+- **Kept:** in `types.ts`, `Ack` (`{ ok: true; result } | { ok: false; error }`, the shape of `acknowledge` in `src/sockets.js`) and `ClientToServerEvents` with all nine commands from the README's table, their payloads read from `src/state.js` (for example `save-driver` takes `sessionId`, optional `driverId`, `name` and `carNumber`; `set-mode` takes every mode except `finished`). Commands without data take an empty `NoPayload` object, with a comment on why it can't be left out.
+- **Changed or rejected:** typed every command now instead of only `create-session`, since the payloads are short and the screens will need them soon. Noted in the comment that `result` is always `undefined` for now, because the server's `bind` drops the store's return value; changing that is a backend decision.
+
 ## 38. Server crash on a malformed command reply
 
 - **Asked:** whether the backend could be crashed by sending a socket request without an ack func.
 - **Kept:** AI tested three cases against a copy of the server: no reply callback, only a callback, and a non-function in the callback's place. The last one crashed the whole server (`TypeError: callback is not a function`): `callback?.()` only skips `undefined`, and the error was thrown a second time inside the `catch`. `acknowledge` in `src/sockets.js` now uses the callback only if it's a function and a no-op otherwise; the same test keeps the server running.
 - **Changed or rejected:** only needs a valid staff key to trigger, and the Svelte client always passes a real function, but one line in the console was enough to stop the race server. AI's first test runs used the real `data/race-state.json` while my dev server was running, and one test server crashed on its startup save; the file was checked afterwards (valid) and the retest ran in an isolated copy with its own data folder.
+
+## 39. One type for the page's socket
+
+- **Asked:** a `RaceSocket` type to replace the repeated `Socket<ServerToClientEvents, ClientToServerEvents>` in `socket.svelte.ts`.
+- **Kept:** `type RaceSocket = Socket<ServerToClientEvents, ClientToServerEvents>`, used for the module's `socket`, `create`'s return type and `adopt`'s parameter. I had already fixed `create`'s return type myself, which still said `Socket<ServerToClientEvents>`; TypeScript hadn't complained because Socket.IO's default for the second parameter allows any event.
+- **Changed or rejected:** not exported, since nothing outside the module touches the socket.
