@@ -4,9 +4,7 @@
   import { clearKey, unlockedStations } from '../../session.js'
   import type { StaffRole } from '../../socket.svelte.js'
   import { STATION_ICONS, STATION_NAMES } from '../../stations.js'
-
-  /** How long a lock can be undone before the keys are deleted. */
-  const UNDO_MS = 5000
+  import UndoToast from '../UndoToast.svelte'
 
   /** Stations with a saved key. `sessionStorage` isn't reactive, so this is read again after keys change. */
   let unlocked = $state(unlockedStations())
@@ -19,7 +17,6 @@
 
   /** Stations locked in the menu but whose keys are kept until the undo time is over. */
   let pending = $state<StaffRole[]>([])
-  let timer: ReturnType<typeof setTimeout> | undefined
   /** What the menu shows: unlocked stations, minus the pending ones. */
   const visible = $derived(unlocked.filter((s) => !pending.includes(s.role)))
   const unlockedCount = $derived(visible.length)
@@ -40,17 +37,14 @@
     pending = []
   }
 
-  /** Hides these stations now and deletes their keys after `UNDO_MS`. An earlier pending lock is committed first. */
+  /** Hides these stations now; `UndoToast` calls `commit` when its time is up. An earlier pending lock is committed first. */
   function startPending(roles: StaffRole[]) {
     if (pending.length > 0) commit()
-    clearTimeout(timer)
     pending = roles
-    timer = setTimeout(commit, UNDO_MS)
   }
 
   /** Cancels the pending lock. The keys were never deleted, so emptying `pending` brings the rows back. */
   function undo() {
-    clearTimeout(timer)
     pending = []
     if (reopen) menu?.showPopover()
     reopen = false
@@ -138,25 +132,16 @@
   ></div>
 {/if}
 
-<div role="status">
-  {#if pending.length > 0}
-    <div
-      class="fixed inset-x-3 bottom-6 z-20 flex items-center gap-2.5 h-14 pr-2 pl-4 rounded-xl border border-zinc-200 bg-white shadow-lg text-sm md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:gap-3.5 md:h-13 md:rounded-[10px]"
-    >
-      <Lock class="size-4" />
-      <span class="flex-1 font-medium md:flex-none">
-        {pending.length}
-        station{pending.length === 1 ? '' : 's'}
-        locked
-      </span>
-      <button
-        class="h-11 px-4 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-medium text-sm cursor-pointer md:h-9 md:px-3 md:rounded-md md:text-[13px]"
-        type="button"
-        onpointerdown={() => (reopen = open)}
-        onclick={undo}
-      >
-        Undo
-      </button>
-    </div>
-  {/if}
-</div>
+<UndoToast
+  pending={pending.length > 0 ? pending : null}
+  onundo={undo}
+  onexpire={commit}
+  onundopointerdown={() => (reopen = open)}
+>
+  <Lock class="size-4" />
+  <span>
+    {pending.length}
+    station{pending.length === 1 ? '' : 's'}
+    locked
+  </span>
+</UndoToast>

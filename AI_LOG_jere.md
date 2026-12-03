@@ -235,3 +235,9 @@
 - **Asked:** a `RaceSocket` type to replace the repeated `Socket<ServerToClientEvents, ClientToServerEvents>` in `socket.svelte.ts`.
 - **Kept:** `type RaceSocket = Socket<ServerToClientEvents, ClientToServerEvents>`, used for the module's `socket`, `create`'s return type and `adopt`'s parameter. I had already fixed `create`'s return type myself, which still said `Socket<ServerToClientEvents>`; TypeScript hadn't complained because Socket.IO's default for the second parameter allows any event.
 - **Changed or rejected:** not exported, since nothing outside the module touches the socket.
+
+## 48. Shared undo toast
+
+- **Asked:** to make the lock menu's undo toast its own component, so the Front Desk's delete can use it too.
+- **Kept:** `UndoToast` in `lib/components` with the look, the 5 s timer that pauses while it's hovered or focused, and Undo; `LockMenu` now uses it and only keeps what's pending and what commit and undo do.
+- **Changed or rejected:** nothing.
