@@ -8,6 +8,7 @@ const validModes = new Set(['safe', 'hazard', 'danger', 'finished'])
 function freshState(raceDurationMs) {
   return {
     sessions: [],
+    lastSequence: 0,
     activeSessionId: null,
     displaySessionId: null,
     mode: 'danger',
@@ -26,6 +27,7 @@ function parseState(filePath, raceDurationMs) {
     return {
       ...freshState(raceDurationMs),
       ...saved,
+      lastSequence: saved.lastSequence ?? highestSequence(saved.sessions),
       raceDurationMs,
     }
   } catch (error) {
@@ -36,6 +38,14 @@ function parseState(filePath, raceDurationMs) {
       },
     )
   }
+}
+
+/** The highest "Session N" number in use, for saves from before `lastSequence` existed. */
+function highestSequence(sessions) {
+  return Math.max(
+    0,
+    ...sessions.map((s) => Number(s.label.match(/\d+$/)?.[0]) || 0),
+  )
 }
 
 export function createStateStore(filePath, raceDurationMs) {
@@ -97,10 +107,11 @@ export function createStateStore(filePath, raceDurationMs) {
   }
 
   function createSession() {
-    const sequence = state.sessions.length + 1
+    state.lastSequence++
+
     const session = {
       id: randomUUID(),
-      label: `Race session ${String(sequence).padStart(2, '0')}`,
+      label: `Session ${state.lastSequence}`,
       status: 'upcoming',
       drivers: [],
       createdAt: Date.now(),
