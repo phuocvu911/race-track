@@ -1,5 +1,7 @@
 # AI log
 
+> AI (Claude Code) wrote most of the commit messages and most of these entries, which I read and edited. The design was made mainly with Claude Design; the pages are built from its boards.
+
 ## 1. Shared types for the race state
 
 - **Asked:** TypeScript types for the data the server sends in `race:state` (`Mode`, `SessionStatus`, `Driver`, `Session`, `RaceState`, `ServerToClientEvents`), based on `publicState()` in `src/state.js`.

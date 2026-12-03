@@ -64,6 +64,10 @@ The design is the "Racetrack Portal" Claude Design canvas; its link is in `CLAUD
 
 - The user is building the frontend themselves to learn Svelte and TypeScript. Explain and guide; don't write their code unless asked.
 - Each team member has their own AI log at the repo root: `AI_LOG_<name>.md` (`AI_LOG_jere.md` for Jere, `AI_LOG_hoang.md` for Hoang). Whenever Claude writes code into the repo, it adds a numbered entry (Asked / Kept / Changed or rejected) to the log of the person it's working with, committed together with that code. If it's unclear who that is, check `git config user.name` or ask.
+- Log entries are the user's own reflection on using AI, so write them as they would:
+  - In their voice: "I" is the user and Claude is "AI" (e.g. "AI suggested keeping the button inline; I moved it too").
+  - Short enough to write in under a minute: one sentence per bullet, no props lists, nested bullets or explanations of how the code works.
+  - **Changed or rejected** is only what the user changed in or rejected from AI's output, not Claude's own design choices. If nothing was changed, say so.
 
 ## Tooling
 
