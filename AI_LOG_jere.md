@@ -236,8 +236,146 @@
 - **Kept:** `type RaceSocket = Socket<ServerToClientEvents, ClientToServerEvents>`, used for the module's `socket`, `create`'s return type and `adopt`'s parameter. I had already fixed `create`'s return type myself, which still said `Socket<ServerToClientEvents>`; TypeScript hadn't complained because Socket.IO's default for the second parameter allows any event.
 - **Changed or rejected:** not exported, since nothing outside the module touches the socket.
 
+## 40. Front Desk split into components
+
+- **Asked:** to move the session cards, the On track card, the New session button and the selected session's panel out of `FrontDesk.svelte` into their own components.
+- **Kept:** `SessionCard`, `OnTrackCard`, `NewSessionButton` and `SessionEditor` in `src/front-desk/`, with the editor inside `{#key selected.id}` so switching sessions resets its form.
+- **Changed or rejected:** AI suggested keeping the New session button inline; I moved it too, since nothing else on the page uses its state.
+
+## 41. First free car for a new driver
+
+- **Asked:** how to get the first car that isn't taken in the session.
+- **Kept:** `CARS` (1–8), a `takenCars` Set from the drivers' car numbers, `firstFreeCar`, and a `car` that uses `pickedCar` while it's still free and `firstFreeCar` otherwise.
+- **Changed or rejected:** nothing; AI explained `Array.from`, `Set` and why `$state(firstFreeCar)` wouldn't follow new drivers.
+
+## 42. Car tile hover from the Front Desk board
+
+- **Asked:** how to do the car tile's hover animation from the new design, as a list of changes to my code.
+- **Kept:** a `group` button with two stacked layers, the number sliding up and a chevron sliding in on hover or keyboard focus, and the hover classes left out with `!menuOpen &&` while the menu is open.
+- **Changed or rejected:** nothing.
+
+## 43. Review of the session editor
+
+- **Asked:** a review of `SessionEditor` and `DeleteSessionButton`.
+- **Kept:** the list of findings: "Car null" in a full session, the car button's double focus ring, the delete button not showing its error or `deleting` state, the Add button without a `type`, and a few leftovers and sizes that differ from the board.
+- **Changed or rejected:** I'm going through them one by one, starting with the full session.
+
+## 44. Full session locks the add-driver row
+
+- **Asked:** how to handle a full session, from the Front Desk board, and then for AI to finish it after I'd added `full`, `disabled` and the "–" on the car tile.
+- **Kept:** the name input and Add disabled when full, the field faded to 60% and Add to 40%, the "Session is full" help text, no slide animation on a disabled tile, and `enabled:hover:` on the car, Add and Delete buttons so disabled buttons don't react to hover.
+- **Changed or rejected:** nothing.
+
+## 45. AddDriverForm and CarPicker components
+
+- **Asked:** to move existing parts to `AddDriverForm` and `CarPicker` components.
+- **Kept:** `AddDriverForm` with the label, form, help text and all the add state, and `CarPicker` with the car tile and `menuOpen`, taking `car` as its only prop for now.
+- **Changed or rejected:** AI suggested waiting with `CarPicker` until the dropdown exists; I had it created now.
+
+## 46. Open car row
+
+- **Asked:** the row for a car without a driver, from the Front Desk board.
+- **Kept:** an `<li>` with a dashed grey car tile and "Open", inline in the list instead of its own component.
+- **Changed or rejected:** dropped AI's `text-[15px]` on the tile and kept the default size.
+
+## 47. Driver row
+
+- **Asked:** the row for a car with a driver, like the open car row.
+- **Kept:** `DriverRow` with a black car tile, the name, and pencil and trash icon buttons with "Edit name" and "Remove driver" tooltips, from the latest board; the buttons don't do anything yet.
+- **Changed or rejected:** AI's first version followed an older board with a text Edit button, so I had it redone; I also swapped `Trash2` for `Trash`.
+
 ## 48. Shared undo toast
 
 - **Asked:** to make the lock menu's undo toast its own component, so the Front Desk's delete can use it too.
 - **Kept:** `UndoToast` in `lib/components` with the look, the 5 s timer that pauses while it's hovered or focused, and Undo; `LockMenu` now uses it and only keeps what's pending and what commit and undo do.
 - **Changed or rejected:** nothing.
+
+## 49. Deleting an empty session with undo
+
+- **Asked:** to hook the Delete session button up to the undo toast for empty sessions, like the Front Desk board.
+- **Kept:** the button only reports the click with `ondelete`, and `FrontDesk` hides the session, selects its neighbour, shows the toast, and sends the delete when the time is up or the page closes.
+- **Changed or rejected:** nothing.
+
+## 50. Delete confirmation for sessions with drivers
+
+- **Asked:** the confirmation dialog from the Front Desk board, set up like shadcn's AlertDialog: the backdrop does nothing, Esc closes it like Cancel, and focus starts on Cancel.
+- **Kept:** `DeleteSessionDialog` on a native `<dialog>` with `showModal()`, which already behaves that way; it deletes right away, shows "Couldn't delete … Try again." on failure, and ignores Esc while the delete is being sent. `DeleteSessionButton` opens it when the session has drivers.
+- **Changed or rejected:** rounded the dialog and its buttons with `rounded-2xl` and `rounded-xl` instead of the board's 14 px and 10 px, took the fixed size off the error icon, and had AI change the error text from 13 px to `text-sm`.
+
+## 51. New session makes a pending delete final
+
+- **Asked:** to delete the pending session right away when a new one is created during the undo time, since the new one got the next number while the old one still counted.
+- **Kept:** a `beforecreate` prop on `NewSessionButton` that's awaited before creating; `FrontDesk` passes `commit`, so the delete goes through and the toast closes first.
+- **Changed or rejected:** nothing.
+
+## 52. One undo toast for the whole Front Desk
+
+- **Asked:** to change the Front Desk's toast so deleting a session, removing a driver and adding a driver can share it, like the board's one toast at a time.
+- **Kept:** a `Toast` type in `front-desk/toast.ts` with a text, an icon kind, and `undo` and `commit` functions; `FrontDesk` shows one at a time, and a new toast or New session makes the old change final. Session delete now goes through it.
+- **Changed or rejected:** nothing.
+
+## 53. Removing a driver with undo
+
+- **Asked:** to connect the driver row's trash button to the delete and the undo toast.
+- **Kept:** the driver is removed on the server right away and the toast says "… removed from car …"; Undo adds them back with the same name and car, and `commit` became optional since there's nothing left to send.
+- **Changed or rejected:** nothing.
+
+## 54. Error toasts
+
+- **Asked:** support for the board's error toast, for changes that fail after their buttons are gone.
+- **Kept:** an `error` kind with a red message and no Undo button, shown when a delayed session delete fails ("… It's back in the list."), when removing a driver fails, and when Undo can't add the driver back; `UndoToast` hides its Undo button when there's nothing to undo.
+- **Changed or rejected:** switched the toast's arbitrary sizes to standard ones: `rounded-2xl` on phone and `rounded-xl` from `md` instead of 12 px and 10 px, and `text-sm` for Undo instead of 13 px.
+
+## 55. Toast dropped when its session is gone
+
+- **Asked:** to remove a driver's Undo when the session they were in gets deleted during the undo time.
+- **Kept:** toasts now carry their `sessionId`, and `FrontDesk` drops the toast without committing when that session disappears from the server, e.g. deleted through the dialog, on another screen, or racing.
+- **Changed or rejected:** nothing.
+
+## 56. Add driver errors on the right input
+
+- **Asked:** to make the add-driver checks match the server's and to highlight the input a server error belongs to.
+- **Kept:** a shared `validateDriver` in `lib/race.ts` with the server's rules and the board's wording, run before sending and again after a server error to see whether the name or the car caused it; the name field or the car tile turns red, and anything else shows "Couldn't add …" with Try again.
+- **Changed or rejected:** nothing.
+
+## 57. Added-driver toast ends the old Undo
+
+- **Asked:** to stop an old Undo from failing when I remove a driver, add someone with the same name, and then press Undo.
+- **Kept:** adding a driver now shows the board's "… added to car …" toast with Undo, which replaces the old toast like any new one; the new driver's id is looked up by car, since the server doesn't return it.
+- **Changed or rejected:** nothing.
+
+## 58. Edit and move drivers, shared tooltip and car menu
+
+- **Asked:** to build the driver row from the latest board (inline name editing and moving a driver to another car), and to make the tooltip and the car menu components.
+- **Kept:** a shared `Tooltip` in `lib/components` (four sides, delay, hidden on touch), a `CarMenu` list used by `CarPicker` for both picking a new driver's car and moving a booked driver, and a `DriverRow` with the black car tile, the edit mode with Save, Cancel, Enter and Esc and its error popover, and a "moved to car" toast with Undo.
+- **Changed or rejected:** nothing.
+
+## 59. Enter in the edit row, and the picked car's solid border
+
+- **Asked:** to make Enter on an unchanged name just leave the edit mode, and to add the solid border I designed for a car picked by hand.
+- **Kept:** Enter and Esc now stop the browser's default, which had "clicked" the pencil again after focus moved back to it; `CarPicker` gets a `picked` prop, so a hand-picked car has a solid border and the automatic one stays dashed.
+- **Changed or rejected:** nothing.
+
+## 60. Front Desk offline state
+
+- **Asked:** the board's offline state for the Front Desk.
+- **Kept:** a `canSend()` helper in `socket.svelte.ts`; while the connection is down, New session, Delete session, the add form and each row's buttons are disabled, the rows fade to half, open car menus close, and the help line says "Changes are paused until the connection is back." The Header's status bar already shows "Reconnecting…".
+- **Changed or rejected:** had the add form's car tile fade to 60% too when it's disabled, like the name field next to it; the board leaves it as is.
+
+## 61. Neighbour selected after any delete
+
+- **Asked:** to select the deleted session's neighbour after a delete through the dialog, like after an Undo delete.
+- **Kept:** `FrontDesk` remembers where the selected session was in the list and selects whichever session took its place once it's gone, so it works for the dialog, the Undo delete, other screens and a race starting; `deleteSession` no longer picks the neighbour itself.
+- **Changed or rejected:** nothing.
+
+## 62. Front Desk on tablet and phone
+
+- **Asked:** to fetch the latest Front Desk boards and build the tablet and phone layouts.
+- **Kept:** below desktop the sessions become a scrolling strip above the editor (compact "New" button, divider, On track card and session cards, with a fade at the edge), plus the boards' phone sizes for the editor, add form, rows, delete button and dialog, shorter toast texts on phones, and the "Tap the number to change the car." hint on touch screens.
+- **Changed or rejected:** I noticed "Delete session" and "New session" lost their space on wider screens, because Svelte trims the space at the start of a tag; AI fixed it with `{' '}`.
+
+## 63. Car tile roll when the car changes
+
+- **Asked:** the board's blue "roll" on the add form's car tile, for when the car changes under you.
+- **Kept:** Svelte's `fly` transition on the number inside `{#key car}` (old one out downwards, new one in from above with a bounce) and blue classes on the tile for 3 s; it plays whenever the car changes without me picking it, and only the colour changes with reduced motion.
+- **Changed or rejected:** AI first copied the board's CSS keyframes into `app.css`; I asked whether they were all needed and had it switched to `fly`, which needs no keyframes. AI also only rolled it while a name was typed; I had it roll always.
