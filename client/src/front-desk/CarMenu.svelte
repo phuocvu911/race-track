@@ -33,13 +33,24 @@
   }: Props = $props()
 
   let list = $state<HTMLDivElement>()
+  /** Opens above the tile instead of below, when there isn't room below on screen (e.g. car 8's menu). */
+  let up = $state(false)
 
-  // Focus the chosen car (or the first) when the menu opens, so the arrow keys work right away.
+  // When the menu opens: flip it up if it would run off the bottom of the screen (and fits above),
+  // then focus the chosen car (or the first) so the arrow keys work right away.
   $effect(() => {
-    const chosen = list?.querySelector<HTMLButtonElement>(
+    if (!list) return
+    const menu = list.getBoundingClientRect()
+    const tile = list.offsetParent?.getBoundingClientRect()
+    const margin = 8
+    if (tile && menu.bottom > window.innerHeight - margin) {
+      up = tile.top - menu.height - margin >= 0
+    }
+    const chosen = list.querySelector<HTMLButtonElement>(
       '[aria-selected="true"]',
     )
-    ;(chosen ?? list?.querySelector('button'))?.focus()
+    // `preventScroll`: the menu may still be moving up, and focusing shouldn't scroll the page to it.
+    ;(chosen ?? list.querySelector('button'))?.focus({ preventScroll: true })
   })
 
   function onkeydown(e: KeyboardEvent) {
@@ -63,7 +74,8 @@
 <div class="fixed inset-0 z-5 cursor-auto" onclick={onclose}></div>
 <div
   class={[
-    'absolute left-0 top-full mt-1.5 z-6 cursor-auto rounded-xl border border-zinc-200 bg-white shadow-xl overflow-hidden',
+    'absolute left-0 z-6 cursor-auto rounded-xl border border-zinc-200 bg-white shadow-xl overflow-hidden',
+    up ? 'bottom-full mb-1.5' : 'top-full mt-1.5',
     heading ? 'w-60' : 'w-50',
   ]}
   role="listbox"

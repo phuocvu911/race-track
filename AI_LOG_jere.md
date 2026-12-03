@@ -415,3 +415,9 @@
 - **Asked:** why the pencil looked selected after saving a name with Enter.
 - **Kept:** focus still goes back to the pencil so Tab continues from the row, but with `focusVisible: false`, so there's no ring until the keyboard moves on.
 - **Changed or rejected:** nothing.
+
+## 70. Car menu opens upwards near the bottom
+
+- **Asked:** to stop the bottom rows' car menu from opening so far down that I had to scroll.
+- **Kept:** when the menu opens, it checks whether it fits below the tile on screen; if not, and it fits above, it opens upwards instead.
+- **Changed or rejected:** nothing.
