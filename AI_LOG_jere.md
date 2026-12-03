@@ -427,3 +427,9 @@
 - **Asked:** to create the latest board's car menu for adding a driver: nothing picked at first, and picking the checked car again goes back to the automatic one.
 - **Kept:** the menu only checks a car picked by hand; until then it marks the car that will be used with "· auto", and picking the checked car again returns to automatic.
 - **Changed or rejected:** I added a "Pick a car" title to the board afterwards, so the menu got it too, and the tile's tooltip now says "Pick a car" instead of "Change car".
+
+## 72. Page URLs without the trailing slash in dev
+
+- **Asked:** to make the dev server open `/front-desk` and the other pages without typing the trailing slash.
+- **Kept:** a small plugin in `client/vite.config.js` that serves `/front-desk` like `/front-desk/`, as the Express server already does; before, Vite showed the home page instead.
+- **Changed or rejected:** nothing.
