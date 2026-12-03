@@ -2,9 +2,10 @@
   import { ArrowLeft, LoaderCircle } from '@lucide/svelte'
   import { clock } from '../../clock.svelte.js'
   import CheckeredFlag from '../../icons/CheckeredFlag.svelte'
+  import { MODE } from '../../modes.js'
   import { race, type StaffRole } from '../../socket.svelte.js'
   import { STATION_NAMES } from '../../stations.js'
-  import type { Mode, RaceState } from '../../types.js'
+  import type { RaceState } from '../../types.js'
   import LockButton from './LockButton.svelte'
   import LockMenu from './LockMenu.svelte'
   import StatusBar from './StatusBar.svelte'
@@ -20,15 +21,6 @@
     text: string
     time?: string
     muted?: boolean
-  }
-
-  const MODE: Record<
-    Exclude<Mode, 'finished'>,
-    { word: string; color: string }
-  > = {
-    safe: { word: 'Safe', color: 'bg-green-600' },
-    hazard: { word: 'Hazard', color: 'bg-yellow-500' },
-    danger: { word: 'Danger', color: 'bg-red-600' },
   }
 
   const MUTED: Indicator = { kind: 'dot', color: 'bg-zinc-300' }

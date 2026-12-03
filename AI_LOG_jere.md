@@ -212,6 +212,12 @@
 - **Kept:** phone values first and the existing desktop values behind `md:`, from the `PortalPhone` and `Main` boards. Rows: `min-h-15`, `py-1.5 pr-3 pl-4` (level with the heading's 16 px), a 36 px icon tile, 15 px name, 12.5 px "Auto-locks in", and a 44 px Lock button. Toast: full width with 12 px margins (`inset-x-3`), 56 px tall, the text `flex-1` so Undo sits on the right, and a 44 px Undo button; from `md` it's centred with `md:inset-x-auto md:left-1/2 md:-translate-x-1/2`, 52 px tall, as before.
 - **Changed or rejected:** kept my own `font-semibold` on the rows' Lock buttons (the board uses 500).
 
+## 36. Shared flag colors and the dot on the Front Desk's "On track" card
+
+- **Asked:** to reuse the Header's flag colors for the dot on the Front Desk's "On track" card, including the chequered flag after Finish.
+- **Kept:** the `MODE` lookup (word and dot color for Safe, Hazard and Danger) moved from `Header.svelte` into `lib/modes.ts`; the Header imports it and works as before. On the Front Desk card, an `{#if}` shows the `CheckeredFlag` when the mode is `finished` and otherwise a dot in `MODE[mode].color`.
+- **Changed or rejected:** no shared `ModeDot` component yet: the Header's indicator also has the ring, the spinner and the faded state, so a component would only have one real user. Worth it once a third screen needs the same dot or flag.
+
 ## 38. Server crash on a malformed command reply
 
 - **Asked:** whether the backend could be crashed by sending a socket request without an ack func.
