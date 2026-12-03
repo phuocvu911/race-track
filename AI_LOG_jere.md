@@ -421,3 +421,9 @@
 - **Asked:** to stop the bottom rows' car menu from opening so far down that I had to scroll.
 - **Kept:** when the menu opens, it checks whether it fits below the tile on screen; if not, and it fits above, it opens upwards instead.
 - **Changed or rejected:** nothing.
+
+## 71. Automatic car until one is picked
+
+- **Asked:** to create the latest board's car menu for adding a driver: nothing picked at first, and picking the checked car again goes back to the automatic one.
+- **Kept:** the menu only checks a car picked by hand; until then it marks the car that will be used with "· auto", and picking the checked car again returns to automatic.
+- **Changed or rejected:** I added a "Pick a car" title to the board afterwards, so the menu got it too, and the tile's tooltip now says "Pick a car" instead of "Change car".

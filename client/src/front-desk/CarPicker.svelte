@@ -83,7 +83,9 @@
 
   function pick(next: number) {
     close()
-    if (next !== car) onpick(next)
+    // Moving a driver to the car they're already on does nothing. When adding, every pick counts:
+    // picking the checked car again goes back to the automatic one.
+    if (current === undefined || next !== current) onpick(next)
   }
 
   function swap(otherCar: number) {
@@ -178,7 +180,8 @@
       label={menuLabel}
       {heading}
       {options}
-      selected={current ?? car}
+      selected={current ?? (picked ? car : null)}
+      auto={current === undefined && !picked && !invalid ? car : null}
       {current}
       onpick={pick}
       {swaps}

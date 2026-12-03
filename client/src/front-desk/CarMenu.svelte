@@ -8,8 +8,10 @@
     heading?: string
     /** The cars to choose from. */
     options: number[]
-    /** The chosen car: highlighted, with a check. */
+    /** The car picked by hand: highlighted, with a check. `null` when the car is chosen automatically. */
     selected: number | null
+    /** The car that will be used automatically, marked "· auto" (adding a driver, while nothing is picked). */
+    auto?: number | null
     /** The driver's own car when moving them: shown as a black tile, like in the list. */
     current?: number
     onpick: (car: number) => void
@@ -25,6 +27,7 @@
     heading,
     options,
     selected,
+    auto = null,
     current,
     onpick,
     swaps = [],
@@ -76,7 +79,8 @@
   class={[
     'absolute left-0 z-6 cursor-auto rounded-xl border border-zinc-200 bg-white shadow-xl overflow-hidden',
     up ? 'bottom-full mb-1.5' : 'top-full mt-1.5',
-    heading ? 'w-60' : 'w-50',
+    // The move menu (with the driver's own car) is wider: it also lists drivers' names to swap with.
+    current === undefined ? 'w-50' : 'w-60',
   ]}
   role="listbox"
   aria-label={label}
@@ -108,7 +112,13 @@
         >
           {option}
         </span>
-        <span class="flex-1">Car {option}</span>
+        <span class="flex-1">
+          Car
+          {option}
+          {#if option === auto}
+            <span class="font-normal text-zinc-400">{' '}· auto</span>
+          {/if}
+        </span>
         {#if option === selected}
           <Check class="size-4" />
         {/if}

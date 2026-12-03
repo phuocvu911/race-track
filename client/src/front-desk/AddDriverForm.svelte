@@ -73,9 +73,12 @@
     rollTimer = setTimeout(() => (rollFrom = null), 3000)
   })
 
+  /** Picks a car by hand; picking the picked one again goes back to the automatic one (the next open car). */
   function pickCar(next: number) {
-    pickedByHand = true
-    pickedCar = next
+    const nextPicked = next === pickedCar ? null : next
+    // Only flag it when the tile will actually change; otherwise the flag would wrongly skip the next roll.
+    if ((nextPicked ?? firstFreeCar) !== car) pickedByHand = true
+    pickedCar = nextPicked
   }
 
   async function addDriver() {
@@ -148,9 +151,10 @@
     <CarPicker
       car={rejectedCar ?? car}
       options={openCars}
+      heading="Pick a car"
       menuLabel="Pick a car"
-      label={full ? 'No open cars' : `Car ${rejectedCar ?? car}. Change car`}
-      tooltip="Change car"
+      label={full ? 'No open cars' : `Car ${rejectedCar ?? car}. Pick a car`}
+      tooltip="Pick a car"
       tooltipSide="bottom"
       picked={pickedCar !== null && pickedCar === car}
       {rollFrom}
