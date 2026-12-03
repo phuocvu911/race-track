@@ -31,6 +31,12 @@
   const id = $props.id()
   /** No connection: the row is faded and its buttons paused until it's back. */
   const offline = $derived(!canSend())
+  /** The other drivers, by car, for "Swap cars with". */
+  const others = $derived(
+    drivers
+      .filter((d) => d.id !== driver.id)
+      .sort((a, b) => a.carNumber - b.carNumber),
+  )
   const openCars = $derived(
     CARS.filter((c) => !drivers.some((d) => d.carNumber === c)),
   )
@@ -110,6 +116,34 @@
     else stopEditing()
   }
 
+  /** Swaps cars with another driver right away; Undo swaps them back (swapping again). */
+  async function swapWith(other: Driver) {
+    // Copied now: after the swap this row shows the other driver's car, but Undo still needs both.
+    const { id: driverId, name } = driver
+    const { id: otherDriverId, name: otherName } = other
+    const payload = { sessionId, driverId, otherDriverId }
+    const res = await emit('frontdesk:swap-drivers', payload)
+    if (!res.ok) {
+      ontoast({
+        kind: 'error',
+        text: `Couldn’t swap ${name} and ${otherName}.`,
+      })
+      return
+    }
+    ontoast({
+      kind: 'added',
+      text: `${name} and ${otherName} swapped cars.`,
+      short: `${name} ↔ ${otherName}`,
+      sessionId,
+      undo: async () => {
+        const back = await emit('frontdesk:swap-drivers', payload)
+        if (!back.ok) {
+          ontoast({ kind: 'error', text: `Couldn’t swap them back.` })
+        }
+      },
+    })
+  }
+
   /** Moves the driver to another car right away; Undo moves them back. */
   async function move(to: number) {
     // Copied now: after the move this row shows another car, but Undo still needs them.
@@ -182,108 +216,107 @@
   }
 </script>
 
-<li
-  class={[
-    'flex items-center gap-3.5 h-14 border-b border-zinc-100 last:border-b-0',
-    offline && 'opacity-50',
-  ]}
->
-  <CarPicker
-    car={driver.carNumber}
-    options={[driver.carNumber, ...openCars]}
-    current={driver.carNumber}
-    heading="Move {driver.name} to"
-    menuLabel="Move {driver.name} to"
-    label="Car {driver.carNumber}, {driver.name}. Move to another car"
-    tooltip="Move to another car"
-    tooltipSide="top"
-    dark
-    disabled={offline}
-    onpick={move}
-  />
-  {#if editing}
-    <span class="relative flex flex-1 min-w-0">
-      <label class="sr-only" for="{id}-name">
-        Name for car {driver.carNumber}
-      </label>
-      <input
-        class={[
-          'flex-1 min-w-0 h-9 -ml-2 pl-1.75 pr-2.5 rounded-lg border bg-white font-medium outline-none ring-3',
-          editError
-            ? 'border-red-700 ring-red-700/12'
-            : 'border-zinc-950 ring-zinc-950/10',
-        ]}
-        id="{id}-name"
-        type="text"
-        bind:value={draft}
-        bind:this={input}
-        oninput={() => (editError = null)}
-        {onkeydown}
-        maxlength={MAX_NAME_LENGTH}
-        autocomplete="off"
-        aria-invalid={editError !== null}
-        aria-describedby={editError ? `${id}-error` : undefined}
-      />
-      {#if editError}
-        <span
-          class="absolute -left-2 top-full mt-1 z-7 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-red-200 bg-white shadow-md text-sm text-red-700 whitespace-nowrap"
-          id="{id}-error"
-          role="alert"
-        >
-          <CircleAlert class="flex-none size-3.5" />
-          {editError}
-        </span>
-      {/if}
-    </span>
-    <span class="flex-none flex items-center gap-0.5">
-      <Tooltip text="Save" side="left">
-        <button
-          class="peer grid place-items-center size-10 md:size-9 rounded-lg text-zinc-950 cursor-pointer disabled:cursor-wait outline-none transition-colors duration-120 enabled:hover:bg-zinc-100 focus-visible:ring-3 focus-visible:ring-zinc-950/10"
-          type="button"
-          disabled={saving}
-          onclick={saveName}
-          aria-label="Save name"
-        >
-          <Check class="size-4" />
-        </button>
-      </Tooltip>
-      <Tooltip text="Cancel" side="left">
-        <button
-          class="peer grid place-items-center size-10 md:size-9 rounded-lg text-zinc-500 cursor-pointer outline-none transition-colors duration-120 enabled:hover:bg-zinc-100 enabled:hover:text-zinc-950 focus-visible:ring-3 focus-visible:ring-zinc-950/10"
-          type="button"
-          onclick={stopEditing}
-          aria-label="Cancel editing"
-        >
-          <X class="size-4" />
-        </button>
-      </Tooltip>
-    </span>
-  {:else}
-    <span class="flex flex-1 min-w-0 items-center gap-1">
-      <span class="min-w-0 font-medium truncate">{driver.name}</span>
-      <Tooltip text="Edit name" side="right">
-        <button
-          class="peer grid place-items-center size-7 rounded-md text-zinc-400 cursor-pointer disabled:cursor-not-allowed outline-none transition-colors duration-120 enabled:hover:bg-zinc-100 enabled:hover:text-zinc-950 focus-visible:ring-3 focus-visible:ring-zinc-950/10"
-          type="button"
-          disabled={offline}
-          onclick={startEditing}
-          aria-label="Edit {driver.name}"
-          bind:this={editButton}
-        >
-          <PenLine class="size-3.5" />
-        </button>
-      </Tooltip>
-    </span>
-    <Tooltip text="Remove driver" side="left">
-      <button
-        class="peer grid place-items-center size-10 md:size-9 rounded-lg text-zinc-500 cursor-pointer disabled:cursor-not-allowed outline-none transition-colors duration-120 enabled:hover:bg-red-50 enabled:hover:text-red-700 focus-visible:ring-3 focus-visible:ring-zinc-950/10"
-        type="button"
-        disabled={removing || offline}
-        onclick={remove}
-        aria-label="Remove {driver.name}"
+<!-- The row's contents; the <li> around it is SessionEditor's, so the list can slide rows when cars change. -->
+<CarPicker
+  car={driver.carNumber}
+  options={[driver.carNumber, ...openCars]}
+  current={driver.carNumber}
+  heading="Move {driver.name} to"
+  menuLabel="Move {driver.name} to"
+  label="Car {driver.carNumber}, {driver.name}. Move to another car"
+  tooltip="Move to another car"
+  tooltipSide="top"
+  dark
+  disabled={offline}
+  onpick={move}
+  swaps={others.map((d) => ({ car: d.carNumber, name: d.name }))}
+  onswap={(car) => {
+    const other = others.find((d) => d.carNumber === car)
+    if (other) swapWith(other)
+  }}
+/>
+{#if editing}
+  <span class="relative flex flex-1 min-w-0">
+    <label class="sr-only" for="{id}-name">
+      Name for car {driver.carNumber}
+    </label>
+    <input
+      class={[
+        'flex-1 min-w-0 h-9 -ml-2 pl-1.75 pr-2.5 rounded-lg border bg-white font-medium outline-none ring-3',
+        editError
+          ? 'border-red-700 ring-red-700/12'
+          : 'border-zinc-950 ring-zinc-950/10',
+      ]}
+      id="{id}-name"
+      type="text"
+      bind:value={draft}
+      bind:this={input}
+      oninput={() => (editError = null)}
+      {onkeydown}
+      maxlength={MAX_NAME_LENGTH}
+      autocomplete="off"
+      aria-invalid={editError !== null}
+      aria-describedby={editError ? `${id}-error` : undefined}
+    />
+    {#if editError}
+      <span
+        class="absolute -left-2 top-full mt-1 z-7 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-red-200 bg-white shadow-md text-sm text-red-700 whitespace-nowrap"
+        id="{id}-error"
+        role="alert"
       >
-        <Trash class="size-4" />
+        <CircleAlert class="flex-none size-3.5" />
+        {editError}
+      </span>
+    {/if}
+  </span>
+  <span class="flex-none flex items-center gap-0.5">
+    <Tooltip text="Save" side="left">
+      <button
+        class="peer grid place-items-center size-10 md:size-9 rounded-lg text-zinc-950 cursor-pointer disabled:cursor-wait outline-none transition-colors duration-120 enabled:hover:bg-zinc-100 focus-visible:ring-3 focus-visible:ring-zinc-950/10"
+        type="button"
+        disabled={saving}
+        onclick={saveName}
+        aria-label="Save name"
+      >
+        <Check class="size-4" />
       </button>
     </Tooltip>
-  {/if}
-</li>
+    <Tooltip text="Cancel" side="left">
+      <button
+        class="peer grid place-items-center size-10 md:size-9 rounded-lg text-zinc-500 cursor-pointer outline-none transition-colors duration-120 enabled:hover:bg-zinc-100 enabled:hover:text-zinc-950 focus-visible:ring-3 focus-visible:ring-zinc-950/10"
+        type="button"
+        onclick={stopEditing}
+        aria-label="Cancel editing"
+      >
+        <X class="size-4" />
+      </button>
+    </Tooltip>
+  </span>
+{:else}
+  <span class="flex flex-1 min-w-0 items-center gap-1">
+    <span class="min-w-0 font-medium truncate">{driver.name}</span>
+    <Tooltip text="Edit name" side="right">
+      <button
+        class="peer grid place-items-center size-7 rounded-md text-zinc-400 cursor-pointer disabled:cursor-not-allowed outline-none transition-colors duration-120 enabled:hover:bg-zinc-100 enabled:hover:text-zinc-950 focus-visible:ring-3 focus-visible:ring-zinc-950/10"
+        type="button"
+        disabled={offline}
+        onclick={startEditing}
+        aria-label="Edit {driver.name}"
+        bind:this={editButton}
+      >
+        <PenLine class="size-3.5" />
+      </button>
+    </Tooltip>
+  </span>
+  <Tooltip text="Remove driver" side="left">
+    <button
+      class="peer grid place-items-center size-10 md:size-9 rounded-lg text-zinc-500 cursor-pointer disabled:cursor-not-allowed outline-none transition-colors duration-120 enabled:hover:bg-red-50 enabled:hover:text-red-700 focus-visible:ring-3 focus-visible:ring-zinc-950/10"
+      type="button"
+      disabled={removing || offline}
+      onclick={remove}
+      aria-label="Remove {driver.name}"
+    >
+      <Trash class="size-4" />
+    </button>
+  </Tooltip>
+{/if}

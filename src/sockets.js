@@ -90,6 +90,9 @@ export function createSocketHandlers(io, store, accessKeys) {
   bind('front-desk', 'frontdesk:delete-driver', (payload) =>
     store.deleteDriver(payload),
   )
+  bind('front-desk', 'frontdesk:swap-drivers', (payload) =>
+    store.swapDrivers(payload),
+  )
   bind('race-control', 'safety:start-race', () => {
     store.startRace()
     finishTimer()

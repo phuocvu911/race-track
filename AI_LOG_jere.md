@@ -379,3 +379,21 @@
 - **Asked:** the board's blue "roll" on the add form's car tile, for when the car changes under you.
 - **Kept:** Svelte's `fly` transition on the number inside `{#key car}` (old one out downwards, new one in from above with a bounce) and blue classes on the tile for 3 s; it plays whenever the car changes without me picking it, and only the colour changes with reduced motion.
 - **Changed or rejected:** AI first copied the board's CSS keyframes into `app.css`; I asked whether they were all needed and had it switched to `fly`, which needs no keyframes. AI also only rolled it while a name was typed; I had it roll always.
+
+## 64. Swap drivers command
+
+- **Asked:** a `frontdesk:swap-drivers` command on the server, since the board now lets you swap two drivers' cars.
+- **Kept:** `swapDrivers` in `src/state.js` swaps both cars in one step, so it works even when no car is free, bound in `src/sockets.js`, typed in `types.ts` and listed in the README.
+- **Changed or rejected:** nothing.
+
+## 65. Swap cars from the car menu
+
+- **Asked:** to create the "Swap cars with" part of the move menu from the latest board.
+- **Kept:** under the free cars, the menu lists the other drivers with their black car tiles; picking one swaps the two cars with the new command and shows "… and … swapped cars." with Undo, which swaps them back.
+- **Changed or rejected:** nothing.
+
+## 66. Rows slide when drivers swap or move
+
+- **Asked:** a smooth animation where two swapped drivers slide into each other's places.
+- **Kept:** the driver list is keyed by driver instead of by car, with Svelte's `flip` on each row, so a swap or move slides the rows to their new cars; the `<li>` moved from `DriverRow` to `SessionEditor` for that, and it's off with reduced motion.
+- **Changed or rejected:** made the slide a bit faster, 250 ms instead of AI's 300 ms.

@@ -72,6 +72,7 @@ race-track/
 | Front desk       | `frontdesk:create-session` | Queue a race session                  |
 | Front desk       | `frontdesk:save-driver`    | Add or edit a driver and assigned car |
 | Front desk       | `frontdesk:delete-driver`  | Remove a driver                       |
+| Front desk       | `frontdesk:swap-drivers`   | Swap two drivers' cars                |
 | Front desk       | `frontdesk:delete-session` | Remove an upcoming session            |
 | Race control     | `safety:start-race`        | Start the next grid and race clock    |
 | Race control     | `safety:set-mode`          | Set Safe, Hazard, or Danger           |

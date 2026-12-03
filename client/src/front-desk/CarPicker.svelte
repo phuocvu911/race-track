@@ -32,6 +32,10 @@
     invalid?: boolean
     disabled?: boolean
     onpick: (car: number) => void
+    /** Other drivers to swap cars with, listed in the menu (moving a booked driver only). */
+    swaps?: { car: number; name: string }[]
+    /** Called with the car of the driver to swap with. */
+    onswap?: (car: number) => void
     /** Called when the menu opens. */
     onopen?: () => void
   }
@@ -50,6 +54,8 @@
     invalid = false,
     disabled = false,
     onpick,
+    swaps,
+    onswap,
     onopen,
   }: Props = $props()
 
@@ -78,6 +84,11 @@
   function pick(next: number) {
     close()
     if (next !== car) onpick(next)
+  }
+
+  function swap(otherCar: number) {
+    close()
+    onswap?.(otherCar)
   }
 
   /**
@@ -170,6 +181,8 @@
       selected={current ?? car}
       {current}
       onpick={pick}
+      {swaps}
+      onswap={swap}
       onclose={close}
     />
   {/if}

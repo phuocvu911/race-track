@@ -13,11 +13,24 @@
     /** The driver's own car when moving them: shown as a black tile, like in the list. */
     current?: number
     onpick: (car: number) => void
+    /** Other drivers to swap cars with, under "Swap cars with". Left out when picking a car for a new driver. */
+    swaps?: { car: number; name: string }[]
+    /** Called with the car of the driver to swap with. */
+    onswap?: (car: number) => void
     /** Called on Esc or a click outside the menu. */
     onclose: () => void
   }
-  let { label, heading, options, selected, current, onpick, onclose }: Props =
-    $props()
+  let {
+    label,
+    heading,
+    options,
+    selected,
+    current,
+    onpick,
+    swaps = [],
+    onswap,
+    onclose,
+  }: Props = $props()
 
   let list = $state<HTMLDivElement>()
 
@@ -50,7 +63,7 @@
 <div
   class={[
     'absolute left-0 top-full mt-1.5 z-6 rounded-xl border border-zinc-200 bg-white shadow-xl overflow-hidden',
-    heading ? 'w-55' : 'w-50',
+    heading ? 'w-60' : 'w-50',
   ]}
   role="listbox"
   aria-label={label}
@@ -89,4 +102,29 @@
       </button>
     {/each}
   </div>
+  {#if swaps.length > 0}
+    <div class="h-px mb-1 bg-zinc-100"></div>
+    <div class="px-3 py-1 text-xs font-semibold text-zinc-500">
+      Swap cars with
+    </div>
+    <div class="px-1 pb-1">
+      {#each swaps as swap (swap.car)}
+        <button
+          class="flex items-center gap-2.5 w-full h-9 px-2 rounded-md text-sm font-medium text-left cursor-pointer outline-none hover:bg-zinc-100 focus-visible:bg-zinc-100"
+          type="button"
+          role="option"
+          aria-selected="false"
+          aria-label="Swap cars with {swap.name}, car {swap.car}"
+          onclick={() => onswap?.(swap.car)}
+        >
+          <span
+            class="flex-none grid place-items-center w-7 h-6 rounded-md bg-zinc-950 text-white font-mono font-semibold text-xs"
+          >
+            {swap.car}
+          </span>
+          <span class="flex-1 min-w-0 truncate">{swap.name}</span>
+        </button>
+      {/each}
+    </div>
+  {/if}
 </div>

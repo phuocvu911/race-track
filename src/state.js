@@ -199,6 +199,24 @@ export function createStateStore(filePath, raceDurationMs) {
     save()
   }
 
+  // Swaps two drivers' cars in one step: with save-driver, one of them would briefly need a free car, and a full session has none.
+  function swapDrivers({ sessionId, driverId, otherDriverId }) {
+    const session = state.sessions.find(
+      (item) => item.id === sessionId && item.status === 'upcoming',
+    )
+    if (!session) throw new Error('Upcoming race session not found.')
+    if (driverId === otherDriverId) {
+      throw new Error('Pick two different drivers to swap.')
+    }
+    const driver = session.drivers.find((item) => item.id === driverId)
+    const other = session.drivers.find((item) => item.id === otherDriverId)
+    if (!driver || !other) {
+      throw new Error('Driver not found in this race session.')
+    }
+    ;[driver.carNumber, other.carNumber] = [other.carNumber, driver.carNumber]
+    save()
+  }
+
   function startRace() {
     if (getActiveSession()) throw new Error('A race is already in progress.')
     const session = getUpcomingSession()
@@ -294,6 +312,7 @@ export function createStateStore(filePath, raceDurationMs) {
     deleteSession,
     upsertDriver,
     deleteDriver,
+    swapDrivers,
     startRace,
     setMode,
     finishRace,

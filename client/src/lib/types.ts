@@ -82,6 +82,11 @@ export interface ClientToServerEvents {
     payload: { sessionId: string; driverId: string },
     ack: (res: Ack) => void,
   ) => void
+  /** Swaps two drivers' cars in one step, so it works even when no car is free. */
+  'frontdesk:swap-drivers': (
+    payload: { sessionId: string; driverId: string; otherDriverId: string },
+    ack: (res: Ack) => void,
+  ) => void
 
   // Race control
   'safety:start-race': (payload: NoPayload, ack: (res: Ack) => void) => void

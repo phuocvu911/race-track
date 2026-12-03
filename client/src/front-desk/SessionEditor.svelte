@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { flip } from 'svelte/animate'
+  import { prefersReducedMotion } from 'svelte/motion'
   import { CARS, MAX_DRIVERS } from '../lib/race.js'
   import { canSend } from '../lib/socket.svelte.js'
   import type { Session } from '../lib/types.js'
@@ -23,6 +25,10 @@
 
   const driverByCar = $derived(
     new Map(session.drivers.map((d) => [d.carNumber, d])),
+  )
+  /** One row per car, in car order: the driver on it, or none when it's open. */
+  const rows = $derived(
+    CARS.map((car) => ({ car, driver: driverByCar.get(car) })),
   )
 </script>
 
@@ -56,11 +62,21 @@
       Driver
     </div>
     <ul>
-      {#each CARS as car (car)}
-        {@const driver = driverByCar.get(car)}
-        {#if driver}
-          <!-- Keyed by driver: if another driver takes this car, a half-done edit doesn't carry over to them. -->
-          {#key driver.id}
+      <!--
+        Keyed by driver (open cars by their number), not by car: when a driver moves or two swap,
+        their row is the same item in a new place, and `flip` slides it there.
+      -->
+      {#each rows as { car, driver } (driver?.id ?? `open-${car}`)}
+        <li
+          class={[
+            'flex items-center gap-3.5 h-14 bg-white border-b border-zinc-100 last:border-b-0',
+            !canSend() && 'opacity-50',
+          ]}
+          animate:flip={{
+            duration: prefersReducedMotion.current ? 0 : 250,
+          }}
+        >
+          {#if driver}
             <DriverRow
               {driver}
               drivers={session.drivers}
@@ -68,22 +84,15 @@
               {ontoast}
               {onchange}
             />
-          {/key}
-        {:else}
-          <li
-            class={[
-              'flex items-center gap-3.5 h-14 border-b border-zinc-100 last:border-b-0',
-              !canSend() && 'opacity-50',
-            ]}
-          >
+          {:else}
             <span
               class="flex-none grid place-items-center w-10 h-8 rounded-lg border border-dashed border-zinc-300 text-zinc-400 font-mono font-semibold"
             >
               {car}
             </span>
             <span class="text-sm text-zinc-400">Open</span>
-          </li>
-        {/if}
+          {/if}
+        </li>
       {/each}
     </ul>
   </div>
