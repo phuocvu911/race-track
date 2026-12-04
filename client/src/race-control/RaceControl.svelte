@@ -4,6 +4,7 @@
   import { race, type StaffRole } from '../lib/socket.svelte.js'
   import DriverList from './DriverList.svelte'
   import ModeControls from './ModeControls.svelte'
+  import NoSessions from './NoSessions.svelte'
   import RaceFinished from './RaceFinished.svelte'
   import UpNext from './UpNext.svelte'
 
@@ -31,6 +32,9 @@
           <ModeControls />
         {:else if session?.status === 'finished'}
           <RaceFinished />
+        {:else if race.state}
+          <!-- Not before the first state arrives: no session yet then just means we don't know. -->
+          <NoSessions />
         {/if}
       </main>
       <aside

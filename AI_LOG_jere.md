@@ -481,3 +481,9 @@
 - **Asked:** to stop a double tap on End session from also starting the next race, now that Start race appears in the same spot.
 - **Kept:** the Up next card ignores clicks on Start for a second after it appears.
 - **Changed or rejected:** I also changed the hint under Start to "Flag turns Safe and the timer starts." so it fits on one line on a 320px phone.
+
+## 81. Race Control no upcoming races
+
+- **Asked:** to create the "No upcoming races" panel from the design.
+- **Kept:** a centred card that says sessions are created at Front Desk, shown only once the server's state has arrived.
+- **Changed or rejected:** nothing.
