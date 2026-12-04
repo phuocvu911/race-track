@@ -5,6 +5,7 @@
   import DriverList from './DriverList.svelte'
   import ModeControls from './ModeControls.svelte'
   import NoSessions from './NoSessions.svelte'
+  import OnTrackRow from './OnTrackRow.svelte'
   import RaceFinished from './RaceFinished.svelte'
   import TimeLeft from './TimeLeft.svelte'
   import UpNext from './UpNext.svelte'
@@ -32,6 +33,7 @@
         {:else if session?.status === 'active'}
           <TimeLeft place="card" />
           <ModeControls />
+          <OnTrackRow {session} />
         {:else if session?.status === 'finished'}
           <RaceFinished />
         {:else if race.state}

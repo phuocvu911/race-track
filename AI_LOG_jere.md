@@ -493,3 +493,9 @@
 - **Asked:** to add the Time left countdown from the Race Control design.
 - **Kept:** the countdown at the top of the side panel from tablet up and as its own card above the mode controls on phone, using the header's countdown moved into a shared helper.
 - **Changed or rejected:** nothing.
+
+## 83. Race Control drivers on phone
+
+- **Asked:** to create the phone's "On track" row and its drivers sheet from the Race Control design.
+- **Kept:** a row under the mode controls that opens a bottom sheet with the driver list, closed with Esc, the handle or a tap outside it.
+- **Changed or rejected:** I added a slide up and down animation to the sheet, which the design doesn't have, had the handle made draggable, and renamed `TAP_SLOP_PX` to `TAP_TOLERANCE_PX` to avoid the jargon.
