@@ -15,6 +15,9 @@
   }
 }
 
+/* Inside a size container (`@container-size`) shorter than 130px, e.g. a lap-line tile on a landscape phone. */
+@custom-variant short-tile (@container (height < 130px));
+
 @utility grid-cols-auto {
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 }

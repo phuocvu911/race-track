@@ -523,3 +523,21 @@
 - **Asked:** to wire up the socket event for undoing a lap and add it to the client types and README.
 - **Kept:** an `observer:undo-lap` event that only the Lap-line Tracker can send, with the crossings log typed for the client.
 - **Changed or rejected:** nothing.
+
+## 88. Lap-line Tracker page and heading
+
+- **Asked:** to create the Lap-line Tracker's main area and its heading from the design.
+- **Kept:** a page exactly one screen tall with the session heading ("Session 4 · On track" and so on) and a hint beside it from tablet up.
+- **Changed or rejected:** I swapped the 13px arbitrary text size for Tailwind's `text-sm`.
+
+## 89. Lap-line Tracker no upcoming sessions
+
+- **Asked:** to create the "No upcoming sessions" card from the Lap-line Tracker design.
+- **Kept:** a centred card that says sessions are created at Front Desk, with "Session N has ended." above it right after a race is ended.
+- **Changed or rejected:** nothing.
+
+## 90. Lap-line Tracker car grid
+
+- **Asked:** to create the car grid and its tiles from the Lap-line Tracker design as components.
+- **Kept:** a grid of all 8 cars (2 × 4 in portrait, 4 × 2 in landscape) where cars with a driver are big buttons with their lap and name, cars without one are dashed "Open" tiles, and the number grows with the tile.
+- **Changed or rejected:** I switched to Tailwind's `@container-size` class, and swapped the number's width-based cap for a fixed 128px limit to be a tad more readable.
