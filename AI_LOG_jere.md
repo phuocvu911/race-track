@@ -433,3 +433,9 @@
 - **Asked:** to make the dev server open `/front-desk` and the other pages without typing the trailing slash.
 - **Kept:** a small plugin in `client/vite.config.js` that serves `/front-desk` like `/front-desk/`, as the Express server already does; before, Vite showed the home page instead.
 - **Changed or rejected:** nothing.
+
+## 73. One connection listener on the server
+
+- **Asked:** why the server warned about a possible EventEmitter memory leak, and to fix it.
+- **Kept:** `bind` now only records each command, and a single connection listener sets up the ones for the socket's role, instead of one listener per command.
+- **Changed or rejected:** nothing.

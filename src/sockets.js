@@ -61,10 +61,21 @@ export function createSocketHandlers(io, store, accessKeys) {
       else if (store.getActiveSession()?.id === session.id) finishTimer()
     }, remainingMs + 5)
   }
+  // Every command, registered with bind() below; each socket listens only to its own role's.
+  const commands = []
+
   //connects a client role and event name to an action, store data(3) and emit event(4)
   function bind(role, event, action, afterAction = broadcast) {
-    io.on('connection', (socket) => {
-      if (socket.data.role !== role) return
+    commands.push({ role, event, action, afterAction })
+  }
+
+  // One connection listener for everything: one per bind() would pass Node's limit of 10 and warn about a leak.
+  io.on('connection', (socket) => {
+    console.log('New connection:', socket.id)
+    socket.emit('race:state', store.publicState())
+
+    for (const { role, event, action, afterAction } of commands) {
+      if (socket.data.role !== role) continue
       socket.on(event, (payload, callback) => {
         acknowledge(callback, () => {
           const result = action(payload ?? {})
@@ -72,12 +83,7 @@ export function createSocketHandlers(io, store, accessKeys) {
           return result
         })
       })
-    })
-  }
-
-  io.on('connection', (socket) => {
-    console.log('New connection:', socket.id)
-    socket.emit('race:state', store.publicState())
+    }
   })
 
   bind('front-desk', 'frontdesk:create-session', () => store.createSession())
