@@ -39,6 +39,8 @@ export interface Crossing {
 
 /** The snapshot every client receives in `race:state` (`publicState()` on the server). */
 export interface RaceState {
+  /** The server's clock (ms) when the snapshot was made. `serverNow - crossing.at` is how long before the snapshot a crossing happened. */
+  serverNow: number
   mode: Mode
   raceDurationMs: number
   activeSessionId: string | null

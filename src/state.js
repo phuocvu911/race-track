@@ -97,6 +97,8 @@ export function createStateStore(filePath, raceDurationMs) {
     )
 
     return {
+      // The server's clock when this snapshot was made, so clients can age server timestamps (like a crossing's `at`) without comparing clocks.
+      serverNow: Date.now(),
       mode: state.mode,
       raceDurationMs: state.raceDurationMs,
       activeSessionId: state.activeSessionId,
