@@ -505,3 +505,9 @@
 - **Asked:** to make the connection bar say that changes can't be made while a staff station is disconnected.
 - **Kept:** unlocked staff stations now say "Changes are paused" in the Reconnecting, can't-reach and offline bars, while public pages keep "Race info may be out of date".
 - **Changed or rejected:** nothing.
+
+## 85. Race Control looks disconnected
+
+- **Asked:** to make Race Control look disconnected while it is, without greying out the whole page.
+- **Kept:** the mode cards lose their colour while changes can't be sent, and Time left keeps counting but turns grey as an estimate.
+- **Changed or rejected:** nothing.

@@ -36,7 +36,7 @@
   aria-pressed={pressed}
   aria-disabled={disabled}
   class={[
-    'relative flex items-end justify-start min-h-0 py-3.5 px-4 rounded-2xl overflow-hidden text-left cursor-pointer transition-[opacity,box-shadow] duration-150 not-aria-pressed:opacity-55 not-aria-pressed:not-aria-disabled:hover:opacity-75 aria-pressed:inset-ring-3 aria-pressed:inset-ring-zinc-950 aria-pressed:ring-4 aria-pressed:ring-zinc-950/12 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-600 aria-disabled:cursor-not-allowed md:py-4.5 md:px-5.5',
+    'relative flex items-end justify-start min-h-0 py-3.5 px-4 rounded-2xl overflow-hidden text-left cursor-pointer transition-[opacity,box-shadow,filter] duration-150 not-aria-pressed:opacity-55 not-aria-pressed:not-aria-disabled:hover:opacity-75 aria-pressed:inset-ring-3 aria-pressed:inset-ring-zinc-950 aria-pressed:ring-4 aria-pressed:ring-zinc-950/12 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-600 aria-disabled:cursor-not-allowed aria-disabled:grayscale md:py-4.5 md:px-5.5',
     COLORS[mode],
   ]}
 >

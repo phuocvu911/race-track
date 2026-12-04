@@ -1,6 +1,6 @@
 <script lang="ts">
   import { countdown } from '../lib/countdown.js'
-  import { race } from '../lib/socket.svelte.js'
+  import { canSend, race } from '../lib/socket.svelte.js'
 
   type Place = 'card' | 'panel'
 
@@ -21,7 +21,10 @@
     },
   }
 
-  /** Counts down on this device from the last update; the server finishes the race itself when it reaches zero. */
+  /**
+   * Counts down on this device from the last update; the server finishes the race itself when it reaches zero.
+   * It keeps counting while disconnected, since the race goes on, but greyed out as an estimate until the next update.
+   */
   const time = $derived(
     countdown(
       race.state && race.updatedAt !== null
@@ -38,8 +41,9 @@
   <span
     role="timer"
     class={[
-      'font-mono font-bold leading-none tracking-tighter tabular-nums',
+      'font-mono font-bold leading-none tracking-tighter tabular-nums transition-colors',
       PLACE[place].time,
+      !canSend() && 'text-zinc-400',
     ]}
   >
     {time}
