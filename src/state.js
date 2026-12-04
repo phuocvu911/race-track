@@ -277,7 +277,10 @@ export function createStateStore(filePath, raceDurationMs) {
 
   function recordLap(carNumber) {
     const session = getActiveSession()
-    if (!session || session.status !== 'active') {
+    if (
+      !session ||
+      (session.status !== 'active' && session.status !== 'finished')
+    ) {
       throw new Error('There is no race session accepting lap times.')
     }
     const driver = session.drivers.find(
