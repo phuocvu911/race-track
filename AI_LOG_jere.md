@@ -559,3 +559,9 @@
 - **Asked:** to block the car tiles when a tap can't count.
 - **Kept:** tiles are dimmed and send nothing while the session is only up next or the connection is down, but stay focusable so a press can explain why later.
 - **Changed or rejected:** nothing.
+
+## 94. Lap-line Tracker last tap and undo
+
+- **Asked:** to create the bottom bar with the last tap and Undo from the Lap-line Tracker design.
+- **Kept:** a bar showing the last car tapped, its lap and how long ago, with an Undo button that takes back one tap at a time, plus the server sending its own time so "ago" stays right.
+- **Changed or rejected:** I had the client allow `.at(-1)` instead of indexing with `length - 1`, and dropped a font size that changed nothing.

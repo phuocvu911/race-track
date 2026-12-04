@@ -4,6 +4,7 @@
   import { race, type StaffRole } from '../lib/socket.svelte.js'
   import type { SessionStatus } from '../lib/types.js'
   import CarGrid from './CarGrid.svelte'
+  import LastTapBar from './LastTapBar.svelte'
   import NoSessions from './NoSessions.svelte'
 
   const role: StaffRole = 'lap-line-tracker'
@@ -50,7 +51,11 @@
           </span>
         </div>
         <CarGrid {session} />
-        <!-- Last-tap bar goes here. -->
+        {#if session.status === 'upcoming'}
+          <!-- "No race running" message goes here. -->
+        {:else}
+          <LastTapBar {session} />
+        {/if}
       {:else if race.state}
         <!-- Not before the first state arrives: no session yet then just means we don't know. -->
         <NoSessions />
