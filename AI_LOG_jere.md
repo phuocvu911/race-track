@@ -499,3 +499,9 @@
 - **Asked:** to create the phone's "On track" row and its drivers sheet from the Race Control design.
 - **Kept:** a row under the mode controls that opens a bottom sheet with the driver list, closed with Esc, the handle or a tap outside it.
 - **Changed or rejected:** I added a slide up and down animation to the sheet, which the design doesn't have, had the handle made draggable, and renamed `TAP_SLOP_PX` to `TAP_TOLERANCE_PX` to avoid the jargon.
+
+## 84. Staff pages say changes are paused
+
+- **Asked:** to make the connection bar say that changes can't be made while a staff station is disconnected.
+- **Kept:** unlocked staff stations now say "Changes are paused" in the Reconnecting, can't-reach and offline bars, while public pages keep "Race info may be out of date".
+- **Changed or rejected:** nothing.

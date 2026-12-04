@@ -10,6 +10,8 @@
     titleShort?: string
     message: string
     messageShort?: string
+    /** Replaces the message on an unlocked staff station, where the buttons stop working too. */
+    staff?: { message: string; messageShort?: string }
     tone: 'dark' | 'blue'
   }
 
@@ -28,6 +30,10 @@
       title: 'Reconnecting…',
       message: 'Race info may be out of date.',
       messageShort: 'Info may be out of date.',
+      staff: {
+        message: 'Changes are paused until it’s back.',
+        messageShort: 'Changes paused.',
+      },
       tone: 'dark',
     },
     unreachable: {
@@ -35,6 +41,10 @@
       title: "Can't reach the race server.",
       titleShort: "Can't reach the server.",
       message: 'Retrying…',
+      staff: {
+        message: 'Changes are paused. Retrying…',
+        messageShort: 'Changes paused.',
+      },
       tone: 'dark',
     },
     offline: {
@@ -43,6 +53,10 @@
       titleShort: 'Device offline.',
       message: "Check the Wi-Fi. We'll reconnect automatically.",
       messageShort: 'Check the Wi-Fi.',
+      staff: {
+        message: 'Check the Wi-Fi. Changes are paused until it’s back.',
+        messageShort: 'Changes paused.',
+      },
       tone: 'dark',
     },
   }
@@ -61,6 +75,10 @@
   )
 
   const bar = $derived(BARS[race.connection] ?? (showBack ? BACK : null))
+  /** The message to show: the staff version once a station is unlocked, if the bar has one. */
+  const text = $derived(
+    bar && race.role !== 'public' && bar.staff ? bar.staff : bar,
+  )
 </script>
 
 <div class="absolute top-full inset-x-0" role="status">
@@ -75,8 +93,8 @@
         <span class="hidden sm:inline">{bar.title}</span>
       </b>
       <span class="{tone.message} truncate">
-        <span class="sm:hidden">{bar.messageShort ?? bar.message}</span>
-        <span class="hidden sm:inline">{bar.message}</span>
+        <span class="sm:hidden">{text?.messageShort ?? text?.message}</span>
+        <span class="hidden sm:inline">{text?.message}</span>
       </span>
     </div>
   {/if}
