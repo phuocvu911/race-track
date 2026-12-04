@@ -469,3 +469,9 @@
 - **Asked:** to create the race mode controls from the design, with the Finish confirmation.
 - **Kept:** four flag cards that set the mode, the current one marked and the others faded, a chequered Finish card that fits its size, and a dialog before finishing.
 - **Changed or rejected:** I renamed AI's `FlagGrid` to `ModeControls`, to match the spec's "race mode controls" and the code's `Mode`, had it drop a minimum of 2 checker squares that could never apply, reworded the Finish text colour comment to say why it's white, and made the Hazard card a brighter yellow (`yellow-400`) because the darker one looked dull this big.
+
+## 79. Race Control finished panel
+
+- **Asked:** to create the Race finished panel from the design.
+- **Kept:** a chequered banner, the text that says whether the next session is called or the track stays on Danger, and an End session button.
+- **Changed or rejected:** I made the banner three rows tall on every screen instead of the board's two from tablet up, so it reads more like a flag, and had End session placed at the card's middle so it's in the same spot as Start race.

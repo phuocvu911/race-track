@@ -40,13 +40,16 @@
   }
 </script>
 
-<!-- Phone: a card with the drivers to brief, and Start below it. Tablet and desktop: one card, the drivers are in the side panel. -->
+<!--
+  Phone: a card with the drivers to brief, and Start below it. Tablet and desktop: one card, the drivers are in the side panel.
+  From tablet up, the button sits at the card's exact middle (two equal rows around it), the same spot as End session on the finished panel.
+-->
 <section
   aria-labelledby="{id}-title"
-  class="flex-1 min-h-0 flex flex-col gap-3 md:justify-center md:gap-6 md:p-9 md:bg-white md:border md:border-zinc-200 md:rounded-2xl md:shadow-xs lg:p-10"
+  class="flex-1 min-h-0 flex flex-col gap-3 md:grid md:grid-rows-[1fr_auto_1fr] md:gap-6 md:p-9 md:bg-white md:border md:border-zinc-200 md:rounded-2xl md:shadow-xs lg:p-10"
 >
   <div
-    class="flex-1 min-h-0 overflow-auto flex flex-col pt-4.5 px-5 pb-1.5 bg-white border border-zinc-200 rounded-2xl shadow-xs md:flex-none md:overflow-visible md:p-0 md:bg-transparent md:border-0 md:rounded-none md:shadow-none"
+    class="flex-1 min-h-0 overflow-auto flex flex-col pt-4.5 px-5 pb-1.5 bg-white border border-zinc-200 rounded-2xl shadow-xs md:flex-none md:self-end md:overflow-visible md:p-0 md:bg-transparent md:border-0 md:rounded-none md:shadow-none"
   >
     <span class="text-xs font-semibold uppercase tracking-widest text-zinc-500">
       Up next

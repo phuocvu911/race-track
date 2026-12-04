@@ -4,6 +4,7 @@
   import { race, type StaffRole } from '../lib/socket.svelte.js'
   import DriverList from './DriverList.svelte'
   import ModeControls from './ModeControls.svelte'
+  import RaceFinished from './RaceFinished.svelte'
   import UpNext from './UpNext.svelte'
 
   const role: StaffRole = 'race-control'
@@ -28,6 +29,8 @@
           <UpNext {session} />
         {:else if session?.status === 'active'}
           <ModeControls />
+        {:else if session?.status === 'finished'}
+          <RaceFinished />
         {/if}
       </main>
       <aside
