@@ -56,6 +56,7 @@ Switching the server to the Svelte build, once enough pages exist:
 - Type-only imports use `import type` (`verbatimModuleSyntax`). Local imports end in `.js`, even for `.ts` files.
 - Prefer lookups over `if` chains: `Record<Union, …>` so a new union member is a type error until handled.
 - Tailwind classes are written out in full (never built from strings). Breakpoints follow the design: phone below `md`, tablet `md`, desktop `lg`.
+- To replay a flash, rebuild the element with `{#key}` (with a CSS keyframe like `animate-flash`, or a Svelte transition) when it can be replaced; when it can't, like a focused button, use `element.animate()` (the Lap-line Tracker's car tiles).
 
 ### Design
 
