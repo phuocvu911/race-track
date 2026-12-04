@@ -17,7 +17,7 @@
   </span>
   <span class="flex-1 min-h-0 w-full @container-size flex items-center">
     <span
-      class="font-mono text-[length:min(85cqh,8rem)] font-bold leading-none tracking-tighter"
+      class="font-mono text-[min(85cqh,8rem)] font-bold leading-none tracking-tighter"
     >
       {car}
     </span>
