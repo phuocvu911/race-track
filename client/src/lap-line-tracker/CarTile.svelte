@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { canSend, emit } from '../lib/socket.svelte.js'
   import type { Driver } from '../lib/types.js'
 
   interface Props {
@@ -8,6 +9,9 @@
   }
   let { driver, racing }: Props = $props()
 
+  /** Taps can't count before the race starts or reach the server while disconnected. During Finish they still count. */
+  const blocked = $derived(!racing || !canSend())
+
   /** No lap until the car's first crossing, which starts lap 1. */
   const showLap = $derived(racing && driver.laps > 0)
 
@@ -16,12 +20,49 @@
       ? `Car ${driver.carNumber}, ${driver.name}. Not racing yet.`
       : `Car ${driver.carNumber}, ${driver.name}, ${showLap ? `lap ${driver.laps}` : 'not crossed yet'}. Record a lap.`,
   )
+
+  let tile = $state<HTMLButtonElement>()
+  let number = $state<HTMLSpanElement>()
+
+  /** Blue always means the lap was recorded, red that the server turned it down. */
+  const FLASH_COLORS: Record<'recorded' | 'rejected', string> = {
+    recorded: 'var(--color-blue-600)',
+    rejected: 'var(--color-red-700)',
+  }
+
+  /**
+   * Rings the tile and colours its number, then fades back. Uses the Web Animations API rather than a CSS class:
+   * every call starts a fresh animation, so a second quick tap on the same car flashes again instead of being swallowed.
+   */
+  function flash(result: keyof typeof FLASH_COLORS) {
+    const color = FLASH_COLORS[result]
+    const timing = { duration: 900, easing: 'ease-out' }
+    // Held for the first 40%, then fades back to the tile's own style (no end keyframe).
+    const ring = {
+      borderColor: color,
+      boxShadow: `0 0 0 4px color-mix(in srgb, ${color} 28%, transparent)`,
+    }
+    tile?.animate([ring, { ...ring, offset: 0.4 }], timing)
+    number?.animate([{ color }, { color, offset: 0.4 }], timing)
+  }
+
+  /** Records a crossing for this car. Each tap is sent on its own, so quick taps on several cars never wait for each other. */
+  async function tap() {
+    if (blocked) return
+    const res = await emit('observer:record-lap', {
+      carNumber: driver.carNumber,
+    })
+    flash(res.ok ? 'recorded' : 'rejected')
+  }
 </script>
 
 <button
   type="button"
+  bind:this={tile}
+  onclick={tap}
   aria-label={label}
-  class="min-w-0 min-h-0 @container-size flex flex-col justify-between py-2.5 px-3 text-left bg-white border border-zinc-200 rounded-2xl shadow-xs cursor-pointer outline-none [-webkit-tap-highlight-color:transparent] transition-[border-color,box-shadow,background-color,scale] duration-150 hover:border-zinc-400 active:bg-zinc-50 active:scale-99 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none motion-reduce:active:scale-100 md:py-4 md:px-4.5"
+  aria-disabled={blocked}
+  class="min-w-0 min-h-0 @container-size flex flex-col justify-between py-2.5 px-3 text-left bg-white border border-zinc-200 rounded-2xl shadow-xs cursor-pointer outline-none [-webkit-tap-highlight-color:transparent] transition-[border-color,box-shadow,background-color,scale] duration-150 not-aria-disabled:hover:border-zinc-400 not-aria-disabled:active:bg-zinc-50 not-aria-disabled:active:scale-99 aria-disabled:opacity-50 aria-disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none motion-reduce:active:scale-100 md:py-4 md:px-4.5"
 >
   <span class="short-tile:hidden flex items-center justify-between w-full">
     <span class="text-xs font-semibold uppercase tracking-widest text-zinc-500">
@@ -37,7 +78,8 @@
   </span>
   <span class="flex-1 min-h-0 w-full @container-size flex items-center">
     <span
-      class="font-mono text-[length:min(85cqh,8rem)] font-bold leading-none tracking-tighter"
+      bind:this={number}
+      class="font-mono text-[min(85cqh,8rem)] font-bold leading-none tracking-tighter"
     >
       {driver.carNumber}
     </span>

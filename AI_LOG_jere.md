@@ -541,3 +541,21 @@
 - **Asked:** to create the car grid and its tiles from the Lap-line Tracker design as components.
 - **Kept:** a grid of all 8 cars (2 × 4 in portrait, 4 × 2 in landscape) where cars with a driver are big buttons with their lap and name, cars without one are dashed "Open" tiles, and the number grows with the tile.
 - **Changed or rejected:** I switched to Tailwind's `@container-size` class, and swapped the number's width-based cap for a fixed 128px limit to be a tad more readable.
+
+## 91. Lap-line Tracker taps record laps
+
+- **Asked:** to hook the car tiles up to the server so a tap records a lap.
+- **Kept:** each tap sends `observer:record-lap` with the tile's car number.
+- **Changed or rejected:** nothing.
+
+## 92. Lap-line Tracker tap flash
+
+- **Asked:** to flash a car tile blue when its lap is recorded and red when the server turns it down.
+- **Kept:** the tile's ring and number flash and fade back after each tap's reply, replaying on every tap even when the same car is tapped twice quickly.
+- **Changed or rejected:** nothing.
+
+## 93. Lap-line Tracker blocked tiles
+
+- **Asked:** to block the car tiles when a tap can't count.
+- **Kept:** tiles are dimmed and send nothing while the session is only up next or the connection is down, but stay focusable so a press can explain why later.
+- **Changed or rejected:** nothing.
