@@ -3,6 +3,7 @@
   import StaffGate from '../lib/components/StaffGate.svelte'
   import { race, type StaffRole } from '../lib/socket.svelte.js'
   import DriverList from './DriverList.svelte'
+  import ModeControls from './ModeControls.svelte'
   import UpNext from './UpNext.svelte'
 
   const role: StaffRole = 'race-control'
@@ -25,6 +26,8 @@
       <main class="flex-1 min-h-0 flex flex-col gap-3 md:gap-3.5 lg:gap-4">
         {#if session?.status === 'upcoming'}
           <UpNext {session} />
+        {:else if session?.status === 'active'}
+          <ModeControls />
         {/if}
       </main>
       <aside

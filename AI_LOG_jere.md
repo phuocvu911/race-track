@@ -463,3 +463,9 @@
 - **Asked:** to create the Up next card from the Race Control design.
 - **Kept:** the session name and Start race button, with the drivers in the card on phone, and a click on a blocked Start flashing the reason instead of doing nothing.
 - **Changed or rejected:** nothing.
+
+## 78. Race Control mode controls
+
+- **Asked:** to create the race mode controls from the design, with the Finish confirmation.
+- **Kept:** four flag cards that set the mode, the current one marked and the others faded, a chequered Finish card that fits its size, and a dialog before finishing.
+- **Changed or rejected:** I renamed AI's `FlagGrid` to `ModeControls`, to match the spec's "race mode controls" and the code's `Mode`, had it drop a minimum of 2 checker squares that could never apply, reworded the Finish text colour comment to say why it's white, and made the Hazard card a brighter yellow (`yellow-400`) because the darker one looked dull this big.
