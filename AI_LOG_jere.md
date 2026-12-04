@@ -475,3 +475,9 @@
 - **Asked:** to create the Race finished panel from the design.
 - **Kept:** a chequered banner, the text that says whether the next session is called or the track stays on Danger, and an End session button.
 - **Changed or rejected:** I made the banner three rows tall on every screen instead of the board's two from tablet up, so it reads more like a flag, and had End session placed at the card's middle so it's in the same spot as Start race.
+
+## 80. No accidental start after End session
+
+- **Asked:** to stop a double tap on End session from also starting the next race, now that Start race appears in the same spot.
+- **Kept:** the Up next card ignores clicks on Start for a second after it appears.
+- **Changed or rejected:** I also changed the hint under Start to "Flag turns Safe and the timer starts." so it fits on one line on a 320px phone.

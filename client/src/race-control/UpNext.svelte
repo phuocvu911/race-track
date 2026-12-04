@@ -25,8 +25,16 @@
         : null,
   )
 
+  /**
+   * Start sits where End session was, and this card replaces it the moment the session ends. Clicks this soon after it
+   * appears are the tail of a double tap on End session, not a decision to start the next race before the briefing.
+   */
+  const IGNORE_CLICKS_MS = 1000
+  const shownAt = Date.now()
+
   /** Start stays focusable while blocked (`aria-disabled`), so a click points at the reason instead of doing nothing. */
   async function start() {
+    if (Date.now() - shownAt < IGNORE_CLICKS_MS) return
     if (why) {
       flashes++
       return
@@ -98,8 +106,8 @@
     {/key}
   {:else}
     <p class="-mt-1 text-center text-sm text-zinc-500 md:mt-0 md:text-left">
-      Flag screens switch to <b class="font-semibold text-zinc-950">Safe</b> and
-      the timer starts.
+      Flag turns <b class="font-semibold text-zinc-950">Safe</b> and the timer
+      starts.
     </p>
   {/if}
 </section>
