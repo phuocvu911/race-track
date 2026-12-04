@@ -6,6 +6,7 @@
   import ModeControls from './ModeControls.svelte'
   import NoSessions from './NoSessions.svelte'
   import RaceFinished from './RaceFinished.svelte'
+  import TimeLeft from './TimeLeft.svelte'
   import UpNext from './UpNext.svelte'
 
   const role: StaffRole = 'race-control'
@@ -29,6 +30,7 @@
         {#if session?.status === 'upcoming'}
           <UpNext {session} />
         {:else if session?.status === 'active'}
+          <TimeLeft place="card" />
           <ModeControls />
         {:else if session?.status === 'finished'}
           <RaceFinished />
@@ -40,6 +42,9 @@
       <aside
         class="hidden min-h-0 overflow-hidden pt-5 px-5 pb-2 bg-white border border-zinc-200 rounded-2xl shadow-xs md:flex md:flex-col"
       >
+        {#if session?.status === 'active'}
+          <TimeLeft place="panel" />
+        {/if}
         <DriverList {session} />
       </aside>
     </div>

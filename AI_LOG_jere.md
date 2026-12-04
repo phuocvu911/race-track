@@ -487,3 +487,9 @@
 - **Asked:** to create the "No upcoming races" panel from the design.
 - **Kept:** a centred card that says sessions are created at Front Desk, shown only once the server's state has arrived.
 - **Changed or rejected:** nothing.
+
+## 82. Race Control time left
+
+- **Asked:** to add the Time left countdown from the Race Control design.
+- **Kept:** the countdown at the top of the side panel from tablet up and as its own card above the mode controls on phone, using the header's countdown moved into a shared helper.
+- **Changed or rejected:** nothing.

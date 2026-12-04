@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ArrowLeft, LoaderCircle } from '@lucide/svelte'
   import { clock } from '../../clock.svelte.js'
+  import { countdown } from '../../countdown.js'
   import CheckeredFlag from '../../icons/CheckeredFlag.svelte'
   import { MODE } from '../../modes.js'
   import { race, type StaffRole } from '../../socket.svelte.js'
@@ -75,12 +76,6 @@
       muted: true,
     }
   })
-
-  function countdown(endsAt?: number) {
-    if (!endsAt) return undefined
-    const s = Math.max(0, Math.ceil((endsAt - clock.now) / 1000))
-    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
-  }
 
   function ago(ts: number | null) {
     if (!ts) return 'a while ago'
