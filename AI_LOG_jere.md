@@ -439,3 +439,21 @@
 - **Asked:** why the server warned about a possible EventEmitter memory leak, and to fix it.
 - **Kept:** `bind` now only records each command, and a single connection listener sets up the ones for the socket's role, instead of one listener per command.
 - **Changed or rejected:** nothing.
+
+## 74. Race Control layout areas
+
+- **Asked:** to create the Race Control grid with its main area and side panel from the design, left empty for now.
+- **Kept:** one column on phone and a main area with a side panel card from tablet up, wider on desktop.
+- **Changed or rejected:** nothing.
+
+## 75. Race Control driver list
+
+- **Asked:** to create the Race Control side bar from the design.
+- **Kept:** a driver list for the session on the track, or else the next one up.
+- **Changed or rejected:** I had the title worked out with one check instead of a prop or a status lookup, and swapped AI's pixel font sizes (`text-[13px]`, `text-[15px]`) for Tailwind's own scale.
+
+## 76. Race Control fills the desktop
+
+- **Asked:** to update Race Control to the latest board: the desktop layout fills the screen and the empty driver list gets its spacing.
+- **Kept:** the grid now stretches to the screen's height on desktop too, and the empty text has the board's spacing.
+- **Changed or rejected:** I set the width cap to 2560px instead of the board's 1920px, so it fills wider screens too.
