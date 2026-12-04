@@ -109,6 +109,7 @@ export function createSocketHandlers(io, store, accessKeys) {
   bind('lap-line-tracker', 'observer:record-lap', ({ carNumber }) =>
     store.recordLap(carNumber),
   )
+  bind('lap-line-tracker', 'observer:undo-lap', () => store.undoLap())
 
   if (store.finishIfExpired()) broadcast()
   //used for when restaring server mid-race, start the finish timer

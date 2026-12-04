@@ -27,6 +27,14 @@ export interface Session {
   finishedAt?: number
   /** Set when the session is ended. */
   endedAt?: number
+  /** Every lap-line crossing of the race, oldest first. Set when the race starts. */
+  crossings?: Crossing[]
+}
+
+export interface Crossing {
+  carNumber: number
+  /** Server timestamp (ms). */
+  at: number
 }
 
 /** The snapshot every client receives in `race:state` (`publicState()` on the server). */
@@ -102,4 +110,6 @@ export interface ClientToServerEvents {
     payload: { carNumber: number },
     ack: (res: Ack) => void,
   ) => void
+  /** Takes back the last crossing of the race, whichever car it was. */
+  'observer:undo-lap': (payload: NoPayload, ack: (res: Ack) => void) => void
 }

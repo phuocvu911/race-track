@@ -517,3 +517,9 @@
 - **Asked:** to create the `undoLap` function in the state store for the Lap-line Tracker's Undo button.
 - **Kept:** undo takes the last crossing off the session's log and recomputes that car's laps, last crossing and fastest lap from the crossings left.
 - **Changed or rejected:** nothing.
+
+## 87. Undo lap event
+
+- **Asked:** to wire up the socket event for undoing a lap and add it to the client types and README.
+- **Kept:** an `observer:undo-lap` event that only the Lap-line Tracker can send, with the crossings log typed for the client.
+- **Changed or rejected:** nothing.

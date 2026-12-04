@@ -79,3 +79,4 @@ race-track/
 | Race control     | `safety:finish-race`       | Finish early                          |
 | Race control     | `safety:end-race`          | End after Finish when cars return     |
 | Lap-line tracker | `observer:record-lap`      | Record a car crossing                 |
+| Lap-line tracker | `observer:undo-lap`        | Take back the last crossing           |
