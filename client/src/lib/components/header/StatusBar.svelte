@@ -1,3 +1,8 @@
+<script lang="ts" module>
+  /** The connection bar's id, so a paused control can point at it (`aria-describedby`) to say why. Only in the page while the bar shows. */
+  export const STATUS_BAR_ID = 'connection-status'
+</script>
+
 <script lang="ts">
   import { Check, RotateCw, WifiOff } from '@lucide/svelte'
   import type { Component } from 'svelte'
@@ -85,6 +90,7 @@
   {#if bar}
     {@const tone = TONE[bar.tone]}
     <div
+      id={STATUS_BAR_ID}
       class="h-9 flex items-center gap-2 pr-2 pl-6 {tone.bar} text-zinc-50 text-sm shadow-[0_4px_12px_rgba(0,0,0,0.15)] whitespace-nowrap"
     >
       <bar.icon class="size-3.5" />

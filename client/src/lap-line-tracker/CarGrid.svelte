@@ -7,8 +7,12 @@
   interface Props {
     /** The session on the track, or the next one up (its cars are shown but not racing yet). */
     session: Session
+    /** A blocked tile was pressed. */
+    onblocked: () => void
+    /** The server turned a tap down. */
+    onreject: (car: number, reason: string) => void
   }
-  let { session }: Props = $props()
+  let { session, onblocked, onreject }: Props = $props()
 </script>
 
 <!--
@@ -21,7 +25,12 @@
   {#each CARS as car (car)}
     {@const driver = session.drivers.find((d) => d.carNumber === car)}
     {#if driver}
-      <CarTile {driver} racing={session.status !== 'upcoming'} />
+      <CarTile
+        {driver}
+        racing={session.status !== 'upcoming'}
+        {onblocked}
+        {onreject}
+      />
     {:else}
       <OpenCar {car} />
     {/if}

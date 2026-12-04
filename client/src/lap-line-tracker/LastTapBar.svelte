@@ -30,6 +30,22 @@
     return `${Math.floor(s / 60)}m ago`
   })
 
+  /** How long a turned-down tap's reason stays in the bar. */
+  const REJECTED_MS = 4000
+
+  /** The last tap the server turned down, shown instead of the last tap for a few seconds. */
+  let rejected = $state<{ car: number; reason: string } | null>(null)
+  let rejectedTimer: ReturnType<typeof setTimeout> | undefined
+
+  /** Shows why a tap wasn't recorded; another one restarts the 4 s. */
+  export function reject(car: number, reason: string) {
+    rejected = { car, reason }
+    clearTimeout(rejectedTimer)
+    rejectedTimer = setTimeout(() => (rejected = null), REJECTED_MS)
+  }
+
+  $effect(() => () => clearTimeout(rejectedTimer))
+
   let chip = $state<HTMLSpanElement>()
   /** How many crossings the bar has seen, to tell a new tap (flash) from an Undo or the first render (no flash). */
   let seen = -1
@@ -37,6 +53,8 @@
   $effect(() => {
     const count = crossings.length
     if (seen !== -1 && count > seen) {
+      // A tap went through, so an older rejection is out of date.
+      rejected = null
       // Same timing as the tile's flash: blue, then settles back to the black chip.
       const blue = { backgroundColor: 'var(--color-blue-600)' }
       chip?.animate([blue, { ...blue, offset: 0.4 }], {
@@ -64,10 +82,13 @@
 >
   <div role="status" class="flex-1 min-w-0 flex flex-col gap-1.25">
     <span
-      class="text-xs font-semibold uppercase tracking-widest text-zinc-500 whitespace-nowrap"
+      class={[
+        'text-xs font-semibold uppercase tracking-widest whitespace-nowrap',
+        rejected ? 'text-red-700' : 'text-zinc-500',
+      ]}
     >
-      Last tap
-      {#if last}
+      {rejected ? 'Tap not recorded' : 'Last tap'}
+      {#if last && !rejected}
         <span
           aria-hidden="true"
           class="font-medium normal-case tracking-normal text-zinc-400"
@@ -76,7 +97,19 @@
         </span>
       {/if}
     </span>
-    {#if last}
+    {#if rejected}
+      <span class="flex items-center gap-2.5 min-w-0">
+        <span
+          class="flex-none grid place-items-center w-10 h-8 rounded-lg bg-red-700 font-mono text-sm font-semibold text-white"
+        >
+          <span class="sr-only">Car</span>
+          {rejected.car}
+        </span>
+        <span class="min-w-0 truncate text-sm font-medium text-red-700">
+          {rejected.reason}
+        </span>
+      </span>
+    {:else if last}
       <span class="flex items-center gap-2.5">
         <span
           bind:this={chip}

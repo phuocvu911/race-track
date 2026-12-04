@@ -13,6 +13,23 @@
       background-color: --alpha(var(--color-blue-600) / 10%);
     }
   }
+
+  /* A blocked control was pressed: the text explaining why turns blue, then fades back (`animate-nudge`; `animate-nudge-icon` for its icon box). */
+  --animate-nudge: nudge 1.2s ease-out;
+  @keyframes nudge {
+    0%,
+    40% {
+      color: var(--color-blue-600);
+    }
+  }
+  --animate-nudge-icon: nudge-icon 1.2s ease-out;
+  @keyframes nudge-icon {
+    0%,
+    40% {
+      color: var(--color-blue-600);
+      background-color: var(--color-blue-50);
+    }
+  }
 }
 
 /* Inside a size container (`@container-size`) shorter than 130px, e.g. a lap-line tile on a landscape phone. */

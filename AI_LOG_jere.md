@@ -565,3 +565,27 @@
 - **Asked:** to create the bottom bar with the last tap and Undo from the Lap-line Tracker design.
 - **Kept:** a bar showing the last car tapped, its lap and how long ago, with an Undo button that takes back one tap at a time, plus the server sending its own time so "ago" stays right.
 - **Changed or rejected:** I had the client allow `.at(-1)` instead of indexing with `length - 1`, and dropped a font size that changed nothing.
+
+## 95. Lap-line Tracker no race running
+
+- **Asked:** to create the "No race running" message that takes the bottom bar's place before a race starts.
+- **Kept:** a message naming the next session and saying the buttons unlock when Race Control starts the race, titled "Session N has ended." right after a race ends.
+- **Changed or rejected:** I swapped the icon box's 10px arbitrary rounding for Tailwind's `rounded-xl`.
+
+## 96. Lap-line Tracker nudge
+
+- **Asked:** to make the "No race running" message flash blue when a dimmed car tile is pressed.
+- **Kept:** every blocked press replays a short blue flash on the message's text and icon, and presses while offline mid-race do nothing since there's no message to flash.
+- **Changed or rejected:** nothing.
+
+## 97. Lap-line Tracker tap not recorded
+
+- **Asked:** to show in the bottom bar why a tap wasn't recorded when the server turns it down.
+- **Kept:** for 4 seconds the bar says "Tap not recorded" with the car in red and the server's reason, and a tap that goes through clears it straight away.
+- **Changed or rejected:** nothing.
+
+## 98. Lap-line Tracker explains blocked tiles
+
+- **Asked:** to make dimmed car tiles tell screen readers why they can't be tapped.
+- **Kept:** a dimmed tile points at the "No race running" message before a race, or at the connection bar while offline.
+- **Changed or rejected:** nothing.

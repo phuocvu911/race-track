@@ -1,16 +1,26 @@
 <script lang="ts">
+  import { STATUS_BAR_ID } from '../lib/components/header/StatusBar.svelte'
   import { canSend, emit } from '../lib/socket.svelte.js'
   import type { Driver } from '../lib/types.js'
+  import { NO_RACE_ID } from './NoRaceMessage.svelte'
 
   interface Props {
     driver: Driver
     /** Whether the race has started; before that the tile shows no lap. */
     racing: boolean
+    /** A blocked tile was pressed, so the page can point at why. */
+    onblocked: () => void
+    /** The server turned a tap down, with its reason. */
+    onreject: (car: number, reason: string) => void
   }
-  let { driver, racing }: Props = $props()
+  let { driver, racing, onblocked, onreject }: Props = $props()
 
   /** Taps can't count before the race starts or reach the server while disconnected. During Finish they still count. */
   const blocked = $derived(!racing || !canSend())
+  /** What explains a blocked tile: the "No race running" message, or the connection bar. */
+  const blockedBy = $derived(
+    !racing ? NO_RACE_ID : !canSend() ? STATUS_BAR_ID : undefined,
+  )
 
   /** No lap until the car's first crossing, which starts lap 1. */
   const showLap = $derived(racing && driver.laps > 0)
@@ -48,11 +58,19 @@
 
   /** Records a crossing for this car. Each tap is sent on its own, so quick taps on several cars never wait for each other. */
   async function tap() {
-    if (blocked) return
+    if (blocked) {
+      onblocked()
+      return
+    }
     const res = await emit('observer:record-lap', {
       carNumber: driver.carNumber,
     })
-    flash(res.ok ? 'recorded' : 'rejected')
+    if (res.ok) {
+      flash('recorded')
+    } else {
+      flash('rejected')
+      onreject(driver.carNumber, res.error)
+    }
   }
 </script>
 
@@ -62,6 +80,7 @@
   onclick={tap}
   aria-label={label}
   aria-disabled={blocked}
+  aria-describedby={blockedBy}
   class="min-w-0 min-h-0 @container-size flex flex-col justify-between py-2.5 px-3 text-left bg-white border border-zinc-200 rounded-2xl shadow-xs cursor-pointer outline-none [-webkit-tap-highlight-color:transparent] transition-[border-color,box-shadow,background-color,scale] duration-150 not-aria-disabled:hover:border-zinc-400 not-aria-disabled:active:bg-zinc-50 not-aria-disabled:active:scale-99 aria-disabled:opacity-50 aria-disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none motion-reduce:active:scale-100 md:py-4 md:px-4.5"
 >
   <span class="short-tile:hidden flex items-center justify-between w-full">

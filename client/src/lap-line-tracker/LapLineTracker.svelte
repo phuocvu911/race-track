@@ -5,6 +5,7 @@
   import type { SessionStatus } from '../lib/types.js'
   import CarGrid from './CarGrid.svelte'
   import LastTapBar from './LastTapBar.svelte'
+  import NoRaceMessage from './NoRaceMessage.svelte'
   import NoSessions from './NoSessions.svelte'
 
   const role: StaffRole = 'lap-line-tracker'
@@ -26,6 +27,11 @@
     active: { word: 'On track', hint: 'Tap a car as it crosses the line' },
     finished: { word: 'Finished', hint: 'Keep tapping cars as they come in' },
   }
+
+  /** Only there while the session is up next; a blocked press while offline mid-race has no message to flash. */
+  let message = $state<ReturnType<typeof NoRaceMessage>>()
+  /** Only there while racing or finished. */
+  let bar = $state<ReturnType<typeof LastTapBar>>()
 
   const heading = $derived(
     session && session.status !== 'ended' ? HEADINGS[session.status] : null,
@@ -50,11 +56,15 @@
             {heading.hint}
           </span>
         </div>
-        <CarGrid {session} />
+        <CarGrid
+          {session}
+          onblocked={() => message?.nudge()}
+          onreject={(car, reason) => bar?.reject(car, reason)}
+        />
         {#if session.status === 'upcoming'}
-          <!-- "No race running" message goes here. -->
+          <NoRaceMessage bind:this={message} {session} />
         {:else}
-          <LastTapBar {session} />
+          <LastTapBar bind:this={bar} {session} />
         {/if}
       {:else if race.state}
         <!-- Not before the first state arrives: no session yet then just means we don't know. -->
