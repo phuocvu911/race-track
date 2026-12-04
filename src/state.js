@@ -48,6 +48,16 @@ function highestSequence(sessions) {
   )
 }
 
+/** The shortest gap between consecutive timestamps, or `null` with fewer than two. */
+function fastestGap(times) {
+  let fastest = null
+  for (let i = 1; i < times.length; i++) {
+    const gap = times[i] - times[i - 1]
+    if (fastest === null || gap < fastest) fastest = gap
+  }
+  return fastest
+}
+
 export function createStateStore(filePath, raceDurationMs) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true })
   const state = parseState(filePath, raceDurationMs)
@@ -230,6 +240,7 @@ export function createStateStore(filePath, raceDurationMs) {
     session.status = 'active'
     session.startedAt = Date.now()
     session.durationMs = raceDurationMs
+    session.crossings = []
     session.drivers.forEach((driver) => {
       driver.laps = 0
       driver.fastestLapMs = null
@@ -297,6 +308,35 @@ export function createStateStore(filePath, raceDurationMs) {
       }
     }
     driver.lastCrossingAt = now
+    session.crossings.push({ carNumber: driver.carNumber, at: now })
+    save()
+  }
+
+  /** Takes back the last crossing and recomputes that car's laps from the ones left. */
+  function undoLap() {
+    const session = getActiveSession()
+    if (
+      !session ||
+      (session.status !== 'active' && session.status !== 'finished')
+    ) {
+      throw new Error('There is no race session accepting lap times.')
+    }
+
+    const last = session.crossings?.pop()
+    if (!last) throw new Error('No laps to undo.')
+
+    const driver = session.drivers.find(
+      (item) => item.carNumber === last.carNumber,
+    )
+    if (!driver) throw new Error('Car not found in the current race session.')
+
+    const times = session.crossings
+      .filter((crossing) => crossing.carNumber === last.carNumber)
+      .map((crossing) => crossing.at)
+
+    driver.laps = times.length
+    driver.lastCrossingAt = times.at(-1) ?? null
+    driver.fastestLapMs = fastestGap(times)
     save()
   }
 
@@ -321,6 +361,7 @@ export function createStateStore(filePath, raceDurationMs) {
     finishRace,
     endRace,
     recordLap,
+    undoLap,
     finishIfExpired,
     getActiveSession,
   }

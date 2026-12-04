@@ -511,3 +511,9 @@
 - **Asked:** to make Race Control look disconnected while it is, without greying out the whole page.
 - **Kept:** the mode cards lose their colour while changes can't be sent, and Time left keeps counting but turns grey as an estimate.
 - **Changed or rejected:** nothing.
+
+## 86. Undo a lap on the server
+
+- **Asked:** to create the `undoLap` function in the state store for the Lap-line Tracker's Undo button.
+- **Kept:** undo takes the last crossing off the session's log and recomputes that car's laps, last crossing and fastest lap from the crossings left.
+- **Changed or rejected:** nothing.
