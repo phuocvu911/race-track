@@ -457,3 +457,9 @@
 - **Asked:** to update Race Control to the latest board: the desktop layout fills the screen and the empty driver list gets its spacing.
 - **Kept:** the grid now stretches to the screen's height on desktop too, and the empty text has the board's spacing.
 - **Changed or rejected:** I set the width cap to 2560px instead of the board's 1920px, so it fills wider screens too.
+
+## 77. Race Control Up next card
+
+- **Asked:** to create the Up next card from the Race Control design.
+- **Kept:** the session name and Start race button, with the drivers in the card on phone, and a click on a blocked Start flashing the reason instead of doing nothing.
+- **Changed or rejected:** nothing.

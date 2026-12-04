@@ -3,6 +3,7 @@
   import StaffGate from '../lib/components/StaffGate.svelte'
   import { race, type StaffRole } from '../lib/socket.svelte.js'
   import DriverList from './DriverList.svelte'
+  import UpNext from './UpNext.svelte'
 
   const role: StaffRole = 'race-control'
 
@@ -21,9 +22,11 @@
     <div
       class="flex-1 w-full max-w-640 mx-auto flex flex-col gap-3 px-4 pt-3 pb-4 md:grid md:grid-cols-[minmax(0,1fr)_300px] md:gap-6 md:p-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:p-8"
     >
-      <main
-        class="flex-1 min-h-0 flex flex-col gap-3 md:gap-3.5 lg:gap-4"
-      ></main>
+      <main class="flex-1 min-h-0 flex flex-col gap-3 md:gap-3.5 lg:gap-4">
+        {#if session?.status === 'upcoming'}
+          <UpNext {session} />
+        {/if}
+      </main>
       <aside
         class="hidden min-h-0 overflow-hidden pt-5 px-5 pb-2 bg-white border border-zinc-200 rounded-2xl shadow-xs md:flex md:flex-col"
       >
