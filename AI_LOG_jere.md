@@ -619,3 +619,9 @@
 - **Asked:** to make the server notice a dead connection fast enough for the flag screens to turn red in time.
 - **Kept:** Socket.IO now pings every second and gives up after two more, so a silent drop shows within about 3 seconds instead of 45.
 - **Changed or rejected:** nothing.
+
+## 104. Race Countdown clock
+
+- **Asked:** to build the Race Countdown display's clock.
+- **Kept:** a huge centred clock that counts down in white during a race, shows grey 00:00 after it, the full race time when the next session is queued and dashes when nothing is, and pulses when offline and not counting.
+- **Changed or rejected:** turned the early return in `countdown()` into a ternary, since only one line was left after it.
