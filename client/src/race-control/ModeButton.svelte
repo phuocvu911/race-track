@@ -1,7 +1,7 @@
 <script lang="ts">
+  import Checkers from '../lib/components/Checkers.svelte'
   import { MODE } from '../lib/modes.js'
   import type { Mode } from '../lib/types.js'
-  import Checkers from './Checkers.svelte'
 
   interface Props {
     mode: Mode

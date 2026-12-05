@@ -607,3 +607,9 @@
 - **Asked:** to create a `DISPLAY_NAMES` record so the public display names live in one place.
 - **Kept:** the display header takes the page's URL name and looks up its name, and the Home page cards use the same record, which changed "Race Flags" to "Race Flag" as in the spec & design.
 - **Changed or rejected:** nothing; I'd thought of a `displayName` prop, but picked the record so Home and the header can't disagree on a name.
+
+## 102. Race Flag colours
+
+- **Asked:** to build the Race Flag display's flag.
+- **Kept:** the flag fills the screen under the header in the current mode's colour, shows the chequered flag at Finish, and shows Danger until the first update arrives.
+- **Changed or rejected:** trimmed a comment that only repeated the code.

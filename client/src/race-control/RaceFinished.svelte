@@ -1,6 +1,6 @@
 <script lang="ts">
+  import Checkers from '../lib/components/Checkers.svelte'
   import { canSend, emit, race } from '../lib/socket.svelte.js'
-  import Checkers from './Checkers.svelte'
 
   const id = $props.id()
   let ending = $state(false)
