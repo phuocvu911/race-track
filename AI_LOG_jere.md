@@ -595,3 +595,15 @@
 - **Asked:** to create the page scaffold for the four public screens, then to fix the white strips Safari on iOS showed above and below them.
 - **Kept:** an HTML entry, a `main.ts` that connects as public and an empty page component for each screen, with a black body so the edges stay black on iOS.
 - **Changed or rejected:** I had the placeholder heading, mode line and `<main>` removed, so each page starts empty.
+
+## 100. Display header
+
+- **Asked:** to create the header for the four public displays and add it to each page.
+- **Kept:** a dark "Home / page name" bar with a Full screen button and F shortcut that hides itself in full screen, and leaves the button out where the browser can't go full screen.
+- **Changed or rejected:** I had the check that skips F while typing in a text field removed, since the displays have no text fields.
+
+## 101. Display names
+
+- **Asked:** to create a `DISPLAY_NAMES` record so the public display names live in one place.
+- **Kept:** the display header takes the page's URL name and looks up its name, and the Home page cards use the same record, which changed "Race Flags" to "Race Flag" as in the spec & design.
+- **Changed or rejected:** nothing; I'd thought of a `displayName` prop, but picked the record so Home and the header can't disagree on a name.

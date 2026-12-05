@@ -14,6 +14,7 @@
   import type { ComponentProps } from 'svelte'
 
   import Header from '../lib/components/header/Header.svelte'
+  import { DISPLAY_NAMES } from '../lib/displays.js'
   import PublicDisplayCard from './PublicDisplayCard.svelte'
   import PublicDisplayRow from './PublicDisplayRow.svelte'
   import StaffScreenCard from './StaffScreenCard.svelte'
@@ -47,25 +48,25 @@
 
   const publicDisplays: PublicDisplay[] = [
     {
-      title: 'Leaderboard',
+      title: DISPLAY_NAMES['leader-board'],
       href: '/leader-board',
       icon: List,
       desc: 'Fastest laps, live.',
     },
     {
-      title: 'Next Race',
+      title: DISPLAY_NAMES['next-race'],
       href: '/next-race',
       icon: Users,
       desc: 'Who drives which car next.',
     },
     {
-      title: 'Race Countdown',
+      title: DISPLAY_NAMES['race-countdown'],
       href: '/race-countdown',
       icon: Hourglass,
       desc: 'Time left in the race.',
     },
     {
-      title: 'Race Flags',
+      title: DISPLAY_NAMES['race-flags'],
       href: '/race-flags',
       icon: Flag,
       desc: 'The current race flag.',
