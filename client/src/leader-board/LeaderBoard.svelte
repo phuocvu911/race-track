@@ -5,6 +5,7 @@
   import Skeleton from '../lib/components/Skeleton.svelte'
   import { isConnecting } from '../lib/connection.js'
   import { race } from '../lib/socket.svelte.js'
+  import CompanionNarrator from './CompanionNarrator.svelte'
   import NoResults from './NoResults.svelte'
   import RaceStatus from './RaceStatus.svelte'
   import Standings from './Standings.svelte'
@@ -38,14 +39,18 @@
     <header class="flex items-end justify-between gap-10">
       <DisplayTitle eyebrow="Leaderboard" {title} />
 
-      {#if connecting}
-        <div class="flex flex-col items-end gap-2.5" aria-hidden="true">
-          <Skeleton class="w-37.5 h-7.5 rounded-xl" />
-          <Skeleton class="w-72.5 h-21.5 rounded-2xl" />
-        </div>
-      {:else if session}
-        <RaceStatus />
-      {/if}
+      <div class="flex flex-col items-end gap-4">
+        {#if connecting}
+          <div class="flex flex-col items-end gap-2.5" aria-hidden="true">
+            <Skeleton class="w-37.5 h-7.5 rounded-xl" />
+            <Skeleton class="w-72.5 h-21.5 rounded-2xl" />
+          </div>
+        {:else if session}
+          <RaceStatus />
+        {/if}
+
+        <CompanionNarrator />
+      </div>
     </header>
 
     {#if connecting}

@@ -50,9 +50,17 @@ const COMMAND_TIMEOUT_MS = 5000
 /** A socket typed for both directions: what the server sends and the commands the client sends. */
 type RaceSocket = Socket<ServerToClientEvents, ClientToServerEvents>
 
+/** Receives each race-state snapshot and whether it is the first one after connecting. */
+export type RaceStateListener = (
+  state: RaceState,
+  isInitialState: boolean,
+) => void
+
 let socket: RaceSocket | null = null
 let graceTimer: ReturnType<typeof setTimeout> | undefined
 let hasConnected = false
+let initialRaceStatePending = true
+const raceStateListeners = new Set<RaceStateListener>()
 
 /** True when the server couldn't be reached, false when it answered with a rejection. */
 function isNetworkError(err: Error): boolean {
@@ -74,6 +82,7 @@ function adopt(next: RaceSocket, role: Role) {
   socket?.close()
   socket = next
   race.role = role
+  initialRaceStatePending = true
 
   socket.on('connect', () => {
     clearTimeout(graceTimer)
@@ -87,6 +96,7 @@ function adopt(next: RaceSocket, role: Role) {
     race.connection = 'connected'
     race.disconnectedAt = null
     hasConnected = true
+    initialRaceStatePending = true
   })
 
   socket.on('disconnect', () => {
@@ -116,9 +126,18 @@ function adopt(next: RaceSocket, role: Role) {
   })
 
   socket.on('race:state', (state) => {
+    const isInitialState = initialRaceStatePending
+    initialRaceStatePending = false
     race.state = state
     race.updatedAt = Date.now()
+    for (const listener of raceStateListeners) listener(state, isInitialState)
   })
+}
+
+/** Subscribes to state snapshots without adding another Socket.IO connection. */
+export function subscribeToRaceState(listener: RaceStateListener): () => void {
+  raceStateListeners.add(listener)
+  return () => raceStateListeners.delete(listener)
 }
 
 export function connect(role: Role) {

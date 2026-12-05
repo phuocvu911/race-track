@@ -29,3 +29,15 @@ Been doing race-track for a while then AI log requirement comes into force.
 - **Asked:** how to make a button disappeared when in fullscreen
 - **Kept:** keep the trick
 - **Changed or rejected:** ...
+
+## 5. AI narrator feat
+
+- **Asked:** weighting what AI API should we use
+- **Kept:** use browser’s built-in speech synthesis
+- **Changed or rejected:** selection of paid AI voice models, nice to have but cost a lot
+
+## 6. AI narrator implementation
+
+- **Asked:** implement AI narrator to fit new Svelte front-end.
+- **Kept:** ...
+- **Changed or rejected:** ...
