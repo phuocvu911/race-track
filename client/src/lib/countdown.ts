@@ -13,3 +13,11 @@ export function formatTime(ms: number): string {
 export function countdown(endsAt?: number): string | undefined {
   return endsAt ? formatTime(endsAt - clock.now) : undefined
 }
+
+/** A lap time as "m:ss.sss", e.g. "0:58.214". */
+export function formatLap(ms: number): string {
+  const total = Math.round(ms)
+  const seconds = String(Math.floor(total / 1000) % 60).padStart(2, '0')
+  const millis = String(total % 1000).padStart(3, '0')
+  return `${Math.floor(total / 60_000)}:${seconds}.${millis}`
+}

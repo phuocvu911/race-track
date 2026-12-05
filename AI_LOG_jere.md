@@ -625,3 +625,39 @@
 - **Asked:** to build the Race Countdown display's clock.
 - **Kept:** a huge centred clock that counts down in white during a race, shows grey 00:00 after it, the full race time when the next session is queued and dashes when nothing is, and pulses when offline and not counting.
 - **Changed or rejected:** turned the early return in `countdown()` into a ternary, since only one line was left after it.
+
+## 105. Leaderboard title and race status
+
+- **Asked:** to create the Leaderboard's page layout with the eyebrow, session name, flag status and clock.
+- **Kept:** the session name as the title with the flag and clock on the right, skeletons while connecting, a grey "Offline" flag when the connection drops, and the whole page scaled from the 1920×1080 design with rem.
+- **Changed or rejected:** I dropped the needless `length:` hint, had the scaling comment explain its numbers, reused `MODE` for the flag words, swapped arbitrary sizes and radii for Tailwind's scale, made the shared `CheckeredFlag` keep dark squares so it also works on the dark board, and turned the loading placeholders into a shared `Skeleton` component.
+
+## 106. Leaderboard standings card
+
+- **Asked:** to create the Leaderboard's standings card without the driver rows yet.
+- **Kept:** a rounded card with the Pos, Car, Driver, Lap and Fastest lap headings, and an empty list sized for eight rows.
+- **Changed or rejected:** I rounded the column widths to simpler rem values instead of the design's exact pixels.
+
+## 107. Leaderboard footnote
+
+- **Asked:** to add the footnote under the Leaderboard's standings.
+- **Kept:** one line that says how the board is ranked, that results are in and what's next, how to book when nothing's on, or that it's reconnecting and when it last updated.
+- **Changed or rejected:** nothing.
+
+## 108. Leaderboard standings rows
+
+- **Asked:** to create the driver rows in the Leaderboard's standings.
+- **Kept:** drivers ranked by fastest lap with car number, name, current lap and fastest lap, the leader highlighted, dashes and no position until a driver has a lap time, and placeholder rows while connecting.
+- **Changed or rejected:** I had the row count follow `MAX_DRIVERS` with an inline style instead of a hard-coded `grid-rows-8`, and had the rows slide into their new places when the order changes.
+
+## 109. Leaderboard empty card
+
+- **Asked:** to build the card the Leaderboard shows when there are no standings.
+- **Kept:** "No results yet" with the next session or that none are scheduled, and "No connection" with a Wi-Fi icon when the first connection fails.
+- **Changed or rejected:** I dropped `aria-hidden` from the Lucide icons, since Lucide already hides them from screen readers.
+
+## 110. Leaderboard connection lost
+
+- **Asked:** to add the Leaderboard's "Connection lost" overlay.
+- **Kept:** after 8 seconds offline the standings fade and a card says they can't be updated, timed from when the connection dropped.
+- **Changed or rejected:** I had the card pop in and out and the standings fade smoothly instead of switching instantly.

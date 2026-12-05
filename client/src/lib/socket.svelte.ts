@@ -28,6 +28,8 @@ export const race = $state<{
   updatedAt: number | null
   connection: Connection
   reconnectedAt: number | null
+  /** When the connection last dropped; `null` while connected. */
+  disconnectedAt: number | null
   /** What the page's socket is connected as; a staff role only once the server has accepted its key. */
   role: Role
 }>({
@@ -35,6 +37,7 @@ export const race = $state<{
   updatedAt: null,
   connection: 'idle',
   reconnectedAt: null,
+  disconnectedAt: null,
   role: 'public',
 })
 
@@ -82,10 +85,12 @@ function adopt(next: RaceSocket, role: Role) {
       race.reconnectedAt = Date.now()
 
     race.connection = 'connected'
+    race.disconnectedAt = null
     hasConnected = true
   })
 
   socket.on('disconnect', () => {
+    race.disconnectedAt = Date.now()
     race.connection = navigator.onLine ? 'reconnecting' : 'offline'
   })
 
@@ -139,6 +144,7 @@ export function unlock(role: StaffRole, key: string): Promise<boolean> {
       adopt(attempt, role)
       saveKey(role, key)
       race.connection = 'connected'
+      race.disconnectedAt = null
       hasConnected = true
       resolve(true)
     })

@@ -39,6 +39,11 @@
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 }
 
+/* The Leaderboard's columns (Pos, Car, Driver, Lap, Fastest lap), shared by its heading row and driver rows so they line up. */
+@utility grid-cols-standings {
+  grid-template-columns: 7rem 9rem minmax(0, 1fr) 10rem 17.5rem;
+}
+
 /* In the base layer so a page's own `<body class>` wins (the public displays are black). */
 @layer base {
   body {
