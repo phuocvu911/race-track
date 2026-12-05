@@ -613,3 +613,9 @@
 - **Asked:** to build the Race Flag display's flag.
 - **Kept:** the flag fills the screen under the header in the current mode's colour, shows the chequered flag at Finish, and shows Danger until the first update arrives.
 - **Changed or rejected:** trimmed a comment that only repeated the code.
+
+## 103. Faster dead-link check
+
+- **Asked:** to make the server notice a dead connection fast enough for the flag screens to turn red in time.
+- **Kept:** Socket.IO now pings every second and gives up after two more, so a silent drop shows within about 3 seconds instead of 45.
+- **Changed or rejected:** nothing.

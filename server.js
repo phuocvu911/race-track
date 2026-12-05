@@ -9,7 +9,12 @@ import { createStateStore } from './src/state.js'
 
 const app = express()
 const server = http.createServer(app)
-const io = new Server(server)
+// Notice a dead link within ~3 s (default ~45 s), so the flag screens turn red in time.
+const io = new Server(server, {
+  transports: ['websocket'],
+  pingInterval: 1000,
+  pingTimeout: 2000,
+})
 const PORT = process.env.PORT ?? 3000
 const clientDirectory = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
