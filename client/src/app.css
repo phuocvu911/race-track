@@ -39,6 +39,9 @@
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 }
 
-body {
-  @apply bg-zinc-100 text-zinc-950;
+/* In the base layer so a page's own `<body class>` wins (the public displays are black). */
+@layer base {
+  body {
+    @apply bg-zinc-100 text-zinc-950;
+  }
 }

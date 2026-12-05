@@ -41,6 +41,13 @@ export default defineConfig({
           import.meta.dirname,
           'lap-line-tracker/index.html',
         ),
+        leaderBoard: resolve(import.meta.dirname, 'leader-board/index.html'),
+        nextRace: resolve(import.meta.dirname, 'next-race/index.html'),
+        raceCountdown: resolve(
+          import.meta.dirname,
+          'race-countdown/index.html',
+        ),
+        raceFlags: resolve(import.meta.dirname, 'race-flags/index.html'),
       },
     },
   },

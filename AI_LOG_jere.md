@@ -589,3 +589,9 @@
 - **Asked:** to make dimmed car tiles tell screen readers why they can't be tapped.
 - **Kept:** a dimmed tile points at the "No race running" message before a race, or at the connection bar while offline.
 - **Changed or rejected:** nothing.
+
+## 99. Public screen scaffolds
+
+- **Asked:** to create the page scaffold for the four public screens, then to fix the white strips Safari on iOS showed above and below them.
+- **Kept:** an HTML entry, a `main.ts` that connects as public and an empty page component for each screen, with a black body so the edges stay black on iOS.
+- **Changed or rejected:** I had the placeholder heading, mode line and `<main>` removed, so each page starts empty.
