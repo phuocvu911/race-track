@@ -1,17 +1,15 @@
 <script lang="ts">
+  import DisplayFootnote from '../lib/components/display/DisplayFootnote.svelte'
+  import DisplayTitle from '../lib/components/display/DisplayTitle.svelte'
   import DisplayHeader from '../lib/components/header/DisplayHeader.svelte'
   import Skeleton from '../lib/components/Skeleton.svelte'
+  import { isConnecting } from '../lib/connection.js'
   import { race } from '../lib/socket.svelte.js'
-  import Footnote from './Footnote.svelte'
   import NoResults from './NoResults.svelte'
   import RaceStatus from './RaceStatus.svelte'
   import Standings from './Standings.svelte'
 
-  /** No state yet, and still inside the first connection's grace period. */
-  const connecting = $derived(
-    race.state === null &&
-      (race.connection === 'idle' || race.connection === 'connecting'),
-  )
+  const connecting = $derived(isConnecting())
 
   /** The race on the board: the running one, or the last one until the next starts. */
   const session = $derived(race.state?.activeSession ?? null)
@@ -22,27 +20,23 @@
       race.state?.upcomingSession?.label ??
       'Beachside Racetrack',
   )
+
+  const message = $derived.by(() => {
+    const next = race.state?.upcomingSession
+    if (!session) return 'Want to race? Book a session at the front desk.'
+    if (session.status === 'ended')
+      return next
+        ? `Results are in · ${next.label} is up next`
+        : 'Results are in · thanks for racing with us today'
+    return 'Ranked by fastest lap · updates live'
+  })
 </script>
 
 <div class="h-dvh flex flex-col">
   <DisplayHeader display="leader-board" />
   <main class="flex-1 min-h-0 flex flex-col gap-9 pt-14 px-18 pb-11">
     <header class="flex items-end justify-between gap-10">
-      <div class="flex flex-col gap-2.5 min-w-0">
-        <span
-          class="text-[1.625rem] font-semibold uppercase tracking-widest text-zinc-400"
-          >Leaderboard</span
-        >
-        {#if connecting}
-          <Skeleton class="w-115 h-20 rounded-2xl" />
-        {:else}
-          <h1
-            class="text-[5rem] font-semibold leading-none tracking-[-0.02em] truncate"
-          >
-            {title}
-          </h1>
-        {/if}
-      </div>
+      <DisplayTitle eyebrow="Leaderboard" {title} />
 
       {#if connecting}
         <div class="flex flex-col items-end gap-2.5" aria-hidden="true">
@@ -62,6 +56,9 @@
       <NoResults />
     {/if}
 
-    <Footnote />
+    <DisplayFootnote
+      {message}
+      staleSubject={session ? 'Standings' : undefined}
+    />
   </main>
 </div>

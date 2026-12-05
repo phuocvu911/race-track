@@ -661,3 +661,27 @@
 - **Asked:** to add the Leaderboard's "Connection lost" overlay.
 - **Kept:** after 8 seconds offline the standings fade and a card says they can't be updated, timed from when the connection dropped.
 - **Changed or rejected:** I had the card pop in and out and the standings fade smoothly instead of switching instantly.
+
+## 111. Next Race page layout
+
+- **Asked:** to build the Next Race wrapper based on leaderboard.
+- **Kept:** the title, hint and footnote for the next session, an empty card when none is booked, and the parts it shares with the Leaderboard moved into shared display components.
+- **Changed or rejected:** I had the Leaderboard pass its footnote message straight to the shared footnote, like Next Race, instead of through its own wrapper.
+
+## 112. Next Race car grid
+
+- **Asked:** to create the car grid on the Next Race display.
+- **Kept:** eight cards in car order with the big car number and driver's name, dashed "Open" cards for free cars, placeholder cards while connecting, and the "Connection lost" card over the grid.
+- **Changed or rejected:** I moved the "Connection lost" card to the centre of the screen on both displays instead of the centre of the list.
+
+## 113. Next Race paddock banner
+
+- **Asked:** to add the "proceed to the paddock" banner to Next Race, only when the session has drivers.
+- **Kept:** a white banner above the cars once the last race is ended, staying until the next race starts, with the cards shrinking to make room.
+- **Changed or rejected:** nothing.
+
+## 114. Next Race car change animation
+
+- **Asked:** to animate a driver's card when the Front Desk moves or swaps their car.
+- **Kept:** the card lifts and glides to its new car over the open bays, swapped cards cross, and the car number blurs over mid-way.
+- **Changed or rejected:** I had cards pop in and out like the "Connection lost" card when drivers are added or removed, sharing one pop transition.

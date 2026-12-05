@@ -1,13 +1,11 @@
 <script lang="ts">
-  import { WifiOff } from '@lucide/svelte'
   import { flip } from 'svelte/animate'
-  import { backOut, cubicIn } from 'svelte/easing'
   import { prefersReducedMotion } from 'svelte/motion'
-  import { fade, scale } from 'svelte/transition'
+  import ConnectionLostCard from '../lib/components/display/ConnectionLostCard.svelte'
   import Skeleton from '../lib/components/Skeleton.svelte'
+  import { connectionLost } from '../lib/connection.js'
   import { MAX_DRIVERS } from '../lib/race.js'
   import type { Driver } from '../lib/types.js'
-  import { connectionLost } from './connection.js'
   import StandingsRow from './StandingsRow.svelte'
   import { standings } from './standings.js'
 
@@ -20,9 +18,6 @@
 
   const ranked = $derived(drivers ? standings(drivers) : [])
   const lost = $derived(connectionLost())
-
-  /** With reduced motion the card only fades, without growing or shrinking. */
-  const pop = $derived(prefersReducedMotion.current ? 1 : 0.9)
 
   /** Name placeholders vary in width so the rows don't look like stripes. */
   const SKELETON_NAMES = [
@@ -38,7 +33,7 @@
 </script>
 
 <section
-  class="relative flex-1 min-h-0 flex flex-col rounded-3xl border border-zinc-800 bg-zinc-900 overflow-hidden"
+  class="flex-1 min-h-0 flex flex-col rounded-3xl border border-zinc-800 bg-zinc-900 overflow-hidden"
   aria-label="Standings"
   aria-busy={drivers === null}
 >
@@ -91,25 +86,8 @@
     {/if}
   </ol>
   {#if lost}
-    <div
-      class="absolute inset-0 flex items-center justify-center"
-      transition:fade={{ duration: 200 }}
-    >
-      <div
-        in:scale={{ start: pop, duration: 350, easing: backOut }}
-        out:scale={{ start: pop, duration: 150, easing: cubicIn }}
-        class="w-205 py-12 px-14 rounded-3xl border border-zinc-800 bg-zinc-950 flex flex-col items-center gap-4 text-center shadow-2xl shadow-black/50"
-        role="status"
-      >
-        <WifiOff class="size-14 text-zinc-400" />
-        <span class="text-[3.25rem] font-semibold tracking-[-0.02em]">
-          Connection lost
-        </span>
-        <span class="text-[1.75rem] text-zinc-400">
-          Standings can’t be updated right now. They’ll catch up as soon as we
-          reconnect.
-        </span>
-      </div>
-    </div>
+    <ConnectionLostCard
+      message="Standings can’t be updated right now. They’ll catch up as soon as we reconnect."
+    />
   {/if}
 </section>
