@@ -7,7 +7,7 @@ export interface Narration {
 }
 
 /** The session is live only while its id is still the active session id. */
-function activeRaceSession(state: RaceState | null): Session | null {
+export function activeRaceSession(state: RaceState | null): Session | null {
   if (!state?.activeSessionId) return null
   return state.activeSession?.id === state.activeSessionId
     ? state.activeSession

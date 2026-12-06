@@ -3,6 +3,7 @@
   import { subscribeToRaceState } from '../lib/socket.svelte.js'
   import type { RaceState } from '../lib/types.js'
   import {
+    activeRaceSession,
     type Narration,
     narrationForState,
     narratorSnapshot,
@@ -15,7 +16,7 @@
 
   let enabled = $state(supported && storedPreference())
   let previousState: RaceState | null = null
-  let oneMinuteSessionId: string | null = null
+  let scheduledSessionId: string | null = null
   let oneMinuteTimer: ReturnType<typeof setTimeout> | undefined
 
   const status = $derived(
@@ -56,43 +57,24 @@
     window.speechSynthesis.speak(utterance)
   }
 
-  function clearOneMinuteTimer(): void {
-    clearTimeout(oneMinuteTimer)
-    oneMinuteTimer = undefined
-  }
-
-  function scheduleOneMinuteAnnouncement(state: RaceState): void {
-    const session = state.activeSession
-    const active =
-      session?.id === state.activeSessionId &&
-      session.status === 'active' &&
-      state.mode !== 'finished'
-    if (!active || !session) {
-      clearOneMinuteTimer()
-      oneMinuteSessionId = null
+  /** Schedules "One minute remaining" once per race; a finished or ended race cancels it. */
+  function scheduleOneMinuteCall(state: RaceState): void {
+    const session = activeRaceSession(state)
+    if (session?.status !== 'active' || state.mode === 'finished') {
+      clearTimeout(oneMinuteTimer)
+      scheduledSessionId = null
       return
     }
 
-    if (oneMinuteSessionId === session.id) return
+    if (session.id === scheduledSessionId) return
+    scheduledSessionId = session.id
 
     const delay = state.remainingMs - ONE_MINUTE_MS
-    oneMinuteSessionId = session.id
-    if (delay < 0) return
-
-    clearOneMinuteTimer()
-    oneMinuteTimer = setTimeout(() => {
-      oneMinuteTimer = undefined
-      const latestState = previousState
-      const latestSession = latestState?.activeSession
-      if (
-        !latestState ||
-        latestState.activeSessionId !== session.id ||
-        latestSession?.status !== 'active' ||
-        latestState.mode === 'finished'
+    if (delay > 0)
+      oneMinuteTimer = setTimeout(
+        () => speak({ text: 'One minute remaining.', urgent: true }),
+        delay,
       )
-        return
-      speak({ text: 'One minute remaining.', urgent: true })
-    }, delay)
   }
 
   function toggle(): void {
@@ -113,7 +95,7 @@
   onMount(() => {
     const unsubscribe = subscribeToRaceState((snapshot, isInitialState) => {
       const state = narratorSnapshot(snapshot)
-      scheduleOneMinuteAnnouncement(state)
+      scheduleOneMinuteCall(state)
       if (!isInitialState && previousState)
         speak(narrationForState(state, previousState))
       previousState = state
@@ -121,7 +103,7 @@
 
     return () => {
       unsubscribe()
-      clearOneMinuteTimer()
+      clearTimeout(oneMinuteTimer)
       cancel()
     }
   })
