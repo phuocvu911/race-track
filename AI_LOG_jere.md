@@ -739,3 +739,9 @@
 - **Asked:** to make the status bar's retry icon spin while reconnecting.
 - **Kept:** a `spin` flag on the reconnecting and can't-reach bars that spins the icon, and keeps it still with reduced motion.
 - **Changed or rejected:** I swapped the spinning arrow for the loader circle the public displays use.
+
+## 124. Home link hover on the staff header
+
+- **Asked:** to give the staff header's Home link the same hover as the public displays' header.
+- **Kept:** the colour fade to near-black on hover and the same blue focus ring.
+- **Changed or rejected:** nothing.

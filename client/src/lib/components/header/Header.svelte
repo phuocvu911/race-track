@@ -99,7 +99,7 @@
       {#if role}
         <span class="flex items-center gap-1.5 min-w-0">
           <a
-            class="flex items-center gap-1 font-medium text-zinc-600 shrink-0"
+            class="flex items-center gap-1 font-medium text-zinc-600 shrink-0 transition-colors hover:text-zinc-950 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             href="/"
           >
             <ArrowLeft class="size-4" />Home
