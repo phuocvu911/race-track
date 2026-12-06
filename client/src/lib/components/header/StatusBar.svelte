@@ -6,6 +6,9 @@
 <script lang="ts">
   import { Check, LoaderCircle, WifiOff } from '@lucide/svelte'
   import type { Component } from 'svelte'
+  import { cubicIn, cubicOut } from 'svelte/easing'
+  import { prefersReducedMotion } from 'svelte/motion'
+  import { fly } from 'svelte/transition'
   import { clock } from '../../clock.svelte.js'
   import { type Connection, race } from '../../socket.svelte.js'
 
@@ -88,14 +91,33 @@
   const text = $derived(
     bar && race.role !== 'public' && bar.staff ? bar.staff : bar,
   )
+
+  /** Slides the bar down from under the header, and back up a little quicker. Without motion it just appears. */
+  function slide(node: Element, leaving: boolean) {
+    return fly(node, {
+      y: '-100%',
+      opacity: 1,
+      duration: prefersReducedMotion.current ? 0 : leaving ? 180 : 240,
+      easing: leaving ? cubicIn : cubicOut,
+    })
+  }
 </script>
 
-<div class="absolute top-full inset-x-0" role="status">
+<!--
+  Clips the bar so it slides out from under the header instead of over it; the bottom padding leaves room for its shadow.
+  Clicks pass through the empty space to the page.
+-->
+<div
+  class="absolute top-full inset-x-0 overflow-hidden pb-4 pointer-events-none"
+  role="status"
+>
   {#if bar}
     {@const tone = TONE[bar.tone]}
     <div
       id={STATUS_BAR_ID}
-      class="h-9 flex items-center gap-2 pr-2 pl-6 {tone.bar} text-zinc-50 text-sm shadow-[0_4px_12px_rgba(0,0,0,0.15)] whitespace-nowrap"
+      class="h-9 flex items-center gap-2 pr-2 pl-6 {tone.bar} text-zinc-50 text-sm shadow-[0_4px_12px_rgba(0,0,0,0.15)] whitespace-nowrap pointer-events-auto transition-colors duration-300"
+      in:slide={false}
+      out:slide={true}
     >
       <bar.icon
         class="size-3.5 {bar.spin

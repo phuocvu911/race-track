@@ -811,3 +811,9 @@
 - **Asked:** how to switch the app to Inter and the design's other fonts, then to add them and tag the titles that need them.
 - **Kept:** the three fonts self-hosted from npm so screens without internet still get them, Inter as the default, JetBrains Mono through the existing `font-mono`, and a new `font-display` (Space Grotesk) on the titles and big words where the design uses it.
 - **Changed or rejected:** nothing.
+
+## 136. Status bar slides in and out
+
+- **Asked:** for a smooth animation when the header's connection bar comes and goes.
+- **Kept:** the bar sliding down from under the header and back up a little quicker, with no motion when reduced motion is on.
+- **Changed or rejected:** nothing.
