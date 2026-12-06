@@ -835,3 +835,9 @@
 - **Asked:** to build the Lap-line Tracker's new flag band from the design.
 - **Kept:** a slim band with the current flag's colour and word above the tiles (chequered with a "Finish" tag at the end, grey offline).
 - **Changed or rejected:** AI also took the flag dot and word out of the header line and replaced the heading row with the band, as the design does; I kept the header and the heading row as they were and had the band show all the time on top.
+
+## 140. Fewer side notes on the phone portal
+
+- **Asked:** to hide "Access key required" on phones and remove the phone-only "For the big screens" note.
+- **Kept:** both notes gone on phones, with the tablet and desktop notes unchanged.
+- **Changed or rejected:** nothing.

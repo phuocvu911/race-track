@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Lock, Maximize, Monitor } from '@lucide/svelte'
+  import { Lock, Maximize } from '@lucide/svelte'
   import type { Component, ComponentProps } from 'svelte'
 
   import Header from '../lib/components/header/Header.svelte'
@@ -75,7 +75,8 @@
         Staff screens
       </h2>
 
-      <span class="flex items-center gap-1.5 text-sm text-zinc-600">
+      <!-- Phones skip the side notes: the cards' own Locked line and the list say enough. -->
+      <span class="hidden md:flex items-center gap-1.5 text-sm text-zinc-600">
         <Lock class="size-4" />
         Access key required
       </span>
@@ -103,10 +104,6 @@
       <span class="hidden md:flex items-center gap-1.5 text-sm text-zinc-600">
         <Maximize class="size-4" />
         Open on a smart display, then press Full screen
-      </span>
-      <span class="md:hidden flex items-center gap-1.5 text-sm text-zinc-600">
-        <Monitor class="size-4" />
-        For the big screens
       </span>
     </div>
     <div class="hidden md:grid grid-cols-1 md:grid-cols-4 gap-5">
