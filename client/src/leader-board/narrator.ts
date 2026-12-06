@@ -98,7 +98,8 @@ function gapAnnouncement(session: Session, previousSession: Session): string {
     .find(
       ({ driver, rank, previousDriver, previousRank }) =>
         driver.fastestLapMs !== null &&
-        previousDriver?.fastestLapMs !== null &&
+        previousDriver !== undefined &&
+        previousDriver.fastestLapMs !== null &&
         driver.fastestLapMs < previousDriver.fastestLapMs &&
         rank === previousRank,
     )
