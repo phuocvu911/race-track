@@ -1,12 +1,16 @@
 <script lang="ts">
   import DisplayHeader from '../lib/components/header/DisplayHeader.svelte'
+  import { isStale } from '../lib/connection.js'
   import { NO_TIME, raceClock } from '../lib/countdown.js'
   import { race } from '../lib/socket.svelte.js'
 
   const { time, counting } = $derived(raceClock())
 
-  /** Not counting while offline: a race could have started without us hearing. A running clock stays right offline, so it doesn't pulse. */
-  const pulse = $derived(race.connection !== 'connected' && !counting)
+  /**
+   * Not counting while offline (or no data yet): a race could have started without us hearing.
+   * A running clock stays right offline, so it doesn't pulse. Waits out the same short grace as the other displays.
+   */
+  const pulse = $derived((race.state === null || isStale()) && !counting)
 
   const label = $derived(
     counting

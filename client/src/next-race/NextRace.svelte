@@ -25,7 +25,12 @@
 <div class="h-dvh flex flex-col">
   <DisplayHeader display="next-race" />
   <main class="flex-1 min-h-0 flex flex-col gap-9 pt-14 px-18 pb-11">
-    <header class="flex items-end justify-between gap-10">
+    <header
+      class={[
+        'flex items-end justify-between gap-10 transition-[filter,opacity] duration-300 motion-reduce:transition-none',
+        stale && 'grayscale opacity-50',
+      ]}
+    >
       <DisplayTitle
         eyebrow="Next race"
         title={session?.label ?? 'Beachside Racetrack'}
@@ -33,16 +38,6 @@
 
       {#if connecting}
         <Skeleton class="w-140 h-8.5 mb-1.5 rounded-xl" />
-      {:else if stale}
-        <span
-          class="flex items-center gap-3 h-7.5 mb-1.5 text-[1.625rem] font-semibold uppercase tracking-widest text-zinc-400"
-        >
-          <span
-            class="size-4.75 rounded-full bg-zinc-600"
-            aria-hidden="true"
-          ></span>
-          Offline
-        </span>
       {:else if session}
         <span class="pb-1.5 text-[1.75rem] text-zinc-400 whitespace-nowrap">
           {booked

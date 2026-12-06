@@ -1,6 +1,6 @@
 <script lang="ts">
   import EmptyCard from '../lib/components/display/EmptyCard.svelte'
-  import { connectionLost } from '../lib/connection.js'
+  import { connectionLost, isStale } from '../lib/connection.js'
   import { race } from '../lib/socket.svelte.js'
 </script>
 
@@ -18,6 +18,7 @@
   />
 {:else}
   <EmptyCard
+    dimmed={isStale()}
     title="No upcoming sessions"
     body="The next session shows up here as soon as it’s booked."
   />

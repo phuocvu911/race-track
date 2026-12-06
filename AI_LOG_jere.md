@@ -799,3 +799,9 @@
 - **Asked:** whether the Lap-line Tracker should flash green for a lap and red for an undo, and why a tile's number shifted on its first lap.
 - **Kept:** blue for a recorded lap and red for a rejected tap as before, a grey flash on the car whose lap was undone, and the lap chip keeping its space before the first lap so the number stays put.
 - **Changed or rejected:** nothing.
+
+## 134. Displays fade to grey offline
+
+- **Asked:** to apply the new design's offline darkening to the Leaderboard and Next Race.
+- **Kept:** the content going grey at half opacity after 2 seconds offline while the footer keeps saying "Reconnecting…", the "Connection lost" card staying bright on top after 8 seconds, no more "Offline" word, and the Race Countdown waiting out the same 2 seconds before it pulses.
+- **Changed or rejected:** AI read the design as dropping the "Connection lost" card and removed it; I updated the design to keep it, and AI brought it back.

@@ -1,13 +1,15 @@
 <script lang="ts">
   import { ArrowRight } from '@lucide/svelte'
-  import { connectionLost } from '../lib/connection.js'
+  import { connectionLost, isStale } from '../lib/connection.js'
 </script>
 
 <!-- The one loud thing on the screen. White, not a flag colour, so it can't be read as a race flag. -->
 <div
   class={[
-    'flex-none flex items-center gap-5 h-24 px-9 rounded-3xl bg-zinc-50 text-zinc-950 transition-opacity duration-300',
-    connectionLost() && 'opacity-30',
+    'flex-none flex items-center gap-5 h-24 px-9 rounded-3xl bg-zinc-50 text-zinc-950 transition-[filter,opacity] duration-300 motion-reduce:transition-none',
+    isStale() && 'grayscale',
+    // Fainter once the card says the connection is lost: it's the one loud thing on the screen.
+    connectionLost() ? 'opacity-30' : isStale() && 'opacity-50',
   ]}
   role="status"
 >

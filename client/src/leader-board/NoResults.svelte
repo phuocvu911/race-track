@@ -1,6 +1,6 @@
 <script lang="ts">
   import EmptyCard from '../lib/components/display/EmptyCard.svelte'
-  import { connectionLost } from '../lib/connection.js'
+  import { connectionLost, isStale } from '../lib/connection.js'
   import { race } from '../lib/socket.svelte.js'
 
   /** Never got a state: the first connection failed. */
@@ -23,6 +23,7 @@
   />
 {:else}
   <EmptyCard
+    dimmed={isStale()}
     title="No results yet"
     body={next
       ? `${next.label} is up next. Lap times show up here as soon as it starts.`

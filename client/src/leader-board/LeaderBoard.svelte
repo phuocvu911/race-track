@@ -3,7 +3,7 @@
   import DisplayTitle from '../lib/components/display/DisplayTitle.svelte'
   import DisplayHeader from '../lib/components/header/DisplayHeader.svelte'
   import Skeleton from '../lib/components/Skeleton.svelte'
-  import { isConnecting } from '../lib/connection.js'
+  import { isConnecting, isStale } from '../lib/connection.js'
   import { race } from '../lib/socket.svelte.js'
   import CommentaryNote from './CommentaryNote.svelte'
   import CommentaryToggle from './CommentaryToggle.svelte'
@@ -14,6 +14,7 @@
   import Standings from './Standings.svelte'
 
   const connecting = $derived(isConnecting())
+  const stale = $derived(isStale())
 
   /** The race on the board: the running one, or the last one until the next starts. */
   const session = $derived(race.state?.activeSession ?? null)
@@ -48,7 +49,12 @@
     actions={canSpeak ? commentaryToggle : undefined}
   />
   <main class="flex-1 min-h-0 flex flex-col gap-9 pt-14 px-18 pb-11">
-    <header class="flex items-end justify-between gap-10">
+    <header
+      class={[
+        'flex items-end justify-between gap-10 transition-[filter,opacity] duration-300 motion-reduce:transition-none',
+        stale && 'grayscale opacity-50',
+      ]}
+    >
       <DisplayTitle eyebrow="Leaderboard" {title} />
 
       {#if connecting}

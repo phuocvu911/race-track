@@ -4,7 +4,7 @@
   import { prefersReducedMotion } from 'svelte/motion'
   import ConnectionLostCard from '../lib/components/display/ConnectionLostCard.svelte'
   import Skeleton from '../lib/components/Skeleton.svelte'
-  import { connectionLost } from '../lib/connection.js'
+  import { connectionLost, isStale } from '../lib/connection.js'
   import { CARS } from '../lib/race.js'
   import { popIn, popOut } from '../lib/transitions.js'
   import type { Driver } from '../lib/types.js'
@@ -19,6 +19,7 @@
 
   let { drivers, compact = false }: Props = $props()
 
+  const stale = $derived(isStale())
   const lost = $derived(connectionLost())
 
   /** In car order, so screen readers read the cards in the order they're shown. */
@@ -66,8 +67,8 @@
   <!-- Every car keeps its place, in the same order as the Lap-line Tracker, so drivers find theirs by number. -->
   <ul
     class={[
-      'flex-1 min-h-0 grid grid-cols-4 grid-rows-2 gap-5 transition-opacity duration-300',
-      lost && 'opacity-30',
+      'flex-1 min-h-0 grid grid-cols-4 grid-rows-2 gap-5 transition-[filter,opacity] duration-300 motion-reduce:transition-none',
+      stale && 'grayscale opacity-50',
     ]}
     aria-label="Drivers and cars"
   >

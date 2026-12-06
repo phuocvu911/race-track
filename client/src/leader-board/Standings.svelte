@@ -3,7 +3,7 @@
   import { prefersReducedMotion } from 'svelte/motion'
   import ConnectionLostCard from '../lib/components/display/ConnectionLostCard.svelte'
   import Skeleton from '../lib/components/Skeleton.svelte'
-  import { connectionLost } from '../lib/connection.js'
+  import { connectionLost, isStale } from '../lib/connection.js'
   import { MAX_DRIVERS } from '../lib/race.js'
   import type { Driver } from '../lib/types.js'
   import StandingsRow from './StandingsRow.svelte'
@@ -17,6 +17,7 @@
   let { drivers }: Props = $props()
 
   const ranked = $derived(drivers ? standings(drivers) : [])
+  const stale = $derived(isStale())
   const lost = $derived(connectionLost())
 
   /** Name placeholders vary in width so the rows don't look like stripes. */
@@ -39,8 +40,8 @@
 >
   <div
     class={[
-      'grid grid-cols-standings items-center h-16 px-9 border-b border-zinc-800 text-xl font-semibold uppercase tracking-widest text-zinc-400 transition-opacity duration-300',
-      lost && 'opacity-30',
+      'grid grid-cols-standings items-center h-16 px-9 border-b border-zinc-800 text-xl font-semibold uppercase tracking-widest text-zinc-400 transition-[filter,opacity] duration-300 motion-reduce:transition-none',
+      stale && 'grayscale opacity-50',
     ]}
   >
     <span>Pos</span>
@@ -52,8 +53,8 @@
   <!-- Rows are sized for MAX_DRIVERS, so a small race keeps the same row height. A style, not `grid-rows-8`, so it follows the constant: Tailwind can't build a class from it. -->
   <ol
     class={[
-      'flex-1 min-h-0 grid transition-opacity duration-300',
-      lost && 'opacity-30',
+      'flex-1 min-h-0 grid transition-[filter,opacity] duration-300 motion-reduce:transition-none',
+      stale && 'grayscale opacity-50',
     ]}
     style:grid-template-rows="repeat({MAX_DRIVERS}, minmax(0, 1fr))"
   >
