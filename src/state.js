@@ -4,6 +4,9 @@ import path from 'node:path'
 
 const validModes = new Set(['safe', 'hazard', 'danger', 'finished'])
 
+/** Taps on the same car closer than this are an accidental double tap, not a lap. */
+const MIN_TAP_GAP_MS = 800
+
 //defaultt setup for the race
 function freshState(raceDurationMs) {
   return {
@@ -302,7 +305,14 @@ export function createStateStore(filePath, raceDurationMs) {
     if (!driver) throw new Error('Car not found in the current race session.')
 
     const now = Date.now()
-    driver.laps += 1
+    if (
+      driver.lastCrossingAt !== null &&
+      now - driver.lastCrossingAt < MIN_TAP_GAP_MS
+    ) {
+      throw new Error(`Car ${driver.carNumber} was just tapped. Tap ignored.`)
+    }
+    driver.laps++
+
     if (driver.lastCrossingAt !== null) {
       const lapTime = now - driver.lastCrossingAt
       if (driver.fastestLapMs === null || lapTime < driver.fastestLapMs) {
