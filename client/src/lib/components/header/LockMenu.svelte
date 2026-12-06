@@ -1,13 +1,15 @@
 <script lang="ts">
   import { ChevronDown, Lock } from '@lucide/svelte'
-  import { clock } from '../../clock.svelte.js'
-  import { clearKey, unlockedStations } from '../../session.js'
-  import type { StaffRole } from '../../stations.js'
+  import { minutesLeft } from '../../countdown.js'
+  import {
+    commitLocks,
+    lockStations,
+    locks,
+    undoLocks,
+  } from '../../locks.svelte.js'
   import { STATION_ICONS, STATION_NAMES } from '../../stations.js'
   import UndoToast from '../UndoToast.svelte'
 
-  /** Stations with a saved key. `sessionStorage` isn't reactive, so this is read again after keys change. */
-  let unlocked = $state(unlockedStations())
   let menu = $state<HTMLDivElement>()
   /** Whether the menu is open, kept in sync by the popover's `toggle` event; styles the trigger. */
   let open = $state(false)
@@ -15,49 +17,22 @@
   /** Whether the menu was open when Undo was pressed; the click closes it, so `undo` reopens it. Set on `pointerdown`, before the browser closes it. */
   let reopen = false
 
-  /** Stations locked in the menu but whose keys are kept until the undo time is over. */
-  let pending = $state<StaffRole[]>([])
-  /** What the menu shows: unlocked stations, minus the pending ones. */
-  const visible = $derived(unlocked.filter((s) => !pending.includes(s.role)))
-  const unlockedCount = $derived(visible.length)
+  const unlockedCount = $derived(locks.unlocked.length)
 
-  /** Time until `expiresAt` in whole minutes, rounded up, e.g. "12m". */
-  function minutesLeft(expiresAt: number): string {
-    const minutes = Math.max(0, Math.ceil((expiresAt - clock.now) / 60_000))
-    return `${minutes}m`
-  }
-
-  /**
-   * Deletes the pending stations' keys for real. Uses `clearKey`, not `lock()`: Home's socket is already public.
-   * The list is read again before `pending` is emptied, so the rows don't flash back.
-   */
-  function commit() {
-    pending.forEach((role) => clearKey(role))
-    unlocked = unlockedStations()
-    pending = []
-  }
-
-  /** Hides these stations now; `UndoToast` calls `commit` when its time is up. An earlier pending lock is committed first. */
-  function startPending(roles: StaffRole[]) {
-    if (pending.length > 0) commit()
-    pending = roles
-  }
-
-  /** Cancels the pending lock. The keys were never deleted, so emptying `pending` brings the rows back. */
   function undo() {
-    pending = []
+    undoLocks()
     if (reopen) menu?.showPopover()
     reopen = false
   }
 
   /** Locks every station shown in the menu and closes it. */
   function lockAll() {
-    startPending(visible.map((s) => s.role))
+    lockStations(locks.unlocked.map((s) => s.role))
     menu?.hidePopover()
   }
 </script>
 
-<svelte:window onpagehide={commit} />
+<svelte:window onpagehide={commitLocks} />
 
 {#if unlockedCount > 0}
   <button
@@ -84,7 +59,7 @@
     >
       Unlocked on this device
     </span>
-    {#each visible as screen (screen.role)}
+    {#each locks.unlocked as screen (screen.role)}
       {@const Icon = STATION_ICONS[screen.role]}
       {@const name = STATION_NAMES[screen.role]}
       <div
@@ -105,7 +80,7 @@
         <button
           class="h-11 px-4 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-semibold text-sm cursor-pointer md:h-8 md:px-3 md:rounded-md md:text-[13px]"
           type="button"
-          onclick={() => startPending([screen.role])}
+          onclick={() => lockStations([screen.role])}
           aria-label="Lock {name}"
         >
           Lock
@@ -133,15 +108,15 @@
 {/if}
 
 <UndoToast
-  pending={pending.length > 0 ? pending : null}
+  pending={locks.pending.length > 0 ? locks.pending : null}
   onundo={undo}
-  onexpire={commit}
+  onexpire={commitLocks}
   onundopointerdown={() => (reopen = open)}
 >
   <Lock class="size-4" />
   <span>
-    {pending.length}
-    station{pending.length === 1 ? '' : 's'}
+    {locks.pending.length}
+    station{locks.pending.length === 1 ? '' : 's'}
     locked
   </span>
 </UndoToast>

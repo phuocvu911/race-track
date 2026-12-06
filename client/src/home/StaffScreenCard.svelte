@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ArrowRight, Lock } from '@lucide/svelte'
   import type { Component } from 'svelte'
+  import { minutesLeft } from '../lib/countdown.js'
 
   interface Props {
     title: string
@@ -8,23 +9,30 @@
     icon: Component
     desc: string
     persona: string
+    /** When the station's saved key expires; `null` while it's locked. */
+    expiresAt: number | null
   }
 
-  let { title, href, icon: Icon, desc, persona }: Props = $props()
+  let { title, href, icon: Icon, desc, persona, expiresAt }: Props = $props()
 </script>
 
 <a
   class="flex flex-col gap-5 pt-6 px-6 pb-5 bg-white border border-solid border-zinc-200 rounded-2xl box-border"
   {href}
-  aria-label="Go to {title}"
+  aria-label="{expiresAt === null ? 'Unlock' : 'Open'} {title}"
 >
   <span class="flex flex-col gap-3 flex-1">
     <span class="flex items-center gap-3.5">
       <span
-        class="w-11 h-11 rounded-xl bg-zinc-100 flex items-center justify-center flex-none"
+        class={[
+          'w-11 h-11 rounded-xl flex items-center justify-center flex-none',
+          expiresAt === null
+            ? 'bg-zinc-100 text-zinc-900'
+            : 'bg-zinc-900 text-zinc-50',
+        ]}
         aria-hidden="true"
       >
-        <Icon class="size-6 text-zinc-900" />
+        <Icon class="size-6" />
       </span>
       <span class="flex flex-col gap-0.5">
         <span class="text-xl font-semibold">{title}</span>
@@ -35,13 +43,23 @@
     <span
       class="pt-3.5 border-t border-solid border-zinc-100 flex items-center gap-2 text-sm text-zinc-600 mt-auto"
     >
-      <Lock class="size-3.5" />
-      Locked
+      {#if expiresAt === null}
+        <Lock class="size-3.5" />
+        <span class="font-medium">Locked</span>
+      {:else}
+        <span class="size-2 rounded-full bg-zinc-950" aria-hidden="true"></span>
+        <span>
+          <span class="text-zinc-950 font-semibold">Unlocked</span>
+          · auto-locks in {minutesLeft(expiresAt)}
+        </span>
+      {/if}
       <span
         class="ml-auto flex items-center gap-1 flex-none text-zinc-500 font-medium"
         aria-hidden="true"
       >
-        Unlock
+        {#if expiresAt === null}
+          Unlock
+        {/if}
         <ArrowRight class="size-4" />
       </span>
     </span>

@@ -9,6 +9,7 @@
     DISPLAYS,
     type Display,
   } from '../lib/displays.js'
+  import { locks } from '../lib/locks.svelte.js'
   import type { StaffRole } from '../lib/stations.js'
   import { STAFF_ROLES, STATION_ICONS, STATION_NAMES } from '../lib/stations.js'
   import PublicDisplayCard from './PublicDisplayCard.svelte'
@@ -68,11 +69,13 @@
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
       {#each STAFF_ROLES as role}
+        {@const unlocked = locks.unlocked.find((s) => s.role === role)}
         <StaffScreenCard
           title={STATION_NAMES[role]}
           href="/{role}"
           icon={STATION_ICONS[role]}
           {...stationText[role]}
+          expiresAt={unlocked?.expiresAt ?? null}
         />
       {/each}
     </div>

@@ -697,3 +697,9 @@
 - **Asked:** to build Home's staff and display cards from the shared name and icon lookups instead of writing them out.
 - **Kept:** the cards looping over `as const` lists of the stations and displays that their types now come from, with descriptions and personas kept in Home.
 - **Changed or rejected:** I dropped the key AI put on the loop, since the list never changes.
+
+## 117. Login status on Home's staff cards
+
+- **Asked:** to show on Home's staff cards whether each station is unlocked.
+- **Kept:** the lock menu's unlocked and pending stations moved into a shared module so the cards and the menu flip together, and the cards' locked and unlocked looks from the design.
+- **Changed or rejected:** I made the dot one size instead of the design's smaller one on phones and tablets.

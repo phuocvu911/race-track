@@ -14,6 +14,12 @@ export function countdown(endsAt?: number): string | undefined {
   return endsAt ? formatTime(endsAt - clock.now) : undefined
 }
 
+/** Time until `expiresAt` in whole minutes, rounded up, e.g. "12m". Reads `clock.now`, like `countdown`. */
+export function minutesLeft(expiresAt: number): string {
+  const minutes = Math.max(0, Math.ceil((expiresAt - clock.now) / 60_000))
+  return `${minutes}m`
+}
+
 /** A lap time as "m:ss.sss", e.g. "0:58.214". */
 export function formatLap(ms: number): string {
   const total = Math.round(ms)
