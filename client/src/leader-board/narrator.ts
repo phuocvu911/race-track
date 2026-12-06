@@ -132,8 +132,8 @@ export function narrationForState(
   }
 
   return (
-    rankingAnnouncement(session, previousSession) ||
-    firstTimedLapAnnouncement(session, previousSession)
+    firstTimedLapAnnouncement(session, previousSession) ||
+    rankingAnnouncement(session, previousSession)
   )
 }
 
