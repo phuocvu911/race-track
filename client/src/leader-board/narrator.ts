@@ -16,14 +16,14 @@ function ordinal(position: number): string {
   return `${position}${suffix}`
 }
 
-function flagName(mode: Mode): string {
-  const flags: Record<Mode, string> = {
-    safe: 'green flag',
-    hazard: 'yellow flag',
-    danger: 'red flag',
-    finished: 'chequered flag',
+function flagAnnouncement(mode: Mode): string {
+  const announcements: Record<Mode, string> = {
+    safe: 'Green flag. Racing resumes.',
+    hazard: 'Yellow flag. Hazard on track, cars are slowing down.',
+    danger: 'Red flag. The race is stopped.',
+    finished: 'Chequered flag. The race is complete.',
   }
-  return flags[mode]
+  return announcements[mode]
 }
 
 function winnerAnnouncement(session: Session): string {
@@ -97,7 +97,7 @@ export function narrationForState(
   const previousSession = activeRaceSession(previousState)
 
   if (!previousSession && session) {
-    return `Race start. ${session.label || 'The race'} is underway. ${flagName(state.mode)}.`
+    return `Race start. ${session.label || 'The race'} is underway. ${flagAnnouncement(state.mode)}`
   }
 
   if (
@@ -106,7 +106,7 @@ export function narrationForState(
     previousState.mode !== 'finished' &&
     state.mode === 'finished'
   ) {
-    return `Race complete. chequered flag is out.${winnerAnnouncement(session)}`
+    return `Race complete. The chequered flag is out.${winnerAnnouncement(session)}`
   }
 
   if (
@@ -115,7 +115,7 @@ export function narrationForState(
     !session &&
     state.sessionEnded
   ) {
-    return 'Race session ended. The track is clear and the session is closed. Drivers please return to the pits. The leaderboard will reset for the next session soon.'
+    return 'Race session ended. All cars are back in the pit lane and the session is over. The leaderboard will reset for the next session soon.'
   }
 
   if (
@@ -124,7 +124,7 @@ export function narrationForState(
     previousSession.id === session.id &&
     previousState.mode !== state.mode
   ) {
-    return `Flag change. ${flagName(state.mode)}.`
+    return flagAnnouncement(state.mode)
   }
 
   if (!previousSession || !session || previousSession.id !== session.id) {
