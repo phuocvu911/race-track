@@ -21,6 +21,8 @@
   type Line = {
     indicator: Indicator
     text: string
+    /** What phones show in place of `text`; screen readers still read `text`. */
+    textShort?: string
     time?: string
     muted?: boolean
   }
@@ -36,7 +38,8 @@
       if (s.mode === 'finished')
         return {
           indicator: { kind: 'flag' },
-          text: `${session.label} · Finish · Back to the pits`,
+          text: `${session.label} · Finish`,
+          textShort: session.label,
         }
       const m = MODE[s.mode]
       const endsAt =
@@ -44,13 +47,18 @@
       return {
         indicator: { kind: 'dot', color: m.color },
         text: `${session.label} · ${m.word}`,
+        textShort: session.label,
         time: countdown(endsAt),
       }
     }
     const next = s.upcomingSession
       ? `Next: ${s.upcomingSession.label}`
       : 'No sessions yet'
-    return { indicator: { kind: 'ring' }, text: `No race running · ${next}` }
+    return {
+      indicator: { kind: 'ring' },
+      text: `No race running · ${next}`,
+      textShort: next,
+    }
   }
 
   const line: Line = $derived.by(() => {
@@ -74,6 +82,7 @@
     return {
       indicator: MUTED,
       text: `${known.text} · ${ago(race.updatedAt)}`,
+      textShort: `${known.textShort ?? known.text} · ${ago(race.updatedAt)}`,
       muted: true,
     }
   })
@@ -137,11 +146,16 @@
         {/if}
       </span>
       <span class="truncate">
-        {line.text}
-        {#if line.time}
-          · <span class="font-mono tabular-nums">{line.time}</span>
-        {/if}
+        <span class="max-md:sr-only">{line.text}</span>
+        <span class="md:hidden" aria-hidden="true"
+          >{line.textShort ?? line.text}</span
+        >
       </span>
+      {#if line.time}
+        <span class="shrink-0">
+          · <span class="font-mono tabular-nums">{line.time}</span>
+        </span>
+      {/if}
     </span>
   </span>
   {#if role}

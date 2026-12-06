@@ -751,3 +751,9 @@
 - **Asked:** to let every time on screen go past an hour, like the race clock or how long ago we went offline.
 - **Kept:** the clock switching to `h:mm:ss` from an hour up, and one shared `formatAgo` for the header, display footnote and last tap that says "1h 5m ago".
 - **Changed or rejected:** nothing.
+
+## 126. Shorter race status on phones
+
+- **Asked:** to make the header's race status fit a 320px phone with the indicator, session name and clock.
+- **Kept:** a short phone version that drops the flag word and "No race running" while screen readers still hear the full line, the clock never shrinking, and no more "Back to the pits" in the header.
+- **Changed or rejected:** nothing.
