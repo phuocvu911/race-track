@@ -1,13 +1,16 @@
 <script lang="ts">
   import { ArrowRight } from '@lucide/svelte'
+  import type { Component } from 'svelte'
 
   interface Props {
     title: string
     href: string
     desc: string
+    /** A small sketch of the screen, filling the 16:9 frame. */
+    preview: Component
   }
 
-  let { title, href, desc }: Props = $props()
+  let { title, href, desc, preview: Preview }: Props = $props()
 </script>
 
 <a
@@ -16,9 +19,11 @@
   aria-label="Go to {title}"
 >
   <span
-    class="aspect-video bg-zinc-950 rounded-xl p-3.5 box-border flex flex-col gap-2"
+    class="aspect-video bg-zinc-950 rounded-xl overflow-hidden flex"
     aria-hidden="true"
-  ></span>
+  >
+    <Preview />
+  </span>
   <span class="py-0 px-1.5 flex flex-col gap-1">
     <span class="text-xl font-semibold flex items-center justify-between gap-2">
       {title}

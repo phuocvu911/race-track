@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Lock, Maximize, Monitor } from '@lucide/svelte'
-  import type { ComponentProps } from 'svelte'
+  import type { Component, ComponentProps } from 'svelte'
 
   import Header from '../lib/components/header/Header.svelte'
   import {
@@ -14,6 +14,10 @@
   import { STAFF_ROLES, STATION_ICONS, STATION_NAMES } from '../lib/stations.js'
   import PublicDisplayCard from './PublicDisplayCard.svelte'
   import PublicDisplayRow from './PublicDisplayRow.svelte'
+  import LeaderBoardPreview from './previews/LeaderBoardPreview.svelte'
+  import NextRacePreview from './previews/NextRacePreview.svelte'
+  import RaceCountdownPreview from './previews/RaceCountdownPreview.svelte'
+  import RaceFlagPreview from './previews/RaceFlagPreview.svelte'
   import StaffScreenCard from './StaffScreenCard.svelte'
 
   type StaffScreen = ComponentProps<typeof StaffScreenCard>
@@ -41,6 +45,13 @@
     'next-race': 'Who drives which car next.',
     'race-countdown': 'Time left in the race.',
     'race-flags': 'The current race flag.',
+  }
+
+  const displayPreviews: Record<Display, Component> = {
+    'leader-board': LeaderBoardPreview,
+    'next-race': NextRacePreview,
+    'race-countdown': RaceCountdownPreview,
+    'race-flags': RaceFlagPreview,
   }
 </script>
 
@@ -102,6 +113,7 @@
           title={DISPLAY_NAMES[display]}
           href="/{display}"
           desc={displayDescs[display]}
+          preview={displayPreviews[display]}
         />
       {/each}
     </div>

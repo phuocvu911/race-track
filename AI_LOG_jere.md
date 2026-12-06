@@ -703,3 +703,9 @@
 - **Asked:** to show on Home's staff cards whether each station is unlocked.
 - **Kept:** the lock menu's unlocked and pending stations moved into a shared module so the cards and the menu flip together, and the cards' locked and unlocked looks from the design.
 - **Changed or rejected:** I made the dot one size instead of the design's smaller one on phones and tablets.
+
+## 118. Display previews on Home
+
+- **Asked:** to fill the public display cards' empty previews on Home with the sketches from the design.
+- **Kept:** rows of position, name and lap-time bars with the leader brighter, a live race clock, flag and next race's cars shared with their real pages, each in its own preview on the display cards.
+- **Changed or rejected:** I had AI make the clock live with a draining bar instead of the design's fixed time, and made the car numbers bigger.

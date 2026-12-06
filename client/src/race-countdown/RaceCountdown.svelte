@@ -1,24 +1,9 @@
 <script lang="ts">
   import DisplayHeader from '../lib/components/header/DisplayHeader.svelte'
-  import { countdown, formatTime } from '../lib/countdown.js'
+  import { NO_TIME, raceClock } from '../lib/countdown.js'
   import { race } from '../lib/socket.svelte.js'
 
-  const NO_TIME = '––:––'
-
-  const time = $derived.by(() => {
-    const s = race.state
-    if (!s || race.updatedAt === null) return NO_TIME
-    const session = s.activeSession
-    if (session?.status === 'active')
-      return countdown(race.updatedAt + s.remainingMs) ?? NO_TIME
-    if (session?.status === 'finished') return '00:00'
-    if (s.upcomingSession) return formatTime(s.raceDurationMs)
-    return NO_TIME
-  })
-
-  const counting = $derived(
-    race.state?.activeSession?.status === 'active' && time !== '00:00',
-  )
+  const { time, counting } = $derived(raceClock())
 
   /** Not counting while offline: a race could have started without us hearing. A running clock stays right offline, so it doesn't pulse. */
   const pulse = $derived(race.connection !== 'connected' && !counting)
