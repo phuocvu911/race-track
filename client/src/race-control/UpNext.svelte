@@ -25,16 +25,8 @@
         : null,
   )
 
-  /**
-   * Start sits where End session was, and this card replaces it the moment the session ends. Clicks this soon after it
-   * appears are the tail of a double tap on End session, not a decision to start the next race before the briefing.
-   */
-  const IGNORE_CLICKS_MS = 1000
-  const shownAt = Date.now()
-
   /** Start stays focusable while blocked (`aria-disabled`), so a click points at the reason instead of doing nothing. */
   async function start() {
-    if (Date.now() - shownAt < IGNORE_CLICKS_MS) return
     if (why) {
       flashes++
       return
