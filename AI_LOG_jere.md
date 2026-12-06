@@ -775,3 +775,9 @@
 - **Asked:** to make an open station page lock itself when its key expires, instead of only on the next load.
 - **Kept:** the page keeping its own expiry time, restarted by unlocking and by each tap or key press, and locking once it passes.
 - **Changed or rejected:** I dropped the last-minute "Stay unlocked" prompt from the design, since with inactivity it would rarely be seen.
+
+## 130. Drag and drop beside a row
+
+- **Asked:** to fix the drag handle next to a driver row, which showed on hover but couldn't be dragged from, and to make drops beside a row work too.
+- **Kept:** the grip starting the row's drag, the drag card staying under the pointer, and invisible strips on both sides of each row so a drop anywhere across the card lands on that row.
+- **Changed or rejected:** AI first suggested only a left strip; I asked for both sides and the full available space.

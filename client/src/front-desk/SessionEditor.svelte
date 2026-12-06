@@ -76,7 +76,8 @@
       const cardWidth = ghost.offsetWidth - 2 * GHOST_PADDING
       e.dataTransfer.setDragImage(
         ghost,
-        Math.min(e.clientX - rect.left, cardWidth - 8) + GHOST_PADDING,
+        Math.max(0, Math.min(e.clientX - rect.left, cardWidth - 8)) +
+          GHOST_PADDING,
         e.clientY - rect.top + GHOST_PADDING,
       )
     }
@@ -153,6 +154,11 @@
             target ? '-mx-2 px-2 rounded-xl bg-zinc-50' : 'bg-white',
             !canSend() && 'opacity-50',
             dragCar === car && 'opacity-40',
+            // Stretches the drop area over the card's side padding, so a drop beside a row lands on it.
+            canDrag && [
+              'before:absolute before:inset-y-0 before:right-full before:w-5 md:before:w-6',
+              'after:absolute after:inset-y-0 after:left-full after:w-5 md:after:w-6',
+            ],
             driver &&
               canDrag &&
               'cursor-grab active:cursor-grabbing has-[input]:cursor-auto',
@@ -176,7 +182,7 @@
           {#if driver && canDrag}
             <!-- Shows on hover that the row can be dragged; the whole row is the handle. -->
             <span
-              class="absolute -left-5.5 top-1/2 -mt-3.5 grid place-items-center w-5 h-7 rounded-md text-zinc-400 pointer-events-none opacity-0 transition-opacity duration-120 group-hover/row:opacity-100 group-has-[input]/row:hidden"
+              class="absolute -left-5.5 top-1/2 -mt-3.5 grid place-items-center w-5 h-7 rounded-md text-zinc-400 opacity-0 transition-opacity duration-120 group-hover/row:opacity-100 group-has-[input]/row:hidden"
               aria-hidden="true"
             >
               <GripVertical class="size-3.5" />
