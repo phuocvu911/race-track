@@ -1,4 +1,3 @@
-import { formatLap } from '../lib/countdown.js'
 import type { Driver, Mode, RaceState, Session } from '../lib/types.js'
 import { standings } from './standings.js'
 
@@ -13,6 +12,14 @@ function activeRaceSession(state: RaceState | null): Session | null {
   return state.activeSession?.id === state.activeSessionId
     ? state.activeSession
     : null
+}
+
+function spokenLapTime(ms: number): string {
+  const minutes = Math.floor(ms / 60_000)
+  const seconds = ((ms % 60_000) / 1_000).toFixed(1)
+  return minutes === 0
+    ? `${seconds} seconds`
+    : `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ${seconds} seconds`
 }
 
 function ordinal(position: number): string {
@@ -37,7 +44,7 @@ function winnerAnnouncement(session: Session): string {
     (driver) => driver.fastestLapMs !== null,
   )
   if (!winner || winner.fastestLapMs === null) return ''
-  return ` The winner is ${winner.name}, in car ${winner.carNumber}, with a ${formatLap(winner.fastestLapMs)}.`
+  return ` The winner is ${winner.name}, in car ${winner.carNumber}, with a ${spokenLapTime(winner.fastestLapMs)}.`
 }
 
 function rankingAnnouncement(
