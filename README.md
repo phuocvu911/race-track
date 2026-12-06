@@ -147,7 +147,7 @@ Each interface has its own first-level route. The home page (`/`) links to all o
 
 | Interface      | Route             | Shows                                                     |
 | -------------- | ----------------- | --------------------------------------------------------- |
-| Leaderboard   | `/leader-board`   | Fastest lap and current lap per car, time left, race flag |
+| Leaderboard    | `/leader-board`   | Fastest lap and current lap per car, time left, race flag |
 | Next Race      | `/next-race`      | The next session's drivers and their cars                 |
 | Race Countdown | `/race-countdown` | Time left in the race                                     |
 | Race Flag      | `/race-flags`     | The current flag, full screen                             |
@@ -206,15 +206,15 @@ The Safety Official opens `/race-control`. Before a race, it shows the next sess
 
 During the race, the Safety Official sets the mode with the four buttons on Race Control. The Race Flag displays around the track follow immediately:
 
-| Mode   | Race Flag display      | Drivers should     |
-| ------ | ---------------------- | ------------------ |
-| Safe   | Solid green            | Race               |
-| Hazard | Solid yellow           | Drive slowly       |
-| Danger | Solid red              | Stop driving       |
-| Finish | Chequered black/white  | Return to the pits |
+| Mode   | Race Flag display     | Drivers should     |
+| ------ | --------------------- | ------------------ |
+| Safe   | Solid green           | Race               |
+| Hazard | Solid yellow          | Drive slowly       |
+| Danger | Solid red             | Stop driving       |
+| Finish | Chequered black/white | Return to the pits |
 
-| Safe                                                | Hazard                                                  | Finish                                                  |
-| --------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| Safe                                                     | Hazard                                                       | Finish                                                       |
+| -------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | ![Race Flag: Safe](docs/screenshots/race-flags-safe.png) | ![Race Flag: Hazard](docs/screenshots/race-flags-hazard.png) | ![Race Flag: Finish](docs/screenshots/race-flags-finish.png) |
 
 ### 5. Record laps on the Lap-line Tracker
@@ -225,8 +225,8 @@ The Lap-line Observer opens `/lap-line-tracker` on a phone or tablet. Each car i
 - **Undo** takes back the most recent tap.
 - The current race flag is shown in a band above the cars.
 
-| Tablet                                                                   | Phone                                                                  |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Tablet                                                                        | Phone                                                                       |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | ![Lap-line Tracker on a tablet](docs/screenshots/lap-line-tracker-tablet.png) | ![Lap-line Tracker on a phone](docs/screenshots/lap-line-tracker-phone.png) |
 
 ### 6. Follow the race on the public displays
@@ -343,29 +343,29 @@ There is one source of truth, on the server; clients only render the latest stat
 
 Each command is accepted only from its station's role.
 
-| Station          | Event                      | Purpose                                        |
-| ---------------- | -------------------------- | ---------------------------------------------- |
-| Front Desk       | `frontdesk:create-session` | Add an upcoming session                        |
-| Front Desk       | `frontdesk:delete-session` | Delete an upcoming session                     |
-| Front Desk       | `frontdesk:save-driver`    | Add a driver, or change their name or car      |
-| Front Desk       | `frontdesk:delete-driver`  | Remove a driver                                |
-| Front Desk       | `frontdesk:swap-drivers`   | Swap two drivers' cars                         |
-| Race Control     | `safety:start-race`        | Start the next session and its timer           |
-| Race Control     | `safety:set-mode`          | Set Safe, Hazard or Danger                     |
-| Race Control     | `safety:finish-race`       | Finish the race early                          |
-| Race Control     | `safety:end-race`          | End the session once the cars are back        |
-| Lap-line Tracker | `observer:record-lap`      | Record a car crossing the lap line             |
-| Lap-line Tracker | `observer:undo-lap`        | Take back the last crossing                    |
-| Server → all     | `race:state`               | The full race state, after every change        |
+| Station          | Event                      | Purpose                                   |
+| ---------------- | -------------------------- | ----------------------------------------- |
+| Front Desk       | `frontdesk:create-session` | Add an upcoming session                   |
+| Front Desk       | `frontdesk:delete-session` | Delete an upcoming session                |
+| Front Desk       | `frontdesk:save-driver`    | Add a driver, or change their name or car |
+| Front Desk       | `frontdesk:delete-driver`  | Remove a driver                           |
+| Front Desk       | `frontdesk:swap-drivers`   | Swap two drivers' cars                    |
+| Race Control     | `safety:start-race`        | Start the next session and its timer      |
+| Race Control     | `safety:set-mode`          | Set Safe, Hazard or Danger                |
+| Race Control     | `safety:finish-race`       | Finish the race early                     |
+| Race Control     | `safety:end-race`          | End the session once the cars are back    |
+| Lap-line Tracker | `observer:record-lap`      | Record a car crossing the lap line        |
+| Lap-line Tracker | `observer:undo-lap`        | Take back the last crossing               |
+| Server → all     | `race:state`               | The full race state, after every change   |
 
 ## Development
 
-| Command                                             | What it does                                                                 |
-| --------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `npm run dev:client`                                | Vite dev server with hot reload at <http://localhost:5173>; run alongside `npm run dev` |
-| `npm run build`                                     | Build the frontend only                                                      |
-| `npm run check`                                     | Lint and format with Biome, fixing what it can                               |
-| `npx svelte-check --tsconfig ./client/tsconfig.json` | Type-check the frontend                                                     |
+| Command                                              | What it does                                                                            |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `npm run dev:client`                                 | Vite dev server with hot reload at <http://localhost:5173>; run alongside `npm run dev` |
+| `npm run build`                                      | Build the frontend only                                                                 |
+| `npm run check`                                      | Lint and format with Biome, fixing what it can                                          |
+| `npx svelte-check --tsconfig ./client/tsconfig.json` | Type-check the frontend                                                                 |
 
 A pre-commit hook (Lefthook) formats staged files, and CI runs `npx biome ci .` on pull requests and pushes to `main`.
 
