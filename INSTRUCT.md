@@ -64,14 +64,14 @@ sort by total lap count.
 Evaluate transitions in this priority order. Once a rule produces an
 announcement, do not announce a lower-priority rule for that same state event.
 
-| Transition | Required announcement behavior |
-| --- | --- |
-| No active race → active race | Announce the race start, session label, and initial flag. |
-| Any active `mode` changes | Announce the flag: `safe` = green, `hazard` = yellow, `danger` = red. |
-| Any mode → `finished` | Announce race completion and the chequered flag. Append the winner's name and car number from the final sorted leaderboard. |
+| Transition                                                      | Required announcement behavior                                                                                                        |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| No active race → active race                                    | Announce the race start, session label, and initial flag.                                                                             |
+| Any active `mode` changes                                       | Announce the flag: `safe` = green, `hazard` = yellow, `danger` = red.                                                                 |
+| Any mode → `finished`                                           | Announce race completion and the chequered flag. Append the winner's name and car number from the final sorted leaderboard.           |
 | Finished active race → no active race, with `sessionEnded` true | Announce that the race session ended and the track/session is closed. This corresponds to race control pressing **End race session**. |
-| Driver ranking changes during the same active session | Announce one driver who moved, preferring a driver who moved up: `Car {number}, {name}, moves up to {ordinal} place.` |
-| First timed lap of the session, if it causes no rank movement | Announce the driver as recording the first timed lap and taking first place. |
+| Driver ranking changes during the same active session           | Announce one driver who moved, preferring a driver who moved up: `Car {number}, {name}, moves up to {ordinal} place.`                 |
+| First timed lap of the session, if it causes no rank movement   | Announce the driver as recording the first timed lap and taking first place.                                                          |
 
 Suggested current wording:
 
