@@ -5,11 +5,8 @@
   import { narrationForState, narratorSnapshot } from './narrator.js'
 
   const STORAGE_KEY = 'race-track:companion-narrator'
-  const LEGACY_STORAGE_KEY = 'race-track:ai-narrator'
   const supported =
-    typeof window !== 'undefined' &&
-    'speechSynthesis' in window &&
-    'SpeechSynthesisUtterance' in window
+    'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window
 
   let enabled = $state(supported && storedPreference())
   let previousState: RaceState | null = null
@@ -24,15 +21,7 @@
 
   function storedPreference(): boolean {
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY)
-      if (stored !== null) return stored === 'on'
-
-      const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY)
-      if (legacy === null) return false
-
-      const saved = legacy === 'on'
-      window.localStorage.setItem(STORAGE_KEY, saved ? 'on' : 'off')
-      return saved
+      return window.localStorage.getItem(STORAGE_KEY) === 'on'
     } catch {
       return false
     }
