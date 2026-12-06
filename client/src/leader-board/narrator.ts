@@ -73,6 +73,49 @@ function rankingAnnouncement(
   return `Car ${change.driver.carNumber}, ${change.driver.name}, moves ${direction} to ${ordinal(change.rank)} place.`
 }
 
+function gapInSeconds(ms: number): string {
+  return `${(ms / 1000).toFixed(1)} seconds`
+}
+
+function gapAnnouncement(session: Session, previousSession: Session): string {
+  const previousDrivers = new Map<string, Driver>(
+    previousSession.drivers.map((driver) => [driver.id, driver]),
+  )
+  const previousRanks = new Map<string, number>(
+    standings(previousSession.drivers).map((driver, index) => [
+      driver.id,
+      index + 1,
+    ]),
+  )
+  const ranked = standings(session.drivers)
+  const improvement = ranked
+    .map((driver, index) => ({
+      driver,
+      rank: index + 1,
+      previousDriver: previousDrivers.get(driver.id),
+      previousRank: previousRanks.get(driver.id),
+    }))
+    .find(
+      ({ driver, rank, previousDriver, previousRank }) =>
+        driver.fastestLapMs !== null &&
+        previousDriver?.fastestLapMs !== null &&
+        driver.fastestLapMs < previousDriver.fastestLapMs &&
+        rank === previousRank,
+    )
+
+  if (!improvement || improvement.driver.fastestLapMs === null) return ''
+
+  if (improvement.rank === 1) {
+    const second = ranked[1]
+    if (!second || second.fastestLapMs === null) return ''
+    return `Car ${improvement.driver.carNumber}, ${improvement.driver.name}, extends the lead to ${gapInSeconds(second.fastestLapMs - improvement.driver.fastestLapMs)}.`
+  }
+
+  const driverAhead = ranked[improvement.rank - 2]
+  if (!driverAhead || driverAhead.fastestLapMs === null) return ''
+  return `Car ${improvement.driver.carNumber}, ${improvement.driver.name}, closes in on ${ordinal(improvement.rank - 1)} place, ${gapInSeconds(improvement.driver.fastestLapMs - driverAhead.fastestLapMs)} behind.`
+}
+
 function firstTimedLapAnnouncement(
   session: Session,
   previousSession: Session,
@@ -147,7 +190,8 @@ export function narrationForState(
 
   const text =
     firstTimedLapAnnouncement(session, previousSession) ||
-    rankingAnnouncement(session, previousSession)
+    rankingAnnouncement(session, previousSession) ||
+    gapAnnouncement(session, previousSession)
   return text ? { text, urgent: false } : null
 }
 
