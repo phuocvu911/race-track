@@ -59,3 +59,9 @@ Been doing race-track for a while then AI log requirement comes into force.
 - **Asked:** fix bugs with AI using .md file as reference
 - **Kept:** Jere's review points the bug and proposed fixes and ideas, I go thought with agree/disagree and implement the fixes
 - **Changed or rejected:** ...
+
+## 10. AI narrator lap time rounding
+
+- **Asked:** fix lap times that round to 60.0 seconds without carrying over
+- **Kept:** round to tenths before splitting into minutes and seconds
+- **Changed or rejected:** no change

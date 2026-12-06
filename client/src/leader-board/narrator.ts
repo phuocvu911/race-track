@@ -15,8 +15,9 @@ export function activeRaceSession(state: RaceState | null): Session | null {
 }
 
 function spokenLapTime(ms: number): string {
-  const minutes = Math.floor(ms / 60_000)
-  const seconds = ((ms % 60_000) / 1_000).toFixed(1)
+  const tenths = Math.round(ms / 100)
+  const minutes = Math.floor(tenths / 600)
+  const seconds = ((tenths % 600) / 10).toFixed(1)
   return minutes === 0
     ? `${seconds} seconds`
     : `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ${seconds} seconds`
