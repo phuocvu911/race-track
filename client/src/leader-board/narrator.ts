@@ -27,7 +27,9 @@ function flagName(mode: Mode): string {
 }
 
 function winnerAnnouncement(session: Session): string {
-  const winner = standings(session.drivers)[0]
+  const winner = standings(session.drivers).find(
+    (driver) => driver.fastestLapMs !== null,
+  )
   return winner
     ? ` The winner is ${winner.name}, in car ${winner.carNumber}.`
     : ''
