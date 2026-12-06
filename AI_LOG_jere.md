@@ -787,3 +787,9 @@
 - **Asked:** to build the Front Desk design's new scrollable sidebar on desktop, then to make the scroll to a new session smooth.
 - **Kept:** the page no longer scrolling on desktop, the session list scrolling under the pinned heading and New session with a fade at the bottom, the editor scrolling on its own, and a newly selected session scrolling smoothly into view.
 - **Changed or rejected:** nothing.
+
+## 132. Soft red Delete session button
+
+- **Asked:** to restyle the Delete session button like the new design.
+- **Kept:** a soft red fill with red text and no border or shadow, a stronger fill on hover and a red focus ring.
+- **Changed or rejected:** nothing.

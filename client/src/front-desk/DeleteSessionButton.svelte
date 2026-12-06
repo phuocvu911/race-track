@@ -24,7 +24,7 @@
 </script>
 
 <button
-  class="flex-none h-11 px-3 shadow-xs md:h-9 md:shadow-none rounded-xl border border-zinc-200 bg-white text-red-700 text-sm font-medium whitespace-nowrap cursor-pointer enabled:hover:bg-zinc-100 disabled:opacity-50 disabled:cursor-not-allowed"
+  class="flex-none h-11 px-3 md:h-9 rounded-xl bg-red-600/10 text-red-700 text-sm font-medium whitespace-nowrap cursor-pointer outline-none transition-colors duration-120 enabled:hover:bg-red-600/20 focus-visible:ring-3 focus-visible:ring-red-700/20 disabled:opacity-50 disabled:cursor-not-allowed"
   type="button"
   disabled={!canSend()}
   {onclick}
