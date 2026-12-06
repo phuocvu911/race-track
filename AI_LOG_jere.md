@@ -781,3 +781,9 @@
 - **Asked:** to fix the drag handle next to a driver row, which showed on hover but couldn't be dragged from, and to make drops beside a row work too.
 - **Kept:** the grip starting the row's drag, the drag card staying under the pointer, and invisible strips on both sides of each row so a drop anywhere across the card lands on that row.
 - **Changed or rejected:** AI first suggested only a left strip; I asked for both sides and the full available space.
+
+## 131. Scrollable session sidebar
+
+- **Asked:** to build the Front Desk design's new scrollable sidebar on desktop, then to make the scroll to a new session smooth.
+- **Kept:** the page no longer scrolling on desktop, the session list scrolling under the pinned heading and New session with a fade at the bottom, the editor scrolling on its own, and a newly selected session scrolling smoothly into view.
+- **Changed or rejected:** nothing.

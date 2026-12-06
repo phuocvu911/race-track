@@ -109,14 +109,17 @@
 
 <svelte:window onpagehide={finishToast} />
 
-<div class="min-h-dvh flex flex-col">
+<!-- Desktop: the page doesn't scroll; the session list and the editor scroll on their own. -->
+<div class="min-h-dvh flex flex-col lg:h-dvh lg:overflow-hidden">
   <Header {role} />
   <StaffGate {role}>
     <!-- Phone and tablet: the sessions are a strip above the editor. Desktop: a list in a sidebar next to it. -->
     <div
-      class="w-full max-w-300 mx-auto px-4 py-5 flex flex-col gap-5 md:px-8 md:py-6 lg:p-8 lg:flex-row lg:gap-6 lg:items-start"
+      class="w-full max-w-300 mx-auto px-4 py-5 flex flex-col gap-5 md:px-8 md:py-6 lg:flex-1 lg:min-h-0 lg:p-8 lg:pb-0 lg:flex-row lg:gap-6"
     >
-      <aside class="flex flex-col gap-2.5 md:gap-3 lg:w-75 lg:flex-none">
+      <aside
+        class="flex flex-col gap-2.5 md:gap-3 lg:w-75 lg:flex-none lg:min-h-0"
+      >
         <h2
           class="flex items-center text-sm font-semibold uppercase tracking-widest text-zinc-600 lg:min-h-9"
         >
@@ -141,8 +144,13 @@
               class="absolute inset-y-0 right-0 z-1 w-14 bg-linear-to-r from-zinc-100/0 to-zinc-100 to-85% pointer-events-none lg:hidden"
               aria-hidden="true"
             ></span>
+            <!-- Focusable so the list can be scrolled from the keyboard. -->
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
             <div
-              class="flex gap-2 overflow-x-auto p-1 pr-12 -my-1 -ml-1 [scrollbar-width:none] md:gap-2.5 lg:order-4 lg:flex-col lg:gap-3 lg:overflow-visible lg:p-0 lg:m-0"
+              class="flex gap-2 overflow-x-auto p-1 pr-12 -my-1 -ml-1 [scrollbar-width:none] md:gap-2.5 lg:order-4 lg:flex-1 lg:min-h-0 lg:flex-col lg:gap-3 lg:overflow-y-auto lg:p-1 lg:pb-10 lg:-mx-1 lg:-mt-1 lg:mb-0 lg:mask-b-from-[calc(100%-3rem)] lg:focus-visible:outline-2 lg:focus-visible:outline-offset-2 lg:focus-visible:outline-blue-600 lg:rounded-xl"
+              role="region"
+              tabindex="0"
+              aria-label="Upcoming sessions list"
             >
               <OnTrackCard />
               {#each sessions as s, i (s.id)}
@@ -157,7 +165,7 @@
           </div>
         </div>
       </aside>
-      <main class="min-w-0 lg:flex-1">
+      <main class="min-w-0 lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:pb-8">
         {#if selected}
           {#key selected.id}
             <SessionEditor

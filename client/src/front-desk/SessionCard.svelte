@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
   import { MAX_DRIVERS } from '../lib/race.js'
   import type { Session } from '../lib/types.js'
 
@@ -12,6 +13,20 @@
   }
 
   let { session, selected, nextUp, onselect }: Props = $props()
+
+  let button = $state<HTMLButtonElement>()
+
+  // Brings the card into view when it gets selected by something other than a click (New session, Undo, a delete).
+  // `nearest` leaves a card that's already visible where it is.
+  $effect(() => {
+    if (selected) {
+      button?.scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest',
+        behavior: prefersReducedMotion.current ? 'instant' : 'smooth',
+      })
+    }
+  })
 </script>
 
 <!-- Phone: a compact chip in the strip. Tablet: a fixed-width card in the strip. Desktop: full width in the list. -->
@@ -20,6 +35,7 @@
   type="button"
   onclick={onselect}
   aria-pressed={selected}
+  bind:this={button}
 >
   <span class="text-sm font-semibold md:text-base">{session.label}</span>
   <span class="text-xs text-zinc-500 md:hidden">
