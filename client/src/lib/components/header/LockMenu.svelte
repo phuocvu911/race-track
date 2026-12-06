@@ -53,7 +53,7 @@
     <ChevronDown class="size-3.5 text-zinc-500 {open ? 'rotate-180' : ''}" />
   </button>
   <div
-    class="peer inset-auto top-header inset-x-0 w-full bg-white border-b border-zinc-200 rounded-b-2xl shadow-[0_12px_24px_rgba(0,0,0,0.12)] open:flex flex-col text-zinc-950 md:top-[calc(var(--spacing-header)-0.25rem)] md:left-auto md:right-6 md:w-85 md:p-1.5 md:border md:rounded-xl md:shadow-lg"
+    class="peer inset-auto top-header inset-x-0 w-full bg-white border-b border-zinc-200 rounded-b-2xl shadow-xl open:flex flex-col text-zinc-950 md:top-[calc(var(--spacing-header)-0.25rem)] md:left-auto md:right-6 md:w-85 md:p-1.5 md:border md:rounded-xl md:shadow-lg"
     id="lock-menu"
     popover
     bind:this={menu}
@@ -71,19 +71,19 @@
         class="flex items-center gap-3 min-h-15 py-1.5 pr-3 pl-4 rounded-md md:gap-2.5 md:min-h-0 md:py-2 md:pr-1.5 md:pl-2.5"
       >
         <span
-          class="size-9 rounded-[10px] bg-zinc-900 text-zinc-50 flex items-center justify-center flex-none md:size-8 md:rounded-lg"
+          class="size-9 rounded-xl bg-zinc-900 text-zinc-50 flex items-center justify-center flex-none md:size-8 md:rounded-lg"
           aria-hidden="true"
         >
           <Icon class="size-4" />
         </span>
         <span class="flex-1 min-w-0 flex flex-col">
-          <span class="text-[15px] font-semibold md:text-sm">{name}</span>
-          <span class="text-[12.5px] text-zinc-500 md:text-xs"
+          <span class="font-semibold md:text-sm">{name}</span>
+          <span class="text-xs text-zinc-500"
             >Auto-locks in {minutesLeft(screen.expiresAt)}</span
           >
         </span>
         <button
-          class="h-11 px-4 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-semibold text-sm cursor-pointer md:h-8 md:px-3 md:rounded-md md:text-[13px]"
+          class="h-11 px-4 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-semibold text-sm cursor-pointer md:h-8 md:px-3 md:rounded-md"
           type="button"
           onclick={() => lockStations([screen.role])}
           aria-label="Lock {name}"
@@ -96,7 +96,7 @@
       class="pt-2.5 px-3 pb-3 border-t border-zinc-100 md:mt-1.5 md:-mx-1.5 md:px-1.5 md:pt-1.5 md:pb-0"
     >
       <button
-        class="flex items-center justify-center gap-2 w-full h-11 rounded-[10px] bg-zinc-950 text-zinc-50 font-medium text-sm cursor-pointer md:h-10 md:rounded-md md:bg-zinc-900"
+        class="flex items-center justify-center gap-2 w-full h-11 rounded-xl bg-zinc-950 text-zinc-50 font-medium text-sm cursor-pointer md:h-10 md:rounded-md md:bg-zinc-900"
         type="button"
         onclick={lockAll}
       >

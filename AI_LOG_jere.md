@@ -727,3 +727,9 @@
 - **Asked:** to fix the Lock button looking open after I locked the last station from the menu.
 - **Kept:** an effect that resets the menu's open state once no stations are left, since removing an open popover doesn't fire `toggle`.
 - **Changed or rejected:** nothing.
+
+## 122. Lock menu sizes on Tailwind's scale
+
+- **Asked:** to swap the lock menu's pixel values for Tailwind classes, rounding radii up and text to the closest size.
+- **Kept:** `rounded-xl` for the 10px corners, `text-xs` for the small text, the default size for the 15px name, and `shadow-xl` as the closest shadow.
+- **Changed or rejected:** nothing.
