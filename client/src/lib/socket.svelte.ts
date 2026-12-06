@@ -1,4 +1,5 @@
 import { io, type Socket } from 'socket.io-client'
+import { clock } from './clock.svelte.js'
 import { clearKey, loadKey, saveKey } from './session.js'
 import type { StaffRole } from './stations.js'
 import type {
@@ -130,7 +131,9 @@ function adopt(next: RaceSocket, role: Role) {
     const isInitialState = initialRaceStatePending
     initialRaceStatePending = false
     race.state = state
-    race.updatedAt = Date.now()
+    const now = Date.now()
+    race.updatedAt = now
+    clock.now = now
     raceStateListeners.forEach((listener) => listener(state, isInitialState))
   })
 }
