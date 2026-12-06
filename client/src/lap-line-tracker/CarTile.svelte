@@ -34,10 +34,11 @@
   let tile = $state<HTMLButtonElement>()
   let number = $state<HTMLSpanElement>()
 
-  /** Blue always means the lap was recorded, red that the server turned it down. */
-  const FLASH_COLORS: Record<'recorded' | 'rejected', string> = {
+  /** Blue always means the lap was recorded, red that the server turned it down, grey that a lap was taken back. */
+  const FLASH_COLORS: Record<'recorded' | 'rejected' | 'undone', string> = {
     recorded: 'var(--color-blue-600)',
     rejected: 'var(--color-red-700)',
+    undone: 'var(--color-zinc-500)',
   }
 
   /**
@@ -55,6 +56,17 @@
     tile?.animate([ring, { ...ring, offset: 0.4 }], timing)
     number?.animate([{ color }, { color, offset: 0.4 }], timing)
   }
+
+  /** The driver and lap count last seen; a plain variable, so the effect below doesn't rerun when it changes. */
+  let seen: { id: string; laps: number } | null = null
+
+  // For the same driver, only Undo lowers the laps, so a drop means this car's last tap was taken back.
+  // The tile is the car's, so it compares only within one driver: the next session's driver starts from 0.
+  $effect(() => {
+    const { id, laps } = driver
+    if (seen?.id === id && laps < seen.laps) flash('undone')
+    seen = { id, laps }
+  })
 
   /** Records a crossing for this car. Each tap is sent on its own, so quick taps on several cars never wait for each other. */
   async function tap() {
@@ -87,13 +99,15 @@
     <span class="text-xs font-semibold uppercase tracking-widest text-zinc-500">
       Car
     </span>
-    {#if showLap}
-      <span
-        class="py-0.5 px-2 rounded-lg bg-zinc-100 font-mono text-xs font-semibold text-zinc-600 md:text-sm"
-      >
-        Lap {driver.laps}
-      </span>
-    {/if}
+    <!-- Always there, only hidden before the first lap: the chip is taller than "Car", and the number is sized from what's left. -->
+    <span
+      class={[
+        'py-0.5 px-2 rounded-lg bg-zinc-100 font-mono text-xs font-semibold text-zinc-600 md:text-sm',
+        !showLap && 'invisible',
+      ]}
+    >
+      Lap {driver.laps}
+    </span>
   </span>
   <span class="flex-1 min-h-0 w-full @container-size flex items-center">
     <span

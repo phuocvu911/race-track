@@ -793,3 +793,9 @@
 - **Asked:** to restyle the Delete session button like the new design.
 - **Kept:** a soft red fill with red text and no border or shadow, a stronger fill on hover and a red focus ring.
 - **Changed or rejected:** nothing.
+
+## 133. Grey flash on undo
+
+- **Asked:** whether the Lap-line Tracker should flash green for a lap and red for an undo, and why a tile's number shifted on its first lap.
+- **Kept:** blue for a recorded lap and red for a rejected tap as before, a grey flash on the car whose lap was undone, and the lap chip keeping its space before the first lap so the number stays put.
+- **Changed or rejected:** nothing.
