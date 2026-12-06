@@ -9,11 +9,14 @@
   } from './narrator.js'
 
   const STORAGE_KEY = 'race-track:companion-narrator'
+  const ONE_MINUTE_MS = 60_000
   const supported =
     'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window
 
   let enabled = $state(supported && storedPreference())
   let previousState: RaceState | null = null
+  let oneMinuteSessionId: string | null = null
+  let oneMinuteTimer: ReturnType<typeof setTimeout> | undefined
 
   const status = $derived(
     supported
@@ -53,6 +56,45 @@
     window.speechSynthesis.speak(utterance)
   }
 
+  function clearOneMinuteTimer(): void {
+    clearTimeout(oneMinuteTimer)
+    oneMinuteTimer = undefined
+  }
+
+  function scheduleOneMinuteAnnouncement(state: RaceState): void {
+    const session = state.activeSession
+    const active =
+      session?.id === state.activeSessionId &&
+      session.status === 'active' &&
+      state.mode !== 'finished'
+    if (!active || !session) {
+      clearOneMinuteTimer()
+      oneMinuteSessionId = null
+      return
+    }
+
+    if (oneMinuteSessionId === session.id) return
+
+    const delay = state.remainingMs - ONE_MINUTE_MS
+    oneMinuteSessionId = session.id
+    if (delay < 0) return
+
+    clearOneMinuteTimer()
+    oneMinuteTimer = setTimeout(() => {
+      oneMinuteTimer = undefined
+      const latestState = previousState
+      const latestSession = latestState?.activeSession
+      if (
+        !latestState ||
+        latestState.activeSessionId !== session.id ||
+        latestSession?.status !== 'active' ||
+        latestState.mode === 'finished'
+      )
+        return
+      speak({ text: 'One minute remaining.', urgent: true })
+    }, delay)
+  }
+
   function toggle(): void {
     if (!supported) return
 
@@ -71,6 +113,7 @@
   onMount(() => {
     const unsubscribe = subscribeToRaceState((snapshot, isInitialState) => {
       const state = narratorSnapshot(snapshot)
+      scheduleOneMinuteAnnouncement(state)
       if (!isInitialState && previousState)
         speak(narrationForState(state, previousState))
       previousState = state
@@ -78,6 +121,7 @@
 
     return () => {
       unsubscribe()
+      clearOneMinuteTimer()
       cancel()
     }
   })
