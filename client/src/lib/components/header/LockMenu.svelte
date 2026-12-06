@@ -19,6 +19,11 @@
 
   const unlockedCount = $derived(locks.unlocked.length)
 
+  // An open popover removed from the page closes without a `toggle` event, so `open` would stay true.
+  $effect(() => {
+    if (unlockedCount === 0) open = false
+  })
+
   function undo() {
     undoLocks()
     if (reopen) menu?.showPopover()

@@ -721,3 +721,9 @@
 - **Asked:** to show the commentary state in the Leaderboard's footer and follow my updated design for when the browser blocks sound.
 - **Kept:** "Live commentary" or "Click anywhere to resume commentary" at the footer's right end, a button that always says "Commentary", and any click or key except Escape resuming it.
 - **Changed or rejected:** AI first made the button mute it while blocked, but that broke "click anywhere", so I had the button resume it too.
+
+## 121. Lock menu stays "open" after locking the last station
+
+- **Asked:** to fix the Lock button looking open after I locked the last station from the menu.
+- **Kept:** an effect that resets the menu's open state once no stations are left, since removing an open popover doesn't fire `toggle`.
+- **Changed or rejected:** nothing.
