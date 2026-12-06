@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Beachside Racetrack: a real-time race-operations MVP (school project). The full spec and grading checklist are in `data/context/task.md` and `data/context/testing.md`; that folder is gitignored, so it is local only. Graders run `npm install` then `npm start` (or `npm run dev`) on a fresh clone, so those must work with no extra steps. Real-time communication must go through Socket.IO messages: no polling, and no HTTP APIs for sending data.
+Beachside Racetrack: a real-time race-operations MVP. `npm install` then `npm start` (or `npm run dev`) must work on a fresh clone with no extra steps. Real-time communication goes through Socket.IO messages only: no polling, and no HTTP APIs for sending data.
 
 ## Commands
 
@@ -22,21 +22,19 @@ The server exits at startup unless `RECEPTIONIST_KEY`, `OBSERVER_KEY` and `SAFET
 
 - `server.js`: Express + Socket.IO on one HTTP server. Validates the access keys, serves the static frontend directory and page routes, and creates the state store, persisted to `data/race-state.json`.
 - `src/state.js`: `createStateStore`, the single source of truth. All mutations happen here; they throw `Error`s with user-facing messages and save atomically (write to `.tmp`, then rename). `publicState()` builds the one snapshot that every client receives. Sessions move through `upcoming → active → finished → ended`; modes are `safe | hazard | danger | finished`.
-- `src/sockets.js`: authenticates in `io.use` from `socket.handshake.auth = { role, accessKey }`. `role` is either `public` or a page name (`front-desk`, `race-control`, `lap-line-tracker`), mapped to a key. A wrong key is rejected after a 500ms delay, as the spec requires. `bind(role, event, action)` wires each command event to a store call, replies to the acknowledgement callback with `{ ok, result | error }`, then broadcasts `race:state` to everyone. The race timer is a server-side `setTimeout` (`finishTimer`/`finishIfExpired`) that also resumes after a restart.
+- `src/sockets.js`: authenticates in `io.use` from `socket.handshake.auth = { role, accessKey }`. `role` is either `public` or a page name (`front-desk`, `race-control`, `lap-line-tracker`), mapped to a key. A wrong key is rejected after a 500ms delay. `bind(role, event, action)` wires each command event to a store call, replies to the acknowledgement callback with `{ ok, result | error }`, then broadcasts `race:state` to everyone. The race timer is a server-side `setTimeout` (`finishTimer`/`finishIfExpired`) that also resumes after a restart.
 - `src/routes.js`: maps each first-level route (`/front-desk`, `/race-control`, `/leader-board`, …) to `<page>/index.html` inside the static directory.
 - Event names are namespaced by role: `frontdesk:*`, `safety:*`, `observer:*`. The table is in README.md.
 
-## Frontend migration (this branch)
+## Frontend
 
-`feat/svelte-frontend` (formerly `feat/race-control-svelte`) replaces the vanilla JS frontend with Svelte 5 + TypeScript + Tailwind 4 (`client/`). The server serves the Vite build (`dist/`); the vanilla `public/` is gone. `feat/race-control` keeps the vanilla version for comparison.
-
-Every route in `src/routes.js` has its page: the landing page (`/`) with the shared header and status bar, the staff unlock flow (`StaffGate`, `unlock`/`lock` with keys in `sessionStorage`), the Front Desk, Race Control and the Lap-line Tracker (desktop, tablet and phone), and the four public displays: Leaderboard, Next Race, Race Countdown and Race Flag (dark, made for a TV).
-
-Planned afterwards: socket roles become personas (`receptionist | safety | observer`, matching the key names) instead of page names.
+Svelte 5 + TypeScript + Tailwind 4, in `client/`. The server serves its Vite build (`dist/`).
 
 ### Client layout
 
-- `client/` is the Vite root; one `package.json` at the repo root. Build output goes to `../dist`. Each page has its own HTML entry (`client/<page>/index.html`, listed in `build.rolldownOptions.input`) and `src/<page>/main.ts`; the home page's HTML is `client/index.html`.
+Paths below are relative to `client/`.
+
+- `client/` is the Vite root; one `package.json` at the repo root. Build output goes to `../dist`. Each page has its own HTML entry (`<page>/index.html`, listed in `build.rolldownOptions.input`) and `src/<page>/main.ts`; the home page's HTML is `index.html`.
 - `src/lib/socket.svelte.ts`: the only socket. Exports the reactive `race` state (`state`, `updatedAt`, `connection`, `reconnectedAt`, `disconnectedAt`, `role`, and `unlocking` while a saved key is tried on load) and `connect(role)`. `Connection` is `idle | connecting | connected | reconnecting | unreachable | offline | denied`; a first connection stays `connecting` for a 4 s grace period before `unreachable`. Pages call `connect` in `main.ts`; components only read `race`. Commands go through `emit(event, payload)`, typed by `ClientToServerEvents`; it never throws and resolves with the server's `Ack` (`{ ok, result | error }`). `canSend()` is false while the connection is down; staff pages pause their buttons on it.
 - `src/lib/types.ts`: the server's data and events (`RaceState`, `Session`, `Driver`, `Mode`, `ServerToClientEvents`, `ClientToServerEvents`, `Ack`), mirroring `publicState()` and `src/sockets.js`. Update it in the same commit as any server change to that data.
 - `src/lib/clock.svelte.ts`: a shared `clock.now` ticking every second (countdowns, "40s ago"). `src/lib/countdown.ts`: `countdown(endsAt)` gives "mm:ss" ("h:mm:ss" from an hour up) from it (the header, Race Control's Time left, Race Countdown and the Leaderboard use it); also `formatTime(ms)`, `formatAgo(ms)` ("40s ago", "1h 5m ago"; every "… ago" uses it) and `formatLap(ms)` ("0:58.214").
@@ -53,23 +51,10 @@ Planned afterwards: socket roles become personas (`receptionist | safety | obser
 - `<script lang="ts">` in every component; props as `interface Props` + `: Props = $props()`, read elsewhere with `ComponentProps<typeof X>`.
 - Type-only imports use `import type` (`verbatimModuleSyntax`). Local imports end in `.js`, even for `.ts` files.
 - Prefer lookups over `if` chains: `Record<Union, …>` so a new union member is a type error until handled.
-- Fonts follow the design, self-hosted with Fontsource in `app.css`: Inter for text (the default), JetBrains Mono for numbers (`font-mono`), Space Grotesk for titles and big words (`font-display`).
+- Fonts are self-hosted with Fontsource in `app.css`: Inter for text (the default), JetBrains Mono for numbers (`font-mono`), Space Grotesk for titles and big words (`font-display`).
 - Links and buttons ease their colour changes through a base rule in `app.css`, so a button only needs its `hover:` classes; `transition-none` opts out (menu items).
-- Tailwind classes are written out in full (never built from strings). Breakpoints follow the design: phone below `md`, tablet `md`, desktop `lg`.
+- Tailwind classes are written out in full (never built from strings). Breakpoints: phone below `md`, tablet `md`, desktop `lg`.
 - To replay a flash, rebuild the element with `{#key}` (with a CSS keyframe like `animate-flash`, or a Svelte transition) when it can be replaced; when it can't, like a focused button, use `element.animate()` (the Lap-line Tracker's car tiles).
-
-### Design
-
-The design is the "Racetrack Portal" Claude Design canvas; its link is in `CLAUDE.local.md` (gitignored; ask the user if it's missing). The source of truth is the boards of the actual screens: the portal (`Main.dc.html`, `PortalTablet.dc.html`, `PortalPhone.dc.html`), staff unlock (`Login*.dc.html`) and the station and display boards (`FrontDesk.dc.html`, `RaceControl.dc.html`, …). Sketch boards (titles with option letters like "A–F", "K2a–K2g") explore alternatives and may disagree; ignore them unless the user picks one. Read it with the Artifact tool; never change it.
-
-### Working with the user
-
-- The user is building the frontend themselves to learn Svelte and TypeScript. Explain and guide; don't write their code unless asked.
-- Each team member has their own AI log at the repo root: `AI_LOG_<name>.md` (`AI_LOG_jere.md` for Jere, `AI_LOG_hoang.md` for Hoang). Whenever Claude writes code into the repo, it adds a numbered entry (Asked / Kept / Changed or rejected) to the log of the person it's working with, committed together with that code. If it's unclear who that is, check `git config user.name` or ask.
-- Log entries are the user's own reflection on using AI, so write them as they would:
-  - In their voice: "I" is the user and Claude is "AI" (e.g. "AI suggested keeping the button inline; I moved it too").
-  - Short enough to write in under a minute: one sentence per bullet, no props lists, nested bullets or explanations of how the code works.
-  - **Changed or rejected** is only what the user changed in or rejected from AI's output, not Claude's own design choices. If nothing was changed, say so.
 
 ## Tooling
 
