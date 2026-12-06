@@ -1,3 +1,4 @@
+import { formatLap } from '../lib/countdown.js'
 import type { Driver, Mode, RaceState, Session } from '../lib/types.js'
 import { standings } from './standings.js'
 
@@ -35,9 +36,8 @@ function winnerAnnouncement(session: Session): string {
   const winner = standings(session.drivers).find(
     (driver) => driver.fastestLapMs !== null,
   )
-  return winner
-    ? ` The winner is ${winner.name}, in car ${winner.carNumber}.`
-    : ''
+  if (!winner || winner.fastestLapMs === null) return ''
+  return ` The winner is ${winner.name}, in car ${winner.carNumber}, with a ${formatLap(winner.fastestLapMs)}.`
 }
 
 function rankingAnnouncement(
