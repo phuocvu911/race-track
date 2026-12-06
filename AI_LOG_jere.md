@@ -841,3 +841,9 @@
 - **Asked:** to hide "Access key required" on phones and remove the phone-only "For the big screens" note.
 - **Kept:** both notes gone on phones, with the tablet and desktop notes unchanged.
 - **Changed or rejected:** nothing.
+
+## 141. Tighter phone portal
+
+- **Asked:** for less padding on the phone portal, which felt like a lot on a 320 px screen, and on the header too.
+- **Kept:** the phone and tablet spacing, title size and staff card padding from the design's portal boards, and the design's shorter phone header with tighter padding and smaller text, with desktop unchanged.
+- **Changed or rejected:** nothing.

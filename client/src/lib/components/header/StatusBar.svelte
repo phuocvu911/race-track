@@ -115,7 +115,7 @@
     {@const tone = TONE[bar.tone]}
     <div
       id={STATUS_BAR_ID}
-      class="h-9 flex items-center gap-2 pr-2 pl-6 {tone.bar} text-zinc-50 text-sm shadow-[0_4px_12px_rgba(0,0,0,0.15)] whitespace-nowrap pointer-events-auto transition-colors duration-300"
+      class="h-9 flex items-center gap-2 pr-2 pl-4 md:pl-6 {tone.bar} text-zinc-50 text-sm shadow-[0_4px_12px_rgba(0,0,0,0.15)] whitespace-nowrap pointer-events-auto transition-colors duration-300"
       in:slide={false}
       out:slide={true}
     >

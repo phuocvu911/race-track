@@ -56,14 +56,18 @@
 </script>
 
 <Header />
-<main class="max-w-300 m-auto pt-14 px-8 pb-20 flex flex-col gap-14">
-  <section class="flex flex-col gap-3">
+<main
+  class="max-w-300 m-auto pt-7 px-4 pb-12 flex flex-col gap-7 md:pt-11 md:px-8 md:pb-16 md:gap-11 lg:pt-14 lg:pb-20 lg:gap-14"
+>
+  <section class="flex flex-col gap-2 md:gap-3">
     <h1
-      class="m-0 font-display font-semibold text-5xl tracking-tight text-balance"
+      class="m-0 font-display font-semibold text-[1.875rem] leading-[1.15] tracking-tight text-balance md:text-[2.375rem] lg:text-5xl"
     >
       Where are you working today?
     </h1>
-    <p class="m-0 max-w-2xl text-lg text-zinc-600 text-pretty">
+    <p
+      class="m-0 max-w-2xl text-[0.9375rem] text-zinc-600 text-pretty md:text-lg"
+    >
       Choose what this device shows.
     </p>
   </section>

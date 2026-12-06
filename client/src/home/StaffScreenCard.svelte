@@ -17,7 +17,7 @@
 </script>
 
 <a
-  class="flex flex-col gap-5 pt-6 px-6 pb-5 bg-white border border-solid border-zinc-200 rounded-2xl box-border hover:border-zinc-400"
+  class="flex flex-col gap-3.5 p-4 bg-white md:gap-5 md:pt-6 md:px-6 md:pb-5 border border-solid border-zinc-200 rounded-2xl box-border hover:border-zinc-400"
   {href}
   aria-label="{expiresAt === null ? 'Unlock' : 'Open'} {title}"
 >

@@ -100,10 +100,12 @@
 </script>
 
 <header
-  class="sticky top-0 z-10 flex items-center gap-3 h-header py-3 px-6 bg-white border-b border-zinc-200"
+  class="sticky top-0 z-10 flex items-center gap-2 h-header py-2 pr-2 pl-4 bg-white border-b border-zinc-200 md:gap-3 md:py-3 md:px-6"
 >
   <span class="flex flex-col gap-0.5 min-w-0 flex-1">
-    <span class="text-base font-bold leading-tight whitespace-nowrap">
+    <span
+      class="text-[0.9375rem] font-bold leading-tight whitespace-nowrap md:text-base"
+    >
       {#if role}
         <span class="flex items-center gap-1.5 min-w-0">
           <a
@@ -123,7 +125,7 @@
       {/if}
     </span>
     <span
-      class="flex items-center gap-1.5 text-sm whitespace-nowrap {line.muted
+      class="flex items-center gap-1.5 text-xs whitespace-nowrap md:text-sm {line.muted
         ? 'text-zinc-400'
         : 'text-zinc-600'}"
     >

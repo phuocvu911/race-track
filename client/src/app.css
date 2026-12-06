@@ -21,8 +21,8 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --font-display: "Space Grotesk Variable", ui-sans-serif, sans-serif;
 
-  /* Height of the sticky page header; anything placed under it (like the lock menu) uses `top-header`. */
-  --spacing-header: 4.1875rem;
+  /* Height of the sticky page header; anything placed under it (like the lock menu) uses `top-header`. Shorter on phones (below). */
+  --spacing-header: 3.5rem;
 
   /* Draws the eye to a hint, then fades back to its own colours (`animate-flash`). */
   --animate-flash: flash 1.1s ease-out;
@@ -49,6 +49,13 @@
       color: var(--color-blue-600);
       background-color: var(--color-blue-50);
     }
+  }
+}
+
+/* The header is taller from tablet up, so everything placed under it moves down with it. */
+@media (width >= 48rem) {
+  :root {
+    --spacing-header: 4.1875rem;
   }
 }
 
