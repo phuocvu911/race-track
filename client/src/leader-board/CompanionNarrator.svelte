@@ -72,13 +72,11 @@
   }
 
   onMount(() => {
-    const unsubscribe = subscribeToRaceState((state, isInitialState) => {
-      const nextState = narratorSnapshot(state)
-      const priorState = previousState
-      previousState = nextState
-
-      if (isInitialState || priorState === null) return
-      speak(narrationForState(nextState, priorState))
+    const unsubscribe = subscribeToRaceState((snapshot, isInitialState) => {
+      const state = narratorSnapshot(snapshot)
+      if (!isInitialState && previousState)
+        speak(narrationForState(state, previousState))
+      previousState = state
     })
 
     return () => {

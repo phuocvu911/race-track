@@ -34,7 +34,7 @@ function winnerAnnouncement(session: Session): string {
 }
 
 function rankingAnnouncement(
-  nextSession: Session,
+  session: Session,
   previousSession: Session,
 ): string {
   const previousRanks = new Map<string, number>(
@@ -43,7 +43,7 @@ function rankingAnnouncement(
       index + 1,
     ]),
   )
-  const changes = standings(nextSession.drivers)
+  const changes = standings(session.drivers)
     .map((driver, index) => ({
       driver,
       previousRank: previousRanks.get(driver.id),
@@ -67,7 +67,7 @@ function rankingAnnouncement(
 }
 
 function firstTimedLapAnnouncement(
-  nextSession: Session,
+  session: Session,
   previousSession: Session,
 ): string {
   if (previousSession.drivers.some((driver) => driver.fastestLapMs !== null))
@@ -76,7 +76,7 @@ function firstTimedLapAnnouncement(
   const previousDrivers = new Map<string, Driver>(
     previousSession.drivers.map((driver) => [driver.id, driver]),
   )
-  const driver = nextSession.drivers.find(
+  const driver = session.drivers.find(
     (item) =>
       item.fastestLapMs !== null &&
       previousDrivers.get(item.id)?.fastestLapMs === null,
@@ -88,54 +88,50 @@ function firstTimedLapAnnouncement(
 
 /** Returns the single highest-priority narration for a pair of state snapshots. */
 export function narrationForState(
-  nextState: RaceState,
+  state: RaceState,
   previousState: RaceState,
 ): string {
-  const nextSession = activeRaceSession(nextState)
+  const session = activeRaceSession(state)
   const previousSession = activeRaceSession(previousState)
 
-  if (!previousSession && nextSession) {
-    return `Race start. ${nextSession.label || 'The race'} is underway. ${flagName(nextState.mode)}.`
+  if (!previousSession && session) {
+    return `Race start. ${session.label || 'The race'} is underway. ${flagName(state.mode)}.`
   }
 
   if (
     previousSession &&
-    nextSession &&
+    session &&
     previousState.mode !== 'finished' &&
-    nextState.mode === 'finished'
+    state.mode === 'finished'
   ) {
-    return `Race complete. chequered flag is out.${winnerAnnouncement(nextSession)}`
+    return `Race complete. chequered flag is out.${winnerAnnouncement(session)}`
   }
 
   if (
     previousSession &&
     previousState.mode === 'finished' &&
-    !nextSession &&
-    nextState.sessionEnded
+    !session &&
+    state.sessionEnded
   ) {
     return 'Race session ended. The track is clear and the session is closed. Drivers please return to the pits. The leaderboard will reset for the next session soon.'
   }
 
   if (
     previousSession &&
-    nextSession &&
-    previousSession.id === nextSession.id &&
-    previousState.mode !== nextState.mode
+    session &&
+    previousSession.id === session.id &&
+    previousState.mode !== state.mode
   ) {
-    return `Flag change. ${flagName(nextState.mode)}.`
+    return `Flag change. ${flagName(state.mode)}.`
   }
 
-  if (
-    !previousSession ||
-    !nextSession ||
-    previousSession.id !== nextSession.id
-  ) {
+  if (!previousSession || !session || previousSession.id !== session.id) {
     return ''
   }
 
   return (
-    rankingAnnouncement(nextSession, previousSession) ||
-    firstTimedLapAnnouncement(nextSession, previousSession)
+    rankingAnnouncement(session, previousSession) ||
+    firstTimedLapAnnouncement(session, previousSession)
   )
 }
 
