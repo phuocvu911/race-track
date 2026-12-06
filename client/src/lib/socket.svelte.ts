@@ -130,7 +130,7 @@ function adopt(next: RaceSocket, role: Role) {
     initialRaceStatePending = false
     race.state = state
     race.updatedAt = Date.now()
-    for (const listener of raceStateListeners) listener(state, isInitialState)
+    raceStateListeners.forEach((listener) => listener(state, isInitialState))
   })
 }
 
