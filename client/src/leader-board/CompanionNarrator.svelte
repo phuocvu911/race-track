@@ -2,7 +2,11 @@
   import { onMount } from 'svelte'
   import { subscribeToRaceState } from '../lib/socket.svelte.js'
   import type { RaceState } from '../lib/types.js'
-  import { narrationForState, narratorSnapshot } from './narrator.js'
+  import {
+    type Narration,
+    narrationForState,
+    narratorSnapshot,
+  } from './narrator.js'
 
   const STORAGE_KEY = 'race-track:companion-narrator'
   const supported =
@@ -39,10 +43,12 @@
     if (supported) window.speechSynthesis.cancel()
   }
 
-  function speak(message: string): void {
-    if (!enabled || !supported || !message) return
+  function speak(narration: Narration | null): void {
+    if (!enabled || !supported || !narration) return
+    if (!narration.urgent && window.speechSynthesis.speaking) return
     cancel()
-    const utterance = new SpeechSynthesisUtterance(message)
+    window.speechSynthesis.resume()
+    const utterance = new SpeechSynthesisUtterance(narration.text)
     utterance.rate = 1.05
     window.speechSynthesis.speak(utterance)
   }
@@ -53,8 +59,10 @@
     enabled = !enabled
     savePreference()
     if (enabled) {
-      window.speechSynthesis.resume()
-      speak('Companion Narrator enabled. Live race updates will be announced.')
+      speak({
+        text: 'Companion Narrator enabled. Live race updates will be announced.',
+        urgent: true,
+      })
     } else {
       cancel()
     }

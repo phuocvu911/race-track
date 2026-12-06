@@ -1,6 +1,11 @@
 import type { Driver, Mode, RaceState, Session } from '../lib/types.js'
 import { standings } from './standings.js'
 
+export interface Narration {
+  text: string
+  urgent: boolean
+}
+
 /** The session is live only while its id is still the active session id. */
 function activeRaceSession(state: RaceState | null): Session | null {
   if (!state?.activeSessionId) return null
@@ -92,12 +97,15 @@ function firstTimedLapAnnouncement(
 export function narrationForState(
   state: RaceState,
   previousState: RaceState,
-): string {
+): Narration | null {
   const session = activeRaceSession(state)
   const previousSession = activeRaceSession(previousState)
 
   if (!previousSession && session) {
-    return `Race start. ${session.label || 'The race'} is underway. ${flagAnnouncement(state.mode)}`
+    return {
+      text: `Race start. ${session.label || 'The race'} is underway. ${flagAnnouncement(state.mode)}`,
+      urgent: true,
+    }
   }
 
   if (
@@ -106,7 +114,10 @@ export function narrationForState(
     previousState.mode !== 'finished' &&
     state.mode === 'finished'
   ) {
-    return `Race complete. The chequered flag is out.${winnerAnnouncement(session)}`
+    return {
+      text: `Race complete. The chequered flag is out.${winnerAnnouncement(session)}`,
+      urgent: true,
+    }
   }
 
   if (
@@ -115,7 +126,10 @@ export function narrationForState(
     !session &&
     state.sessionEnded
   ) {
-    return 'Race session ended. All cars are back in the pit lane and the session is over. The leaderboard will reset for the next session soon.'
+    return {
+      text: 'Race session ended. All cars are back in the pit lane and the session is over. The leaderboard will reset for the next session soon.',
+      urgent: true,
+    }
   }
 
   if (
@@ -124,17 +138,17 @@ export function narrationForState(
     previousSession.id === session.id &&
     previousState.mode !== state.mode
   ) {
-    return flagAnnouncement(state.mode)
+    return { text: flagAnnouncement(state.mode), urgent: true }
   }
 
   if (!previousSession || !session || previousSession.id !== session.id) {
-    return ''
+    return null
   }
 
-  return (
+  const text =
     firstTimedLapAnnouncement(session, previousSession) ||
     rankingAnnouncement(session, previousSession)
-  )
+  return text ? { text, urgent: false } : null
 }
 
 /** Makes the values the narrator compares independent from the reactive socket state. */
