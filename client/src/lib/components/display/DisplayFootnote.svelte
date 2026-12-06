@@ -3,6 +3,7 @@
   import type { Snippet } from 'svelte'
   import { clock } from '../../clock.svelte.js'
   import { connectionLost, isStale } from '../../connection.js'
+  import { formatAgo } from '../../countdown.js'
   import { race } from '../../socket.svelte.js'
 
   interface Props {
@@ -30,8 +31,7 @@
 
   const ago = $derived.by(() => {
     if (race.updatedAt === null) return ''
-    const s = Math.max(0, Math.round((clock.now - race.updatedAt) / 1000))
-    return s < 60 ? `${s}s ago` : `${Math.floor(s / 60)}m ago`
+    return formatAgo(clock.now - race.updatedAt)
   })
 </script>
 

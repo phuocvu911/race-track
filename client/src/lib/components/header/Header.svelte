@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ArrowLeft, LoaderCircle } from '@lucide/svelte'
   import { clock } from '../../clock.svelte.js'
-  import { countdown } from '../../countdown.js'
+  import { countdown, formatAgo } from '../../countdown.js'
   import CheckeredFlag from '../../icons/CheckeredFlag.svelte'
   import { MODE } from '../../modes.js'
   import { race } from '../../socket.svelte.js'
@@ -80,8 +80,7 @@
 
   function ago(ts: number | null) {
     if (!ts) return 'a while ago'
-    const s = Math.round((clock.now - ts) / 1000)
-    return s < 60 ? `${s}s ago` : `${Math.floor(s / 60)}m ago`
+    return formatAgo(clock.now - ts)
   }
 
   interface Props {

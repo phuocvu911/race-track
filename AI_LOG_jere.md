@@ -745,3 +745,9 @@
 - **Asked:** to give the staff header's Home link the same hover as the public displays' header.
 - **Kept:** the colour fade to near-black on hover and the same blue focus ring.
 - **Changed or rejected:** nothing.
+
+## 125. Times roll into hours
+
+- **Asked:** to let every time on screen go past an hour, like the race clock or how long ago we went offline.
+- **Kept:** the clock switching to `h:mm:ss` from an hour up, and one shared `formatAgo` for the header, display footnote and last tap that says "1h 5m ago".
+- **Changed or rejected:** nothing.

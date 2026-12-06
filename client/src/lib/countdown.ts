@@ -4,14 +4,28 @@ import { race } from './socket.svelte.js'
 /** What the race clock shows when there's no race to time. */
 export const NO_TIME = '--:--'
 
-/** A duration as "mm:ss", rounded up to the second, never below "00:00". */
+/** A duration as "mm:ss", or "h:mm:ss" from an hour up, rounded up to the second, never below "00:00". */
 export function formatTime(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000))
-  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+  const hours = Math.floor(s / 3600)
+  const minutes = String(Math.floor(s / 60) % 60).padStart(2, '0')
+  const seconds = String(s % 60).padStart(2, '0')
+  return hours > 0 ? `${hours}:${minutes}:${seconds}` : `${minutes}:${seconds}`
+}
+
+/** How long ago something happened, from the time since: "just now", "40s ago", "5m ago" or "1h 5m ago". */
+export function formatAgo(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000))
+  if (s < 1) return 'just now'
+  if (s < 60) return `${s}s ago`
+  const minutes = Math.floor(s / 60)
+  if (minutes < 60) return `${minutes}m ago`
+  const hours = Math.floor(minutes / 60)
+  return minutes % 60 === 0 ? `${hours}h ago` : `${hours}h ${minutes % 60}m ago`
 }
 
 /**
- * Time left until `endsAt` as "mm:ss", never below "00:00"; `undefined` without an end time.
+ * Time left until `endsAt` as `formatTime` gives it, never below "00:00"; `undefined` without an end time.
  * `endsAt` is on the device's clock (`race.updatedAt + remainingMs`). Reads `clock.now`, so it ticks every second in markup or `$derived`.
  */
 export function countdown(endsAt?: number): string | undefined {

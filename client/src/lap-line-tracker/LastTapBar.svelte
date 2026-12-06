@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ArrowRight, Undo2 } from '@lucide/svelte'
   import { clock } from '../lib/clock.svelte.js'
+  import { formatAgo } from '../lib/countdown.js'
   import { canSend, emit, race } from '../lib/socket.svelte.js'
   import type { Session } from '../lib/types.js'
 
@@ -24,10 +25,7 @@
   const ago = $derived.by(() => {
     if (!last || !race.state || race.updatedAt === null) return ''
     const ms = clock.now - race.updatedAt + (race.state.serverNow - last.at)
-    const s = Math.floor(ms / 1000)
-    if (s < 1) return 'just now'
-    if (s < 60) return `${s}s ago`
-    return `${Math.floor(s / 60)}m ago`
+    return formatAgo(ms)
   })
 
   /** How long a turned-down tap's reason stays in the bar. */
