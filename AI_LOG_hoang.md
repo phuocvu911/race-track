@@ -47,3 +47,15 @@ Been doing race-track for a while then AI log requirement comes into force.
 - **Asked:** testing for data-race condition (not refering to our racetrack), make sure the new narrator feat dont conflict with the current code
 - **Kept:** test conplete, no race found
 - **Changed or rejected:** ...
+
+## 8. code review with AI
+
+- **Asked:** used AI to find porential bugs and code smells written by AI
+- **Kept:** found lots of bugs and inconsistencies, as well as some halucinations
+- **Changed or rejected:** ...
+
+## 9. code review with AI
+
+- **Asked:** fix bugs with AI using .md file as reference
+- **Kept:** Jere's review points the bug and proposed fixes and ideas, I go thought with agree/disagree and implement the fixes
+- **Changed or rejected:** ...

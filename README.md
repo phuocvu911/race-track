@@ -24,13 +24,7 @@ Install dependencies once:
 npm install
 ```
 
-Create a `.env` file with a separate access key for each staff interface:
-
-```sh
-RECEPTIONIST_KEY='Hive'
-OBSERVER_KEY='Helsinki'
-SAFETY_KEY='Hiver9'
-```
+Create a `.env` file with a separate access key for each staff interface, please take a look at [.env example](./.env.example)
 
 Then start the server:
 

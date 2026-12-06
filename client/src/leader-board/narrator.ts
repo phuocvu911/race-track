@@ -171,7 +171,7 @@ export function narrationForState(
     state.sessionEnded
   ) {
     return {
-      text: 'Race session ended. All cars are back in the pit lane and the session is over. The leaderboard will reset for the next session soon.',
+      text: 'Race session ended. All cars are back in the pit lane. The leaderboard will reset for the next session soon.',
       urgent: true,
     }
   }
