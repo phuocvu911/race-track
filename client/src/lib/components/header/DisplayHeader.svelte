@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ArrowLeft, Maximize } from '@lucide/svelte'
+  import type { Snippet } from 'svelte'
   import { DISPLAY_NAMES, type Display } from '../../displays.js'
   import {
     canFullscreen,
@@ -10,9 +11,11 @@
   interface Props {
     /** Which display this is; its name goes after "Home /". */
     display: Display
+    /** Page controls before Full screen, e.g. the Leaderboard's commentary toggle. */
+    actions?: Snippet
   }
 
-  let { display }: Props = $props()
+  let { display, actions }: Props = $props()
 
   /** F goes full screen, unless it's part of a shortcut like CTRL+F. The displays have no text fields, so typing isn't checked. */
   function onkeydown(event: KeyboardEvent) {
@@ -41,21 +44,27 @@
       <span class="text-zinc-600" aria-hidden="true">/</span>
       <span class="font-bold truncate">{DISPLAY_NAMES[display]}</span>
     </span>
-    {#if canFullscreen}
-      <button
-        type="button"
-        class="ml-auto inline-flex items-center gap-1.75 h-10 pl-3 pr-2.5 rounded-lg border border-white/15 bg-white/4.5 text-sm font-medium whitespace-nowrap cursor-pointer transition-colors hover:bg-white/7.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-600"
-        aria-keyshortcuts="F"
-        onclick={enterFullscreen}
-      >
-        <Maximize class="size-4" />
-        Full screen
-        <kbd
-          class="inline-flex items-center justify-center h-5 min-w-5 px-1 rounded-md bg-zinc-800 text-zinc-400 font-sans text-xs font-medium"
-          aria-hidden="true"
-          >F</kbd
+    <div class="ml-auto flex items-center gap-3">
+      {@render actions?.()}
+      {#if actions && canFullscreen}
+        <span class="w-px h-5 mx-1 bg-zinc-800" aria-hidden="true"></span>
+      {/if}
+      {#if canFullscreen}
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.75 h-10 pl-3 pr-2.5 rounded-lg border border-white/15 bg-white/4.5 text-sm font-medium whitespace-nowrap cursor-pointer transition-colors hover:bg-white/7.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-600"
+          aria-keyshortcuts="F"
+          onclick={enterFullscreen}
         >
-      </button>
-    {/if}
+          <Maximize class="size-4" />
+          Full screen
+          <kbd
+            class="inline-flex items-center justify-center h-5 min-w-5 px-1 rounded-md bg-zinc-800 text-zinc-400 font-sans text-xs font-medium"
+            aria-hidden="true"
+            >F</kbd
+          >
+        </button>
+      {/if}
+    </div>
   </header>
 {/if}

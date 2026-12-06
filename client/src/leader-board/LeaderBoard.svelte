@@ -5,7 +5,10 @@
   import Skeleton from '../lib/components/Skeleton.svelte'
   import { isConnecting } from '../lib/connection.js'
   import { race } from '../lib/socket.svelte.js'
+  import CommentaryNote from './CommentaryNote.svelte'
+  import CommentaryToggle from './CommentaryToggle.svelte'
   import CompanionNarrator from './CompanionNarrator.svelte'
+  import { canSpeak } from './commentary.svelte.js'
   import NoResults from './NoResults.svelte'
   import RaceStatus from './RaceStatus.svelte'
   import Standings from './Standings.svelte'
@@ -33,24 +36,29 @@
   })
 </script>
 
+{#snippet commentaryToggle()}
+  <CommentaryToggle />
+{/snippet}
+
+<CompanionNarrator />
+
 <div class="h-dvh flex flex-col">
-  <DisplayHeader display="leader-board" />
+  <DisplayHeader
+    display="leader-board"
+    actions={canSpeak ? commentaryToggle : undefined}
+  />
   <main class="flex-1 min-h-0 flex flex-col gap-9 pt-14 px-18 pb-11">
     <header class="flex items-end justify-between gap-10">
       <DisplayTitle eyebrow="Leaderboard" {title} />
 
-      <div class="flex flex-col items-end gap-4">
-        {#if connecting}
-          <div class="flex flex-col items-end gap-2.5" aria-hidden="true">
-            <Skeleton class="w-37.5 h-7.5 rounded-xl" />
-            <Skeleton class="w-72.5 h-21.5 rounded-2xl" />
-          </div>
-        {:else if session}
-          <RaceStatus />
-        {/if}
-
-        <CompanionNarrator />
-      </div>
+      {#if connecting}
+        <div class="flex flex-col items-end gap-2.5" aria-hidden="true">
+          <Skeleton class="w-37.5 h-7.5 rounded-xl" />
+          <Skeleton class="w-72.5 h-21.5 rounded-2xl" />
+        </div>
+      {:else if session}
+        <RaceStatus />
+      {/if}
     </header>
 
     {#if connecting}
@@ -61,9 +69,10 @@
       <NoResults />
     {/if}
 
-    <DisplayFootnote
-      {message}
-      staleSubject={session ? 'Standings' : undefined}
-    />
+    <DisplayFootnote {message} staleSubject={session ? 'Standings' : undefined}>
+      {#snippet end()}
+        <CommentaryNote />
+      {/snippet}
+    </DisplayFootnote>
   </main>
 </div>

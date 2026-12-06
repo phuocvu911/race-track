@@ -709,3 +709,15 @@
 - **Asked:** to fill the public display cards' empty previews on Home with the sketches from the design.
 - **Kept:** rows of position, name and lap-time bars with the leader brighter, a live race clock, flag and next race's cars shared with their real pages, each in its own preview on the display cards.
 - **Changed or rejected:** I had AI make the clock live with a draining bar instead of the design's fixed time, and made the car numbers bigger.
+
+## 119. Commentary toggle in the Leaderboard header
+
+- **Asked:** to remove the temporary Companion Narrator box and move its toggle into the display header like the design.
+- **Kept:** a Commentary button before Full screen with off, on and "Click to resume" looks, a light tooltip with the M shortcut, and the narrator's on/off moved into a shared module.
+- **Changed or rejected:** nothing.
+
+## 120. Commentary footer note and blocked state
+
+- **Asked:** to show the commentary state in the Leaderboard's footer and follow my updated design for when the browser blocks sound.
+- **Kept:** "Live commentary" or "Click anywhere to resume commentary" at the footer's right end, a button that always says "Commentary", and any click or key except Escape resuming it.
+- **Changed or rejected:** AI first made the button mute it while blocked, but that broke "click anywhere", so I had the button resume it too.

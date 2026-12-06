@@ -1,5 +1,6 @@
 <script lang="ts">
   import { LoaderCircle } from '@lucide/svelte'
+  import type { Snippet } from 'svelte'
   import { clock } from '../../clock.svelte.js'
   import { connectionLost, isStale } from '../../connection.js'
   import { race } from '../../socket.svelte.js'
@@ -9,9 +10,11 @@
     message: string
     /** What may be out of date while reconnecting, e.g. "Standings"; leave out when nothing is listed. */
     staleSubject?: string
+    /** Shown at the right end, e.g. the Leaderboard's commentary note; push it there with `ml-auto`. */
+    end?: Snippet
   }
 
-  let { message, staleSubject }: Props = $props()
+  let { message, staleSubject, end }: Props = $props()
 
   const stale = $derived(isStale())
 
@@ -54,4 +57,5 @@
       <span aria-live="off">{ago}</span>
     {/if}
   </span>
+  {@render end?.()}
 </footer>
