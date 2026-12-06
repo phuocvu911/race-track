@@ -12,7 +12,7 @@
 </script>
 
 <a
-  class="flex items-center gap-2 h-10 px-3 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-medium text-sm shadow-xs whitespace-nowrap"
+  class="flex items-center gap-2 h-10 px-3 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-medium text-sm shadow-xs whitespace-nowrap hover:bg-zinc-100"
   aria-label="Lock {STATION_NAMES[role]}"
   href="/"
   onclick={() => lock(role)}

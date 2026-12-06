@@ -3,6 +3,18 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/space-grotesk";
 
+/* Hover, press and focus changes on links and buttons ease instead of jumping. Colours only, so nothing moves.
+   A `transition-*` class on an element replaces this; `transition-none` opts out. */
+@layer base {
+  button,
+  a {
+    transition-property:
+      color, background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
+  }
+}
+
 @theme {
   /* Self-hosted (Fontsource), so screens without internet still get them. Space Grotesk is for titles: `font-display`. */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;

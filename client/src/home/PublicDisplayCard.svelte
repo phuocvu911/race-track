@@ -14,7 +14,7 @@
 </script>
 
 <a
-  class="flex flex-col gap-4 pt-3.5 px-3.5 pb-5 bg-white border border-solid border-zinc-200 rounded-2xl"
+  class="flex flex-col gap-4 pt-3.5 px-3.5 pb-5 bg-white border border-solid border-zinc-200 rounded-2xl hover:border-zinc-400"
   {href}
   aria-label="Go to {title}"
 >

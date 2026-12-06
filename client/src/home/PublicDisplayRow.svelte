@@ -13,7 +13,7 @@
 </script>
 
 <a
-  class="flex items-center gap-4 min-h-15 py-0 px-4 border-b border-zinc-100"
+  class="flex items-center gap-4 min-h-15 py-0 px-4 border-b border-zinc-100 hover:bg-zinc-50"
   aria-label="Go to {title}"
   {href}
 >

@@ -42,18 +42,26 @@
 {#if unlockedCount > 0}
   <button
     class="flex items-center gap-2 h-10 px-3 rounded-lg border border-zinc-200 {open
-      ? 'bg-zinc-100'
-      : 'bg-white'} text-zinc-950 font-medium text-sm shadow-xs whitespace-nowrap cursor-pointer"
+      ? 'bg-zinc-100 hover:bg-zinc-200'
+      : 'bg-white hover:bg-zinc-100'} text-zinc-950 font-medium text-sm shadow-xs whitespace-nowrap cursor-pointer"
     type="button"
     popovertarget="lock-menu"
     aria-label="Lock screens, {unlockedCount} unlocked"
   >
     <Lock class="size-4" />
     Lock
-    <ChevronDown class="size-3.5 text-zinc-500 {open ? 'rotate-180' : ''}" />
+    <ChevronDown
+      class="size-3.5 text-zinc-500 transition-transform duration-150 motion-reduce:transition-none {open
+        ? 'rotate-180'
+        : ''}"
+    />
   </button>
+  <!--
+    Opens like shadcn's dropdown: fades in while growing from 95%, out of its corner by the button (top right; the top edge on
+    phones). `starting:` is where it starts from, and `transition-discrete` keeps it on screen while it animates closed.
+  -->
   <div
-    class="peer inset-auto top-header inset-x-0 w-full bg-white border-b border-zinc-200 rounded-b-2xl shadow-xl open:flex flex-col text-zinc-950 md:top-[calc(var(--spacing-header)-0.25rem)] md:left-auto md:right-6 md:w-85 md:p-1.5 md:border md:rounded-xl md:shadow-lg"
+    class="peer inset-auto top-header inset-x-0 w-full bg-white border-b border-zinc-200 rounded-b-2xl shadow-xl open:flex flex-col text-zinc-950 origin-top opacity-0 scale-95 open:opacity-100 open:scale-100 starting:open:opacity-0 starting:open:scale-95 transition-[opacity,scale,display,overlay] transition-discrete duration-150 ease-out motion-reduce:transition-none md:top-[calc(var(--spacing-header)-0.25rem)] md:left-auto md:right-6 md:w-85 md:p-1.5 md:border md:rounded-xl md:shadow-lg md:origin-top-right"
     id="lock-menu"
     popover
     bind:this={menu}
@@ -83,7 +91,7 @@
           >
         </span>
         <button
-          class="h-11 px-4 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-semibold text-sm cursor-pointer md:h-8 md:px-3 md:rounded-md"
+          class="h-11 px-4 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-semibold text-sm cursor-pointer hover:bg-zinc-100 md:h-8 md:px-3 md:rounded-md"
           type="button"
           onclick={() => lockStations([screen.role])}
           aria-label="Lock {name}"
@@ -96,7 +104,7 @@
       class="pt-2.5 px-3 pb-3 border-t border-zinc-100 md:mt-1.5 md:-mx-1.5 md:px-1.5 md:pt-1.5 md:pb-0"
     >
       <button
-        class="flex items-center justify-center gap-2 w-full h-11 rounded-xl bg-zinc-950 text-zinc-50 font-medium text-sm cursor-pointer md:h-10 md:rounded-md md:bg-zinc-900"
+        class="flex items-center justify-center gap-2 w-full h-11 rounded-xl bg-zinc-950 text-zinc-50 font-medium text-sm cursor-pointer hover:bg-zinc-800 md:h-10 md:rounded-md md:bg-zinc-900 md:hover:bg-zinc-800"
         type="button"
         onclick={lockAll}
       >
@@ -107,7 +115,7 @@
   </div>
   <!-- Phone only: dims the page under the open menu and catches the tap that closes it, so it doesn't reach what's underneath. -->
   <div
-    class="hidden peer-open:block fixed inset-x-0 top-header bottom-0 bg-zinc-950/25 md:peer-open:hidden"
+    class="hidden peer-open:block fixed inset-x-0 top-header bottom-0 bg-zinc-950/25 opacity-0 peer-open:opacity-100 starting:peer-open:opacity-0 transition-[opacity,display] transition-discrete duration-150 motion-reduce:transition-none md:peer-open:hidden"
     aria-hidden="true"
   ></div>
 {/if}

@@ -80,7 +80,7 @@
       />
       <button
         type="button"
-        class="size-9 border-0 rounded-lg bg-transparent text-zinc-500 cursor-pointer flex items-center justify-center"
+        class="size-9 border-0 rounded-lg bg-transparent text-zinc-500 cursor-pointer flex items-center justify-center hover:bg-zinc-100 hover:text-zinc-950"
         onclick={() => (showKey = !showKey)}
         aria-label={showKey ? 'Hide key' : 'Show key'}
       >
@@ -109,7 +109,7 @@
   <button
     class={[
       'h-11 rounded-xl text-zinc-50 text-sm flex items-center justify-center gap-2',
-      checking ? 'bg-zinc-600' : 'bg-zinc-950 cursor-pointer',
+      checking ? 'bg-zinc-600' : 'bg-zinc-950 cursor-pointer hover:bg-zinc-800',
     ]}
     type="submit"
     aria-disabled={checking}

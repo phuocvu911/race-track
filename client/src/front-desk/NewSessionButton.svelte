@@ -27,7 +27,7 @@
 
 <!-- Phone and tablet: a compact "New" at the start of the session strip. Desktop: full width on top of the list. -->
 <button
-  class="flex-none flex items-center justify-center gap-1.5 h-13 px-3.5 whitespace-nowrap md:h-15 lg:order-1 lg:w-full lg:h-13 rounded-xl border-[1.5px] border-dashed border-zinc-300 bg-transparent text-zinc-700 text-sm font-semibold cursor-pointer aria-disabled:opacity-60 aria-disabled:cursor-wait disabled:opacity-50 disabled:cursor-not-allowed"
+  class="flex-none flex items-center justify-center gap-1.5 h-13 px-3.5 whitespace-nowrap md:h-15 lg:order-1 lg:w-full lg:h-13 rounded-xl border-[1.5px] border-dashed border-zinc-300 bg-transparent text-zinc-700 text-sm font-semibold cursor-pointer enabled:hover:border-zinc-400 enabled:hover:bg-zinc-50 aria-disabled:opacity-60 aria-disabled:cursor-wait disabled:opacity-50 disabled:cursor-not-allowed"
   type="button"
   onclick={createSession}
   disabled={!canSend()}

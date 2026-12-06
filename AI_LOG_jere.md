@@ -817,3 +817,15 @@
 - **Asked:** for a smooth animation when the header's connection bar comes and goes.
 - **Kept:** the bar sliding down from under the header and back up a little quicker, with no motion when reduced motion is on.
 - **Changed or rejected:** nothing.
+
+## 137. Hover states everywhere
+
+- **Asked:** whether a global button animation would be nicer than adding one per button, then to add it and give the buttons without a hover state one, following our existing styles and shadcn.
+- **Kept:** one base rule that eases colour changes on every link and button (menu items opt out), and hover states for the header Lock buttons, New session, the unlock card, Undo and the Home cards.
+- **Changed or rejected:** nothing.
+
+## 138. Lock menu opens with motion
+
+- **Asked:** for the lock menu's arrow to turn smoothly and for the menu to grow out of the top right corner instead of just appearing.
+- **Kept:** the arrow rotating as the menu opens, and the menu fading in from 95% out of its corner like shadcn's dropdown (from the top edge on phones), with the phone backdrop fading too.
+- **Changed or rejected:** I made the arrow turn faster than AI's first 200 ms, settling on 150 ms after trying 100 ms.

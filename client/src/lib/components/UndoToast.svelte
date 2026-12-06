@@ -101,7 +101,7 @@
       </span>
       {#if onundo}
         <button
-          class="h-11 px-4 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-medium text-sm cursor-pointer md:h-9 md:px-3 md:rounded-md md:text-sm"
+          class="h-11 px-4 rounded-lg border border-zinc-200 bg-white text-zinc-950 font-medium text-sm cursor-pointer hover:bg-zinc-100 md:h-9 md:px-3 md:rounded-md md:text-sm"
           type="button"
           onpointerdown={onundopointerdown}
           onclick={onundo}

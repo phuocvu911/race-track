@@ -96,7 +96,7 @@
   <div class="p-1">
     {#each options as option (option)}
       <button
-        class="flex items-center gap-2.5 w-full h-9 px-2 rounded-md text-sm font-medium text-left cursor-pointer outline-none hover:bg-zinc-100 focus-visible:bg-zinc-100 aria-selected:bg-zinc-100"
+        class="flex items-center gap-2.5 w-full h-9 px-2 rounded-md text-sm font-medium text-left cursor-pointer outline-none transition-none hover:bg-zinc-100 focus-visible:bg-zinc-100 aria-selected:bg-zinc-100"
         type="button"
         role="option"
         aria-selected={option === selected}
@@ -133,7 +133,7 @@
     <div class="px-1 pb-1">
       {#each swaps as swap (swap.car)}
         <button
-          class="flex items-center gap-2.5 w-full h-9 px-2 rounded-md text-sm font-medium text-left cursor-pointer outline-none hover:bg-zinc-100 focus-visible:bg-zinc-100"
+          class="flex items-center gap-2.5 w-full h-9 px-2 rounded-md text-sm font-medium text-left cursor-pointer outline-none transition-none hover:bg-zinc-100 focus-visible:bg-zinc-100"
           type="button"
           role="option"
           aria-selected="false"
