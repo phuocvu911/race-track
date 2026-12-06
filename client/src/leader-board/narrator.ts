@@ -154,7 +154,7 @@ export function narrationForState(
 
   if (!previousSession && session) {
     return {
-      text: `Race start. ${session.label || 'The race'} is underway. ${flagAnnouncement(state.mode)}`,
+      text: `Race start. ${session.label || 'The race'} is underway. Green flag.`,
       urgent: true,
     }
   }
