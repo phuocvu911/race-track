@@ -1,6 +1,15 @@
 import { SlidersHorizontal, Timer, UserPlus } from '@lucide/svelte'
 import type { Component } from 'svelte'
-import type { StaffRole } from './socket.svelte.js'
+
+/** The staff stations by their URL path, in display order. */
+export const STAFF_ROLES = [
+  'front-desk',
+  'race-control',
+  'lap-line-tracker',
+] as const
+
+/** The roles that need an access key. */
+export type StaffRole = (typeof STAFF_ROLES)[number]
 
 /** Display names for the staff stations. */
 export const STATION_NAMES: Record<StaffRole, string> = {
@@ -15,6 +24,3 @@ export const STATION_ICONS: Record<StaffRole, Component> = {
   'race-control': SlidersHorizontal,
   'lap-line-tracker': Timer,
 }
-
-/** Every staff role, in display order. `Object.keys` types its result as `string[]`; this record's keys are exactly the staff roles. */
-export const STAFF_ROLES = Object.keys(STATION_NAMES) as StaffRole[]

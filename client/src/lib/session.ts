@@ -1,4 +1,4 @@
-import type { StaffRole } from './socket.svelte.js'
+import type { StaffRole } from './stations.js'
 import { STAFF_ROLES } from './stations.js'
 
 /** How long a saved key stays valid without use. */

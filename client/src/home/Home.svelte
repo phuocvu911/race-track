@@ -1,77 +1,46 @@
 <script lang="ts">
-  import {
-    Flag,
-    Hourglass,
-    List,
-    Lock,
-    Maximize,
-    Monitor,
-    SlidersHorizontal,
-    Timer,
-    UserPlus,
-    Users,
-  } from '@lucide/svelte'
+  import { Lock, Maximize, Monitor } from '@lucide/svelte'
   import type { ComponentProps } from 'svelte'
 
   import Header from '../lib/components/header/Header.svelte'
-  import { DISPLAY_NAMES } from '../lib/displays.js'
+  import {
+    DISPLAY_ICONS,
+    DISPLAY_NAMES,
+    DISPLAYS,
+    type Display,
+  } from '../lib/displays.js'
+  import type { StaffRole } from '../lib/stations.js'
+  import { STAFF_ROLES, STATION_ICONS, STATION_NAMES } from '../lib/stations.js'
   import PublicDisplayCard from './PublicDisplayCard.svelte'
   import PublicDisplayRow from './PublicDisplayRow.svelte'
   import StaffScreenCard from './StaffScreenCard.svelte'
 
   type StaffScreen = ComponentProps<typeof StaffScreenCard>
-  type PublicDisplay = ComponentProps<typeof PublicDisplayRow>
 
-  const staffScreens: StaffScreen[] = [
-    {
-      title: 'Front Desk',
-      href: '/front-desk',
-      icon: UserPlus,
+  const stationText: Record<
+    StaffRole,
+    Pick<StaffScreen, 'desc' | 'persona'>
+  > = {
+    'front-desk': {
       desc: 'Set up sessions and register drivers.',
       persona: 'Receptionist',
     },
-    {
-      title: 'Race Control',
-      href: '/race-control',
-      icon: SlidersHorizontal,
+    'race-control': {
       desc: 'Start races and set the flag.',
       persona: 'Safety Official',
     },
-    {
-      title: 'Lap-line Tracker',
-      href: '/lap-line-tracker',
-      icon: Timer,
+    'lap-line-tracker': {
       desc: 'Tap each car as it passes the line.',
-      persona: 'Lap-Line Observer',
+      persona: 'Lap-line Observer',
     },
-  ]
+  }
 
-  const publicDisplays: PublicDisplay[] = [
-    {
-      title: DISPLAY_NAMES['leader-board'],
-      href: '/leader-board',
-      icon: List,
-      desc: 'Fastest laps, live.',
-    },
-    {
-      title: DISPLAY_NAMES['next-race'],
-      href: '/next-race',
-      icon: Users,
-      desc: 'Who drives which car next.',
-    },
-    {
-      title: DISPLAY_NAMES['race-countdown'],
-      href: '/race-countdown',
-      icon: Hourglass,
-      desc: 'Time left in the race.',
-    },
-    {
-      title: DISPLAY_NAMES['race-flags'],
-      href: '/race-flags',
-      icon: Flag,
-      desc: 'The current race flag.',
-    },
-  ]
+  const displayDescs: Record<Display, string> = {
+    'leader-board': 'Fastest laps, live.',
+    'next-race': 'Who drives which car next.',
+    'race-countdown': 'Time left in the race.',
+    'race-flags': 'The current race flag.',
+  }
 </script>
 
 <Header />
@@ -98,8 +67,13 @@
       </span>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      {#each staffScreens as screen}
-        <StaffScreenCard {...screen} />
+      {#each STAFF_ROLES as role}
+        <StaffScreenCard
+          title={STATION_NAMES[role]}
+          href="/{role}"
+          icon={STATION_ICONS[role]}
+          {...stationText[role]}
+        />
       {/each}
     </div>
   </section>
@@ -120,15 +94,24 @@
       </span>
     </div>
     <div class="hidden md:grid grid-cols-1 md:grid-cols-4 gap-5">
-      {#each publicDisplays as display}
-        <PublicDisplayCard {...display} />
+      {#each DISPLAYS as display}
+        <PublicDisplayCard
+          title={DISPLAY_NAMES[display]}
+          href="/{display}"
+          desc={displayDescs[display]}
+        />
       {/each}
     </div>
     <div
       class="md:hidden bg-white border border-zinc-200 rounded-2xl overflow-hidden flex flex-col"
     >
-      {#each publicDisplays as display}
-        <PublicDisplayRow {...display} />
+      {#each DISPLAYS as display}
+        <PublicDisplayRow
+          title={DISPLAY_NAMES[display]}
+          href="/{display}"
+          icon={DISPLAY_ICONS[display]}
+          desc={displayDescs[display]}
+        />
       {/each}
     </div>
   </section>

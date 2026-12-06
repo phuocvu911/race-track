@@ -2,7 +2,7 @@
   import { ChevronDown, Lock } from '@lucide/svelte'
   import { clock } from '../../clock.svelte.js'
   import { clearKey, unlockedStations } from '../../session.js'
-  import type { StaffRole } from '../../socket.svelte.js'
+  import type { StaffRole } from '../../stations.js'
   import { STATION_ICONS, STATION_NAMES } from '../../stations.js'
   import UndoToast from '../UndoToast.svelte'
 

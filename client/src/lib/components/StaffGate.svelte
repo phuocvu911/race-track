@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
-  import { race, type StaffRole, unlock } from '../socket.svelte.js'
+  import { race, unlock } from '../socket.svelte.js'
+  import type { StaffRole } from '../stations.js'
   import { STATION_NAMES } from '../stations.js'
   import UnlockCard from './UnlockCard.svelte'
 

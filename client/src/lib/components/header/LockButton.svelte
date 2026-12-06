@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Lock } from '@lucide/svelte'
-  import { lock, type StaffRole } from '../../socket.svelte.js'
+  import { lock } from '../../socket.svelte.js'
+  import type { StaffRole } from '../../stations.js'
   import { STATION_NAMES } from '../../stations.js'
 
   interface Props {

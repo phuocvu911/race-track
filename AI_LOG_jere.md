@@ -691,3 +691,9 @@
 - **Asked:** to switch Home's leftover gray and neutral colours to zinc, like the other pages.
 - **Kept:** every gray and neutral class swapped for zinc at the same shade, and the icon's stroke colour turned into a text colour.
 - **Changed or rejected:** nothing.
+
+## 116. Home cards from the station and display lookups
+
+- **Asked:** to build Home's staff and display cards from the shared name and icon lookups instead of writing them out.
+- **Kept:** the cards looping over `as const` lists of the stations and displays that their types now come from, with descriptions and personas kept in Home.
+- **Changed or rejected:** I dropped the key AI put on the loop, since the list never changes.

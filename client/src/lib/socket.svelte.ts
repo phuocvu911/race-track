@@ -1,5 +1,6 @@
 import { io, type Socket } from 'socket.io-client'
 import { clearKey, loadKey, saveKey } from './session.js'
+import type { StaffRole } from './stations.js'
 import type {
   Ack,
   ClientToServerEvents,
@@ -8,10 +9,7 @@ import type {
 } from './types.js'
 
 /** Who this page connects as, sent in the handshake's `auth`. `public` needs no key; the others need their own access key. */
-export type Role = 'public' | 'race-control' | 'front-desk' | 'lap-line-tracker'
-
-/** The roles that need an access key: every role except `public`. */
-export type StaffRole = Exclude<Role, 'public'>
+export type Role = 'public' | StaffRole
 
 /** The status of this page's socket connection. */
 export type Connection =

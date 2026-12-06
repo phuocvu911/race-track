@@ -1,7 +1,8 @@
 <script lang="ts">
   import Header from '../lib/components/header/Header.svelte'
   import StaffGate from '../lib/components/StaffGate.svelte'
-  import { race, type StaffRole } from '../lib/socket.svelte.js'
+  import { race } from '../lib/socket.svelte.js'
+  import type { StaffRole } from '../lib/stations.js'
   import DriverList from './DriverList.svelte'
   import ModeControls from './ModeControls.svelte'
   import NoSessions from './NoSessions.svelte'
