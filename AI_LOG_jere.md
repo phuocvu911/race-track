@@ -769,3 +769,9 @@
 - **Asked:** to stop the unlock card flashing on a station page before its saved key is accepted.
 - **Kept:** a state for "trying the saved key" that shows an empty page instead of the unlock card, rather than waiting a fixed time.
 - **Changed or rejected:** I kept the loading state empty for now instead of a skeleton.
+
+## 129. Idle station pages lock themselves
+
+- **Asked:** to make an open station page lock itself when its key expires, instead of only on the next load.
+- **Kept:** the page keeping its own expiry time, restarted by unlocking and by each tap or key press, and locking once it passes.
+- **Changed or rejected:** I dropped the last-minute "Stay unlocked" prompt from the design, since with inactivity it would rarely be seen.

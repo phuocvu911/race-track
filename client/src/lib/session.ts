@@ -2,7 +2,7 @@ import type { StaffRole } from './stations.js'
 import { STAFF_ROLES } from './stations.js'
 
 /** How long a saved key stays valid without use. */
-const KEY_TTL_MS = 30 * 60_000
+export const KEY_TTL_MS = 30 * 60_000
 
 /** What's stored for each unlocked station. */
 type SavedKey = { key: string; expiresAt: number }
@@ -23,21 +23,20 @@ function isSavedKey(data: unknown): data is SavedKey {
   )
 }
 
-/** Remembers an accepted key for this tab until it expires; returns when that is. */
-export function saveKey(role: StaffRole, key: string): number {
+/** Remembers an accepted key for this tab until it expires. */
+export function saveKey(role: StaffRole, key: string): void {
   const saved: SavedKey = { key, expiresAt: Date.now() + KEY_TTL_MS }
   try {
     sessionStorage.setItem(storageKey(role), JSON.stringify(saved))
   } catch {
     // Storage unavailable (full, disabled or private mode): the key just isn't remembered.
   }
-  return saved.expiresAt
 }
 
-/** Restarts the station's time to expiry after it's used; returns the new expiry, or `null` if the key is gone or has expired. */
-export function touchKey(role: StaffRole): number | null {
+/** Restarts the station's time to expiry after it's used; does nothing if the key is gone or has expired. */
+export function touchKey(role: StaffRole): void {
   const saved = loadSaved(role)
-  return saved === null ? null : saveKey(role, saved.key)
+  if (saved !== null) saveKey(role, saved.key)
 }
 
 /** The saved entry for this station, or `null` if there's none, it's expired or it's unreadable; bad entries are removed. */
