@@ -685,3 +685,9 @@
 - **Asked:** to animate a driver's card when the Front Desk moves or swaps their car.
 - **Kept:** the card lifts and glides to its new car over the open bays, swapped cards cross, and the car number blurs over mid-way.
 - **Changed or rejected:** I had cards pop in and out like the "Connection lost" card when drivers are added or removed, sharing one pop transition.
+
+## 115. Home zinc palette
+
+- **Asked:** to switch Home's leftover gray and neutral colours to zinc, like the other pages.
+- **Kept:** every gray and neutral class swapped for zinc at the same shade, and the icon's stroke colour turned into a text colour.
+- **Changed or rejected:** nothing.

@@ -80,19 +80,19 @@
     <h1 class="m-0 font-semibold text-5xl tracking-tight text-balance">
       Where are you working today?
     </h1>
-    <p class="m-0 max-w-2xl text-lg text-gray-600 text-pretty">
+    <p class="m-0 max-w-2xl text-lg text-zinc-600 text-pretty">
       Choose what this device shows.
     </p>
   </section>
   <section class="flex flex-col gap-5" aria-labelledby="staff-h">
     <div class="flex items-baseline justify-between gap-4 flex-wrap">
       <h2
-        class="m-0 text-base font-semibold uppercase tracking-widest text-gray-600"
+        class="m-0 text-base font-semibold uppercase tracking-widest text-zinc-600"
       >
         Staff screens
       </h2>
 
-      <span class="flex items-center gap-1.5 text-sm text-gray-600">
+      <span class="flex items-center gap-1.5 text-sm text-zinc-600">
         <Lock class="size-4" />
         Access key required
       </span>
@@ -106,15 +106,15 @@
   <section class="flex flex-col gap-5">
     <div class="flex align-baseline justify-between gap-4 flex-wrap">
       <h2
-        class="m-0 text-base font-semibold uppercase tracking-widest text-gray-600"
+        class="m-0 text-base font-semibold uppercase tracking-widest text-zinc-600"
       >
         Public displays
       </h2>
-      <span class="hidden md:flex items-center gap-1.5 text-sm text-gray-600">
+      <span class="hidden md:flex items-center gap-1.5 text-sm text-zinc-600">
         <Maximize class="size-4" />
         Open on a smart display, then press Full screen
       </span>
-      <span class="md:hidden flex items-center gap-1.5 text-sm text-gray-600">
+      <span class="md:hidden flex items-center gap-1.5 text-sm text-zinc-600">
         <Monitor class="size-4" />
         For the big screens
       </span>
@@ -125,7 +125,7 @@
       {/each}
     </div>
     <div
-      class="md:hidden bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col"
+      class="md:hidden bg-white border border-zinc-200 rounded-2xl overflow-hidden flex flex-col"
     >
       {#each publicDisplays as display}
         <PublicDisplayRow {...display} />

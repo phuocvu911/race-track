@@ -14,26 +14,26 @@
 </script>
 
 <a
-  class="flex flex-col gap-5 pt-6 px-6 pb-5 bg-white border border-solid border-gray-200 rounded-2xl box-border"
+  class="flex flex-col gap-5 pt-6 px-6 pb-5 bg-white border border-solid border-zinc-200 rounded-2xl box-border"
   {href}
   aria-label="Go to {title}"
 >
   <span class="flex flex-col gap-3 flex-1">
     <span class="flex items-center gap-3.5">
       <span
-        class="w-11 h-11 rounded-xl bg-gray-100 flex items-center justify-center flex-none"
+        class="w-11 h-11 rounded-xl bg-zinc-100 flex items-center justify-center flex-none"
         aria-hidden="true"
       >
-        <Icon class="size-6 stroke-neutral-900" />
+        <Icon class="size-6 text-zinc-900" />
       </span>
       <span class="flex flex-col gap-0.5">
         <span class="text-xl font-semibold">{title}</span>
-        <span class="text-sm text-gray-600">{persona}</span>
+        <span class="text-sm text-zinc-600">{persona}</span>
       </span>
     </span>
-    <span class="text-base text-gray-600 text-pretty">{desc}</span>
+    <span class="text-base text-zinc-600 text-pretty">{desc}</span>
     <span
-      class="pt-3.5 border-t border-solid border-gray-100 flex items-center gap-2 text-sm text-gray-600 mt-auto"
+      class="pt-3.5 border-t border-solid border-zinc-100 flex items-center gap-2 text-sm text-zinc-600 mt-auto"
     >
       <Lock class="size-3.5" />
       Locked
