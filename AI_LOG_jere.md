@@ -757,3 +757,9 @@
 - **Asked:** to make the header's race status fit a 320px phone with the indicator, session name and clock.
 - **Kept:** a short phone version that drops the flag word and "No race running" while screen readers still hear the full line, the clock never shrinking, and no more "Back to the pits" in the header.
 - **Changed or rejected:** nothing.
+
+## 127. Staff keys expire after inactivity
+
+- **Asked:** to make an unlocked station lock after 30 minutes of inactivity instead of 30 minutes after unlocking.
+- **Kept:** every tap or key press on a station restarting its 30 minutes.
+- **Changed or rejected:** AI also wanted to count mouse-wheel scrolling, which I dropped, and I questioned its 30-second throttle, so we removed it along with the extra `pagehide` save it needed.
