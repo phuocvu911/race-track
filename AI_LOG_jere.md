@@ -805,3 +805,9 @@
 - **Asked:** to apply the new design's offline darkening to the Leaderboard and Next Race.
 - **Kept:** the content going grey at half opacity after 2 seconds offline while the footer keeps saying "Reconnecting…", the "Connection lost" card staying bright on top after 8 seconds, no more "Offline" word, and the Race Countdown waiting out the same 2 seconds before it pulses.
 - **Changed or rejected:** AI read the design as dropping the "Connection lost" card and removed it; I updated the design to keep it, and AI brought it back.
+
+## 135. Design fonts
+
+- **Asked:** how to switch the app to Inter and the design's other fonts, then to add them and tag the titles that need them.
+- **Kept:** the three fonts self-hosted from npm so screens without internet still get them, Inter as the default, JetBrains Mono through the existing `font-mono`, and a new `font-display` (Space Grotesk) on the titles and big words where the design uses it.
+- **Changed or rejected:** nothing.

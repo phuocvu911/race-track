@@ -16,7 +16,7 @@
   {#if ended}
     <p class="text-sm font-semibold text-zinc-600">{ended.label} has ended.</p>
   {/if}
-  <h1 class="text-2xl font-semibold">No upcoming sessions</h1>
+  <h1 class="font-display text-2xl font-semibold">No upcoming sessions</h1>
   <p class="max-w-105 text-sm leading-normal text-zinc-500">
     Sessions are created at Front Desk. The next one shows up here as soon as it
     exists.

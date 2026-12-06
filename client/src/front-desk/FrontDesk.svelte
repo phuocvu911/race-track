@@ -180,7 +180,9 @@
           <div
             class="bg-white border border-zinc-200 rounded-2xl shadow-xs py-16 px-8 flex flex-col items-center gap-2 text-center"
           >
-            <span class="text-2xl font-semibold">No Upcoming sessions</span>
+            <span class="font-display text-2xl font-semibold"
+              >No Upcoming sessions</span
+            >
             <span class="text-sm text-zinc-500">
               Create a session to start adding drivers.
             </span>

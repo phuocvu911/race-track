@@ -64,7 +64,7 @@
     </span>
     <h1
       id="{id}-title"
-      class="mt-1 mb-3 text-3xl font-semibold tracking-tight md:mt-1.5 md:mb-0 md:text-5xl"
+      class="mt-1 mb-3 font-display text-3xl font-semibold tracking-tight md:mt-1.5 md:mb-0 md:text-5xl"
     >
       {session.label}
     </h1>

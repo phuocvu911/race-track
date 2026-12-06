@@ -2,7 +2,7 @@ import { clock } from './clock.svelte.js'
 import { race } from './socket.svelte.js'
 
 /** What the race clock shows when there's no race to time. */
-export const NO_TIME = '--:--'
+export const NO_TIME = '––:––'
 
 /** A duration as "mm:ss", or "h:mm:ss" from an hour up, rounded up to the second, never below "00:00". */
 export function formatTime(ms: number): string {

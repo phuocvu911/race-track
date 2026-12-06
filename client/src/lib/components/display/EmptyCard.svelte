@@ -23,6 +23,8 @@
   {#if offline}
     <WifiOff class="size-16 text-zinc-500" />
   {/if}
-  <span class="text-[3.5rem] font-semibold tracking-[-0.02em]">{title}</span>
+  <span class="font-display text-[3.5rem] font-semibold tracking-[-0.02em]"
+    >{title}</span
+  >
   <span class="text-[1.75rem] text-zinc-400">{body}</span>
 </section>

@@ -117,7 +117,9 @@
 >
   <div class="flex items-start justify-between gap-3">
     <div class="flex flex-col gap-0.5">
-      <h1 class="text-xl font-semibold md:text-2xl">{session.label}</h1>
+      <h1 class="font-display text-xl font-semibold md:text-2xl">
+        {session.label}
+      </h1>
       <span class="text-sm text-zinc-500">
         {session.drivers.length}
         of

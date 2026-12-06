@@ -44,7 +44,7 @@
     >
       <h1
         id="{id}-title"
-        class="text-3xl font-semibold tracking-tight md:text-4xl"
+        class="font-display text-3xl font-semibold tracking-tight md:text-4xl"
       >
         Race finished
       </h1>

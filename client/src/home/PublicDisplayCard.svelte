@@ -25,7 +25,9 @@
     <Preview />
   </span>
   <span class="py-0 px-1.5 flex flex-col gap-1">
-    <span class="text-xl font-semibold flex items-center justify-between gap-2">
+    <span
+      class="font-display text-xl font-semibold flex items-center justify-between gap-2"
+    >
       {title}
       <ArrowRight
         class="flex-none text-zinc-500 text-base size-4"

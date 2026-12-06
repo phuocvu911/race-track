@@ -21,7 +21,7 @@
     <Skeleton class="w-115 h-20 rounded-2xl" />
   {:else}
     <h1
-      class="text-[5rem] font-semibold leading-none tracking-[-0.02em] truncate"
+      class="font-display text-[5rem] font-semibold leading-none tracking-[-0.02em] truncate"
     >
       {title}
     </h1>

@@ -45,7 +45,7 @@
   {/if}
   <span
     class={[
-      'relative text-2xl font-bold leading-tight md:text-3xl',
+      'relative font-display text-2xl font-bold leading-tight md:text-3xl',
       mode === 'finished' &&
         'inline-flex -mb-1 -ml-2.5 pt-0.5 px-2.5 pb-1 rounded-lg bg-zinc-950',
     ]}

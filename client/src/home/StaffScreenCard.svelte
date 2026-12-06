@@ -35,7 +35,7 @@
         <Icon class="size-6" />
       </span>
       <span class="flex flex-col gap-0.5">
-        <span class="text-xl font-semibold">{title}</span>
+        <span class="font-display text-xl font-semibold">{title}</span>
         <span class="text-sm text-zinc-600">{persona}</span>
       </span>
     </span>

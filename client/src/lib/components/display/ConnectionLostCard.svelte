@@ -23,7 +23,7 @@
     role="status"
   >
     <WifiOff class="size-14 text-zinc-400" />
-    <span class="text-[3.25rem] font-semibold tracking-[-0.02em]">
+    <span class="font-display text-[3.25rem] font-semibold tracking-[-0.02em]">
       Connection lost
     </span>
     <span class="text-[1.75rem] text-zinc-400">{message}</span>

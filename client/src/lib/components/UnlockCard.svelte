@@ -49,7 +49,7 @@
       <Lock class="size-4" />
     </span>
     <div class="flex flex-col gap-0.5">
-      <h1 class="text-2xl font-semibold">Unlock {station}</h1>
+      <h1 class="font-display text-2xl font-semibold">Unlock {station}</h1>
       <p class="text-sm text-zinc-500">Enter the access key to continue.</p>
     </div>
   </div>

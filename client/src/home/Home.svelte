@@ -58,7 +58,9 @@
 <Header />
 <main class="max-w-300 m-auto pt-14 px-8 pb-20 flex flex-col gap-14">
   <section class="flex flex-col gap-3">
-    <h1 class="m-0 font-semibold text-5xl tracking-tight text-balance">
+    <h1
+      class="m-0 font-display font-semibold text-5xl tracking-tight text-balance"
+    >
       Where are you working today?
     </h1>
     <p class="m-0 max-w-2xl text-lg text-zinc-600 text-pretty">

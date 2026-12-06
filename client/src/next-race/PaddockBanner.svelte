@@ -14,7 +14,7 @@
   role="status"
 >
   <ArrowRight class="size-10 shrink-0" strokeWidth={2.2} />
-  <span class="text-[2.75rem] font-semibold tracking-[-0.01em]">
+  <span class="font-display text-[2.75rem] font-semibold tracking-[-0.01em]">
     Please proceed to the paddock
   </span>
 </div>

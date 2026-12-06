@@ -14,7 +14,7 @@
 <!-- The cells of one row: the <li> around them is in Standings, where `animate:flip` has to sit. -->
 <span
   class={[
-    'text-[2.5rem] font-bold',
+    'font-display text-[2.5rem] font-bold',
     position === null
       ? 'text-zinc-600'
       : position === 1

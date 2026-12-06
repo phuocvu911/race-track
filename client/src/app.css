@@ -1,6 +1,14 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/space-grotesk";
 
 @theme {
+  /* Self-hosted (Fontsource), so screens without internet still get them. Space Grotesk is for titles: `font-display`. */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, sans-serif;
+
   /* Height of the sticky page header; anything placed under it (like the lock menu) uses `top-header`. */
   --spacing-header: 4.1875rem;
 

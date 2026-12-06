@@ -22,7 +22,7 @@
     <Checkers across={4} />
   {/if}
   <span
-    class="relative font-bold uppercase tracking-[0.06em] leading-none text-[6.5cqw] {LABEL[
+    class="relative font-display font-bold uppercase tracking-[0.06em] leading-none text-[6.5cqw] {LABEL[
       mode
     ]}"
     >{FLAGS[mode].name}</span
