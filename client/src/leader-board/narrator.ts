@@ -45,7 +45,7 @@ function winnerAnnouncement(session: Session): string {
     (driver) => driver.fastestLapMs !== null,
   )
   if (!winner || winner.fastestLapMs === null) return ''
-  return ` The winner is ${winner.name}, in car ${winner.carNumber}, with a ${spokenLapTime(winner.fastestLapMs)}.`
+  return ` The winner is ${winner.name}, in car ${winner.carNumber}, with a lap of ${spokenLapTime(winner.fastestLapMs)}.`
 }
 
 function rankingAnnouncement(
