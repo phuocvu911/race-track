@@ -829,3 +829,9 @@
 - **Asked:** for the lock menu's arrow to turn smoothly and for the menu to grow out of the top right corner instead of just appearing.
 - **Kept:** the arrow rotating as the menu opens, and the menu fading in from 95% out of its corner like shadcn's dropdown (from the top edge on phones), with the phone backdrop fading too.
 - **Changed or rejected:** I made the arrow turn faster than AI's first 200 ms, settling on 150 ms after trying 100 ms.
+
+## 139. Lap-line flag band
+
+- **Asked:** to build the Lap-line Tracker's new flag band from the design.
+- **Kept:** a slim band with the current flag's colour and word above the tiles (chequered with a "Finish" tag at the end, grey offline).
+- **Changed or rejected:** AI also took the flag dot and word out of the header line and replaced the heading row with the band, as the design does; I kept the header and the heading row as they were and had the band show all the time on top.

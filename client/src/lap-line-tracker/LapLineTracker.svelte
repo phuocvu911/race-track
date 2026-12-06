@@ -5,6 +5,7 @@
   import type { StaffRole } from '../lib/stations.js'
   import type { SessionStatus } from '../lib/types.js'
   import CarGrid from './CarGrid.svelte'
+  import FlagBand from './FlagBand.svelte'
   import LastTapBar from './LastTapBar.svelte'
   import NoRaceMessage from './NoRaceMessage.svelte'
   import NoSessions from './NoSessions.svelte'
@@ -46,6 +47,10 @@
     <main
       class="flex-1 min-h-0 w-full max-w-480 mx-auto flex flex-col gap-2.5 px-4 pt-3 pb-4 md:gap-3.5 md:px-8 md:pt-5 md:pb-6 lg:gap-4 lg:pt-6 lg:pb-8"
     >
+      <!-- The race flag is always on top, so the observer always knows the track's state; Danger between races. -->
+      {#if race.state}
+        <FlagBand />
+      {/if}
       {#if session && heading}
         <div class="flex items-baseline justify-between gap-3">
           <h1
