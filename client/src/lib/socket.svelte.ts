@@ -30,6 +30,8 @@ export const race = $state<{
   disconnectedAt: number | null
   /** What the page's socket is connected as; a staff role only once the server has accepted its key. */
   role: Role
+  /** The station whose saved key is being tried on page load, so it isn't shown as locked meanwhile. */
+  unlocking: StaffRole | null
 }>({
   state: null,
   updatedAt: null,
@@ -37,6 +39,7 @@ export const race = $state<{
   reconnectedAt: null,
   disconnectedAt: null,
   role: 'public',
+  unlocking: null,
 })
 
 /** How long a first connection may keep failing before it counts as unreachable. */
@@ -149,7 +152,12 @@ export function connect(role: Role) {
   adopt(create('public'), 'public')
   if (role !== 'public') {
     const saved = loadKey(role)
-    if (saved !== null) unlock(role, saved)
+    if (saved !== null) {
+      race.unlocking = role
+      unlock(role, saved).then(() => {
+        race.unlocking = null
+      })
+    }
   }
 }
 

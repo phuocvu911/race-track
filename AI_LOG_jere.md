@@ -763,3 +763,9 @@
 - **Asked:** to make an unlocked station lock after 30 minutes of inactivity instead of 30 minutes after unlocking.
 - **Kept:** every tap or key press on a station restarting its 30 minutes.
 - **Changed or rejected:** AI also wanted to count mouse-wheel scrolling, which I dropped, and I questioned its 30-second throttle, so we removed it along with the extra `pagehide` save it needed.
+
+## 128. No unlock card flash on reload
+
+- **Asked:** to stop the unlock card flashing on a station page before its saved key is accepted.
+- **Kept:** a state for "trying the saved key" that shows an empty page instead of the unlock card, rather than waiting a fixed time.
+- **Changed or rejected:** I kept the loading state empty for now instead of a skeleton.

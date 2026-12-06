@@ -23,6 +23,8 @@
 
 {#if race.role === role}
   {@render children()}
+{:else if race.unlocking === role}
+  <main class="flex-1"></main>
 {:else}
   <main class="flex-1 flex items-center justify-center px-4 pb-16">
     <UnlockCard
