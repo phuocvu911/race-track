@@ -733,3 +733,9 @@
 - **Asked:** to swap the lock menu's pixel values for Tailwind classes, rounding radii up and text to the closest size.
 - **Kept:** `rounded-xl` for the 10px corners, `text-xs` for the small text, the default size for the 15px name, and `shadow-xl` as the closest shadow.
 - **Changed or rejected:** nothing.
+
+## 123. Spinning reconnect icon
+
+- **Asked:** to make the status bar's retry icon spin while reconnecting.
+- **Kept:** a `spin` flag on the reconnecting and can't-reach bars that spins the icon, and keeps it still with reduced motion.
+- **Changed or rejected:** I swapped the spinning arrow for the loader circle the public displays use.

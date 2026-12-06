@@ -4,13 +4,15 @@
 </script>
 
 <script lang="ts">
-  import { Check, RotateCw, WifiOff } from '@lucide/svelte'
+  import { Check, LoaderCircle, WifiOff } from '@lucide/svelte'
   import type { Component } from 'svelte'
   import { clock } from '../../clock.svelte.js'
   import { type Connection, race } from '../../socket.svelte.js'
 
   type Bar = {
     icon: Component<{ class?: string }>
+    /** Spins the icon while it's retrying. */
+    spin?: boolean
     title: string
     titleShort?: string
     message: string
@@ -31,7 +33,8 @@
     connected: null,
     denied: null,
     reconnecting: {
-      icon: RotateCw,
+      icon: LoaderCircle,
+      spin: true,
       title: 'Reconnecting…',
       message: 'Race info may be out of date.',
       messageShort: 'Info may be out of date.',
@@ -42,7 +45,8 @@
       tone: 'dark',
     },
     unreachable: {
-      icon: RotateCw,
+      icon: LoaderCircle,
+      spin: true,
       title: "Can't reach the race server.",
       titleShort: "Can't reach the server.",
       message: 'Retrying…',
@@ -93,7 +97,11 @@
       id={STATUS_BAR_ID}
       class="h-9 flex items-center gap-2 pr-2 pl-6 {tone.bar} text-zinc-50 text-sm shadow-[0_4px_12px_rgba(0,0,0,0.15)] whitespace-nowrap"
     >
-      <bar.icon class="size-3.5" />
+      <bar.icon
+        class="size-3.5 {bar.spin
+          ? 'animate-spin motion-reduce:animate-none'
+          : ''}"
+      />
       <b class="font-semibold">
         <span class="sm:hidden">{bar.titleShort ?? bar.title}</span>
         <span class="hidden sm:inline">{bar.title}</span>
