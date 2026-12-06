@@ -121,9 +121,4 @@
       Unlock
     {/if}
   </button>
-  <p
-    class="pt-4 border-t border-zinc-100 text-sm/normal text-zinc-500 text-balance text-center"
-  >
-    Locks automatically after 30 minutes without use.
-  </p>
 </form>
