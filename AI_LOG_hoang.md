@@ -39,5 +39,11 @@ Been doing race-track for a while then AI log requirement comes into force.
 ## 6. AI narrator implementation
 
 - **Asked:** implement AI narrator to fit new Svelte front-end.
-- **Kept:** ...
+- **Kept:** kept
+- **Changed or rejected:** no change
+
+## 7. AI narrator implementation
+
+- **Asked:** testing for data-race condition (not refering to our racetrack), make sure the new narrator feat dont conflict with the current code
+- **Kept:** test conplete, no race found
 - **Changed or rejected:** ...
