@@ -1,10 +1,18 @@
 # Beachside Racetrack
 
-A real-time race operations MVP built with Node.js, Express, Socket.IO, and browser-native JavaScript. Race data is saved locally in `data/race-state.json`(or can be SQLite but json file is good enough to persist data, would simplify the codebase alot :)).
+A real-time race operations MVP built with Node.js, Express, Socket.IO, and Svelte. Race data is stored locally in `data/race-state.json`.
+
+## Companion Narrator
+
+The Leaderboard has an optional **Companion Narrator** for guests. It provides live spoken race commentary while guests watch the track, rather than requiring them to keep looking at the display. It also makes the current race easier to follow for guests who cannot see or read the leaderboard.
+
+The narrator announces race starts, flags, completed sessions, selected leaderboard changes, lap-time gaps, and one minute remaining. It uses the browser's built-in Web Speech API: there is no AI service, API key, new backend endpoint, or server configuration involved.
+
+Narration is off by default. On the Leaderboard, select **Turn on** in the Companion Narrator control; the choice is stored in that browser. Turn it off to immediately stop any active commentary. Browsers without Web Speech support show the control as unavailable.
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 22.9 or newer
 - npm
 - The three staff access keys below
 
@@ -16,7 +24,7 @@ Install dependencies once:
 npm install
 ```
 
-Create `.env` file, set a separate access key for each employee interface, this will be used to open protected enpoints for the staff only, then start the server:
+Create a `.env` file with a separate access key for each staff interface:
 
 ```sh
 RECEPTIONIST_KEY='Hive'
@@ -24,48 +32,25 @@ OBSERVER_KEY='Helsinki'
 SAFETY_KEY='Hiver9'
 ```
 
-```
+Then start the server:
+
+```sh
 npm start
 ```
 
-The server listens on port `3000`
+The server listens on port `3000`.
 
-## layout
+## Project layout
 
-```
+```text
 race-track/
-  package.json
-  .gitignore            (node_modules, .env)
-  .env                  (secrets like access keys, never in public/)
-  server.js             (entry point: Express + Socket.IO setup)
-  src/
-    routes.js           (page routes)
-    sockets.js          (all io.on handlers)
-    state.js            (race data kept in memory)
-  public/
-    shared/
-      base.css          (common styles)
-      socket-client.js  (connects once, shared by all pages)
-    front-desk/
-      index.html
-      style.css
-      script.js
-    race-control/
-      index.html
-      style.css
-      script.js
-    lap-line-tracker/
-      index.html
-      style.css
-      script.js
-    leader-board/
-      index.html
-      style.css
-      script.js
-      ....
+  server.js             Express and Socket.IO entry point
+  src/                  routes, socket handlers, and race state
+  client/               Svelte public displays and staff interfaces
+  data/race-state.json  locally persisted race data
 ```
 
-## Role and command event for socket 
+## Socket commands
 
 | Role             | Command event              | Purpose                               |
 | ---------------- | -------------------------- | ------------------------------------- |
