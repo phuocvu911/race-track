@@ -34,6 +34,9 @@ vite.config.*.timestamp-*
 # Personal git hook overrides
 lefthook-local.yml
 
+# Personal Claude Code notes
+CLAUDE.local.md
+
 # Editors (keep shared VS Code workspace settings)
 .vscode/*
 !.vscode/settings.json

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Scales the board to fill any screen: 1rem is 16px at the design size, 1920×1080 (16 ÷ 1920 = 0.833vw, 16 ÷ 1080 = 1.481vh), and min() picks whichever side runs out first. Everything on the page is sized in rem. -->
+<html lang="en" class="text-[min(0.833vw,1.481vh)]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <title>Next Race · Beachside Racetrack</title>
+  </head>
+  <body class="bg-zinc-950 text-zinc-50">
+    <div id="app"></div>
+    <script type="module" src="/src/next-race/main.ts"></script>
+  </body>
+</html>

@@ -4,10 +4,14 @@ import path from 'node:path'
 
 const validModes = new Set(['safe', 'hazard', 'danger', 'finished'])
 
+/** Taps on the same car closer than this are an accidental double tap, not a lap. */
+const MIN_TAP_GAP_MS = 800
+
 //defaultt setup for the race
 function freshState(raceDurationMs) {
   return {
     sessions: [],
+    lastSequence: 0,
     activeSessionId: null,
     displaySessionId: null,
     mode: 'danger',
@@ -26,6 +30,7 @@ function parseState(filePath, raceDurationMs) {
     return {
       ...freshState(raceDurationMs),
       ...saved,
+      lastSequence: saved.lastSequence ?? highestSequence(saved.sessions),
       raceDurationMs,
     }
   } catch (error) {
@@ -36,6 +41,24 @@ function parseState(filePath, raceDurationMs) {
       },
     )
   }
+}
+
+/** The highest "Session N" number in use, for saves from before `lastSequence` existed. */
+function highestSequence(sessions) {
+  return Math.max(
+    0,
+    ...sessions.map((s) => Number(s.label.match(/\d+$/)?.[0]) || 0),
+  )
+}
+
+/** The shortest gap between consecutive timestamps, or `null` with fewer than two. */
+function fastestGap(times) {
+  let fastest = null
+  for (let i = 1; i < times.length; i++) {
+    const gap = times[i] - times[i - 1]
+    if (fastest === null || gap < fastest) fastest = gap
+  }
+  return fastest
 }
 
 export function createStateStore(filePath, raceDurationMs) {
@@ -77,6 +100,8 @@ export function createStateStore(filePath, raceDurationMs) {
     )
 
     return {
+      // The server's clock when this snapshot was made, so clients can age server timestamps (like a crossing's `at`) without comparing clocks.
+      serverNow: Date.now(),
       mode: state.mode,
       raceDurationMs: state.raceDurationMs,
       activeSessionId: state.activeSessionId,
@@ -97,10 +122,11 @@ export function createStateStore(filePath, raceDurationMs) {
   }
 
   function createSession() {
-    const sequence = state.sessions.length + 1
+    state.lastSequence++
+
     const session = {
       id: randomUUID(),
-      label: `Race session ${String(sequence).padStart(2, '0')}`,
+      label: `Session ${state.lastSequence}`,
       status: 'upcoming',
       drivers: [],
       createdAt: Date.now(),
@@ -188,6 +214,24 @@ export function createStateStore(filePath, raceDurationMs) {
     save()
   }
 
+  // Swaps two drivers' cars in one step: with save-driver, one of them would briefly need a free car, and a full session has none.
+  function swapDrivers({ sessionId, driverId, otherDriverId }) {
+    const session = state.sessions.find(
+      (item) => item.id === sessionId && item.status === 'upcoming',
+    )
+    if (!session) throw new Error('Upcoming race session not found.')
+    if (driverId === otherDriverId) {
+      throw new Error('Pick two different drivers to swap.')
+    }
+    const driver = session.drivers.find((item) => item.id === driverId)
+    const other = session.drivers.find((item) => item.id === otherDriverId)
+    if (!driver || !other) {
+      throw new Error('Driver not found in this race session.')
+    }
+    ;[driver.carNumber, other.carNumber] = [other.carNumber, driver.carNumber]
+    save()
+  }
+
   function startRace() {
     if (getActiveSession()) throw new Error('A race is already in progress.')
     const session = getUpcomingSession()
@@ -201,6 +245,7 @@ export function createStateStore(filePath, raceDurationMs) {
     session.status = 'active'
     session.startedAt = Date.now()
     session.durationMs = raceDurationMs
+    session.crossings = []
     session.drivers.forEach((driver) => {
       driver.laps = 0
       driver.fastestLapMs = null
@@ -248,7 +293,10 @@ export function createStateStore(filePath, raceDurationMs) {
 
   function recordLap(carNumber) {
     const session = getActiveSession()
-    if (!session || session.status !== 'active') {
+    if (
+      !session ||
+      (session.status !== 'active' && session.status !== 'finished')
+    ) {
       throw new Error('There is no race session accepting lap times.')
     }
     const driver = session.drivers.find(
@@ -257,7 +305,14 @@ export function createStateStore(filePath, raceDurationMs) {
     if (!driver) throw new Error('Car not found in the current race session.')
 
     const now = Date.now()
-    driver.laps += 1
+    if (
+      driver.lastCrossingAt !== null &&
+      now - driver.lastCrossingAt < MIN_TAP_GAP_MS
+    ) {
+      throw new Error(`Car ${driver.carNumber} was just tapped. Tap ignored.`)
+    }
+    driver.laps++
+
     if (driver.lastCrossingAt !== null) {
       const lapTime = now - driver.lastCrossingAt
       if (driver.fastestLapMs === null || lapTime < driver.fastestLapMs) {
@@ -265,6 +320,35 @@ export function createStateStore(filePath, raceDurationMs) {
       }
     }
     driver.lastCrossingAt = now
+    session.crossings.push({ carNumber: driver.carNumber, at: now })
+    save()
+  }
+
+  /** Takes back the last crossing and recomputes that car's laps from the ones left. */
+  function undoLap() {
+    const session = getActiveSession()
+    if (
+      !session ||
+      (session.status !== 'active' && session.status !== 'finished')
+    ) {
+      throw new Error('There is no race session accepting lap times.')
+    }
+
+    const last = session.crossings?.pop()
+    if (!last) throw new Error('No laps to undo.')
+
+    const driver = session.drivers.find(
+      (item) => item.carNumber === last.carNumber,
+    )
+    if (!driver) throw new Error('Car not found in the current race session.')
+
+    const times = session.crossings
+      .filter((crossing) => crossing.carNumber === last.carNumber)
+      .map((crossing) => crossing.at)
+
+    driver.laps = times.length
+    driver.lastCrossingAt = times.at(-1) ?? null
+    driver.fastestLapMs = fastestGap(times)
     save()
   }
 
@@ -283,11 +367,13 @@ export function createStateStore(filePath, raceDurationMs) {
     deleteSession,
     upsertDriver,
     deleteDriver,
+    swapDrivers,
     startRace,
     setMode,
     finishRace,
     endRace,
     recordLap,
+    undoLap,
     finishIfExpired,
     getActiveSession,
   }

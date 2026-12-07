@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/space-grotesk";
+
+/* Hover, press and focus changes on links and buttons ease instead of jumping. Colours only, so nothing moves.
+   A `transition-*` class on an element replaces this; `transition-none` opts out. */
+@layer base {
+  button,
+  a {
+    transition-property:
+      color, background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
+  }
+}
+
+@theme {
+  /* Self-hosted (Fontsource), so screens without internet still get them. Space Grotesk is for titles: `font-display`. */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, sans-serif;
+
+  /* Height of the sticky page header; anything placed under it (like the lock menu) uses `top-header`. Shorter on phones (below). */
+  --spacing-header: 3.5rem;
+
+  /* Draws the eye to a hint, then fades back to its own colours (`animate-flash`). */
+  --animate-flash: flash 1.1s ease-out;
+  @keyframes flash {
+    0%,
+    45% {
+      color: var(--color-blue-600);
+      background-color: --alpha(var(--color-blue-600) / 10%);
+    }
+  }
+
+  /* A blocked control was pressed: the text explaining why turns blue, then fades back (`animate-nudge`; `animate-nudge-icon` for its icon box). */
+  --animate-nudge: nudge 1.2s ease-out;
+  @keyframes nudge {
+    0%,
+    40% {
+      color: var(--color-blue-600);
+    }
+  }
+  --animate-nudge-icon: nudge-icon 1.2s ease-out;
+  @keyframes nudge-icon {
+    0%,
+    40% {
+      color: var(--color-blue-600);
+      background-color: var(--color-blue-50);
+    }
+  }
+}
+
+/* The header is taller from tablet up, so everything placed under it moves down with it. */
+@media (width >= 48rem) {
+  :root {
+    --spacing-header: 4.1875rem;
+  }
+}
+
+/* Inside a size container (`@container-size`) shorter than 130px, e.g. a lap-line tile on a landscape phone. */
+@custom-variant short-tile (@container (height < 130px));
+
+@utility grid-cols-auto {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+/* The Leaderboard's columns (Pos, Car, Driver, Lap, Fastest lap), shared by its heading row and driver rows so they line up. */
+@utility grid-cols-standings {
+  grid-template-columns: 7rem 9rem minmax(0, 1fr) 10rem 17.5rem;
+}
+
+/* In the base layer so a page's own `<body class>` wins (the public displays are black). */
+@layer base {
+  body {
+    @apply bg-zinc-100 text-zinc-950;
+  }
+}

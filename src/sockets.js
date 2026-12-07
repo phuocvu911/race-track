@@ -5,11 +5,18 @@ const roleKeys = {
 }
 
 function acknowledge(callback, operation) {
+  // A client can send anything in the callback's place; calling a non-function would throw outside the try and crash the server.
+  const reply =
+    typeof callback === 'function'
+      ? callback
+      : () => {
+          // The client didn't ask for a reply.
+        }
   try {
     const result = operation()
-    callback?.({ ok: true, result })
+    reply({ ok: true, result })
   } catch (error) {
-    callback?.({ ok: false, error: error.message })
+    reply({ ok: false, error: error.message })
   }
 }
 
@@ -54,22 +61,29 @@ export function createSocketHandlers(io, store, accessKeys) {
       else if (store.getActiveSession()?.id === session.id) finishTimer()
     }, remainingMs + 5)
   }
+  // Every command, registered with bind() below; each socket listens only to its own role's.
+  const commands = []
+
   //connects a client role and event name to an action, store data(3) and emit event(4)
   function bind(role, event, action, afterAction = broadcast) {
-    io.on('connection', (socket) => {
-      if (socket.data.role !== role) return
-      socket.on(event, (payload, callback) => {
-        acknowledge(callback, () => {
-          action(payload ?? {})
-          afterAction()
-        })
-      })
-    })
+    commands.push({ role, event, action, afterAction })
   }
 
+  // One connection listener for everything: one per bind() would pass Node's limit of 10 and warn about a leak.
   io.on('connection', (socket) => {
     console.log('New connection:', socket.id)
     socket.emit('race:state', store.publicState())
+
+    for (const { role, event, action, afterAction } of commands) {
+      if (socket.data.role !== role) continue
+      socket.on(event, (payload, callback) => {
+        acknowledge(callback, () => {
+          const result = action(payload ?? {})
+          afterAction()
+          return result
+        })
+      })
+    }
   })
 
   bind('front-desk', 'frontdesk:create-session', () => store.createSession())
@@ -82,6 +96,9 @@ export function createSocketHandlers(io, store, accessKeys) {
   bind('front-desk', 'frontdesk:delete-driver', (payload) =>
     store.deleteDriver(payload),
   )
+  bind('front-desk', 'frontdesk:swap-drivers', (payload) =>
+    store.swapDrivers(payload),
+  )
   bind('race-control', 'safety:start-race', () => {
     store.startRace()
     finishTimer()
@@ -92,6 +109,7 @@ export function createSocketHandlers(io, store, accessKeys) {
   bind('lap-line-tracker', 'observer:record-lap', ({ carNumber }) =>
     store.recordLap(carNumber),
   )
+  bind('lap-line-tracker', 'observer:undo-lap', () => store.undoLap())
 
   if (store.finishIfExpired()) broadcast()
   //used for when restaring server mid-race, start the finish timer

@@ -51,6 +51,10 @@
             "ignoreUsingDeclarations": false
           }
         },
+        "useImportExtensions": {
+          "level": "error",
+          "options": { "extensionMappings": { "ts": "js" } }
+        },
         "useIsNan": "error",
         "useValidForDirection": "error",
         "useValidTypeof": "error",
@@ -104,9 +108,16 @@
     }
   },
   "html": {
+    "experimentalFullSupportEnabled": true,
     "formatter": {
-      "indentScriptAndStyle": false,
+      "enabled": true,
+      "indentScriptAndStyle": true,
       "selfCloseVoidElements": "always"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
     }
   },
   "assist": {
